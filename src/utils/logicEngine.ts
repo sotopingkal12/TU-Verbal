@@ -1,0 +1,335 @@
+import type {
+  ActiveQuizQuestion,
+  ModuleItem,
+  QuizConfig,
+  QuizQuestion,
+} from '../types';
+
+export const CORE_MODULE_COUNT = 7;
+
+export const BATCH_META: Record<string, { label: string; shortLabel: string }> = {
+  all: { label: 'Semua Batch (80 Soal)', shortLabel: 'Semua Batch' },
+  '1': { label: 'Batch 1 — Fondasi Kategorikal & Kondisional', shortLabel: 'Batch 1' },
+  '2': { label: 'Batch 2 — Kontraposisi & Jebakan Bahasa', shortLabel: 'Batch 2' },
+  '3': { label: 'Batch 3 — Silogisme 3 Premis & Sorites', shortLabel: 'Batch 3' },
+  '4': { label: 'Batch 4 — Variasi Figur 2–4 & Negasi', shortLabel: 'Batch 4' },
+  '5': { label: 'Batch 5 — Anti-Jebakan & Kontra-Contoh', shortLabel: 'Batch 5' },
+  '6': { label: 'Batch 6 — Campuran Tingkat Lanjut', shortLabel: 'Batch 6' },
+};
+
+/**
+ * Pure Fisher-Yates shuffle returning a new array without mutating input.
+ */
+export function shuffleArray<T>(items: readonly T[], rng: () => number = Math.random): T[] {
+  const result = items.slice();
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    const tmp = result[i];
+    result[i] = result[j];
+    result[j] = tmp;
+  }
+  return result;
+}
+
+/**
+ * Filter question bank by batch ('all' or '1'..'6').
+ */
+export function filterQuestionsByBatch(
+  bank: readonly QuizQuestion[],
+  batch: string
+): QuizQuestion[] {
+  if (batch === 'all') return bank.slice();
+  return bank.filter((q) => String(q.batch) === batch);
+}
+
+/**
+ * Build a quiz session with full support for:
+ * - Batch filtering & safe count clamping
+ * - Prioritizing unseen questions before recycling seen ones
+ * - Independent randomization of question order and A–E option positions
+ */
+export function buildQuizSession(
+  bank: readonly QuizQuestion[],
+  config: QuizConfig,
+  seenIds: readonly string[] = [],
+  rng: () => number = Math.random
+): ActiveQuizQuestion[] {
+  const pool = filterQuestionsByBatch(bank, config.batch);
+  if (pool.length === 0) return [];
+
+  const targetCount = Math.max(1, Math.min(pool.length, Math.floor(config.count) || 1));
+  const seenSet = new Set(seenIds);
+
+  let orderedPool: QuizQuestion[];
+
+  if (config.prioritizeUnseen && seenSet.size > 0) {
+    const unseen = pool.filter((q) => !seenSet.has(q.id));
+    const seen = pool.filter((q) => seenSet.has(q.id));
+    const unseenOrdered = config.shuffleQuestions ? shuffleArray(unseen, rng) : unseen;
+    const seenOrdered = config.shuffleQuestions ? shuffleArray(seen, rng) : seen;
+    orderedPool = [...unseenOrdered, ...seenOrdered];
+  } else {
+    orderedPool = config.shuffleQuestions ? shuffleArray(pool, rng) : pool.slice();
+  }
+
+  const selected = orderedPool.slice(0, targetCount);
+
+  return selected.map((q) => ({
+    ...q,
+    presentedOptions: config.shuffleOptions ? shuffleArray(q.options, rng) : q.options.slice(),
+  }));
+}
+
+/**
+ * Build a retry session strictly from missed questions, always freshly shuffled.
+ */
+export function buildRetrySession(
+  questions: readonly QuizQuestion[],
+  shuffleOptions = true,
+  rng: () => number = Math.random
+): ActiveQuizQuestion[] {
+  return shuffleArray(questions, rng).map((q) => ({
+    ...q,
+    presentedOptions: shuffleOptions ? shuffleArray(q.options, rng) : q.options.slice(),
+  }));
+}
+
+/**
+ * Format Indonesian Rupiah safely without double-sign bugs (never "+-Rp5.000").
+ */
+export function formatRupiah(value: number, showPositiveSign = false): string {
+  const rounded = Math.round(value);
+  const absFormatted = Math.abs(rounded).toLocaleString('id-ID');
+  if (rounded < 0) return `-Rp${absFormatted}`;
+  if (rounded > 0 && showPositiveSign) return `+Rp${absFormatted}`;
+  return `Rp${absFormatted}`;
+}
+
+export function formatDecimalId(value: number, digits = 2): string {
+  return value.toFixed(digits).replace('.', ',');
+}
+
+export function formatTimer(totalSeconds: number): string {
+  const safe = Math.max(0, Math.floor(totalSeconds));
+  const mm = String(Math.floor(safe / 60)).padStart(2, '0');
+  const ss = String(safe % 60).padStart(2, '0');
+  return `${mm}:${ss}`;
+}
+
+/**
+ * Bayes 10,000-person natural frequency computation.
+ */
+export interface BayesResult {
+  population: number;
+  sick: number;
+  healthy: number;
+  tp: number;
+  fn: number;
+  fp: number;
+  tn: number;
+  totalPositive: number;
+  totalNegative: number;
+  posteriorPct: number;
+  falsePositiveSharePct: number;
+  tpWaffleCells: number;
+}
+
+export function computeBayes(
+  baseRatePct: number,
+  sensitivityPct: number,
+  falsePositivePct: number,
+  population = 10000
+): BayesResult {
+  const base = Math.min(100, Math.max(0, baseRatePct));
+  const sens = Math.min(100, Math.max(0, sensitivityPct));
+  const fpr = Math.min(100, Math.max(0, falsePositivePct));
+
+  const sick = population * (base / 100);
+  const healthy = population - sick;
+  const tp = sick * (sens / 100);
+  const fn = sick - tp;
+  const fp = healthy * (fpr / 100);
+  const tn = healthy - fp;
+  const totalPositive = tp + fp;
+  const totalNegative = fn + tn;
+  const posteriorPct = totalPositive > 0 ? (tp / totalPositive) * 100 : 0;
+  const falsePositiveSharePct = totalPositive > 0 ? 100 - posteriorPct : 0;
+
+  return {
+    population,
+    sick,
+    healthy,
+    tp,
+    fn,
+    fp,
+    tn,
+    totalPositive,
+    totalNegative,
+    posteriorPct,
+    falsePositiveSharePct,
+    tpWaffleCells: Math.round(posteriorPct),
+  };
+}
+
+/**
+ * Expected Financial Value calculation.
+ */
+export interface ExpectedValueResult {
+  netWin: number;
+  netLose: number;
+  ev: number;
+  verdict: 'positive' | 'negative' | 'neutral';
+}
+
+export function computeExpectedValue(
+  cost: number,
+  winProbPct: number,
+  grossPrize: number
+): ExpectedValueResult {
+  const safeCost = Math.max(0, Number.isFinite(cost) ? cost : 0);
+  const prob = Math.min(100, Math.max(0, Number.isFinite(winProbPct) ? winProbPct : 0)) / 100;
+  const safePrize = Math.max(0, Number.isFinite(grossPrize) ? grossPrize : 0);
+
+  const netWin = safePrize - safeCost;
+  const netLose = -safeCost;
+  const ev = prob * netWin + (1 - prob) * netLose;
+  const verdict = ev > 0.01 ? 'positive' : ev < -0.01 ? 'negative' : 'neutral';
+
+  return { netWin, netLose, ev, verdict };
+}
+
+/**
+ * Series Rule: P(at least once in n independent trials) = 1 - (1 - p)^n.
+ */
+export interface SeriesResult {
+  neverPct: number;
+  atLeastOnePct: number;
+  naiveSumPct: number;
+  overestimatePct: number;
+}
+
+export function computeSeriesProbability(
+  singleProbPct: number,
+  trials: number
+): SeriesResult {
+  const p = Math.min(100, Math.max(0, Number.isFinite(singleProbPct) ? singleProbPct : 0)) / 100;
+  const n = Math.max(1, Math.min(100, Math.floor(Number.isFinite(trials) ? trials : 1)));
+  const pNever = Math.pow(1 - p, n);
+  const atLeastOnePct = (1 - pNever) * 100;
+  const naiveSumPct = Math.min(100, p * n * 100);
+  const overestimatePct = Math.max(0, naiveSumPct - atLeastOnePct);
+
+  return {
+    neverPct: pNever * 100,
+    atLeastOnePct,
+    naiveSumPct,
+    overestimatePct,
+  };
+}
+
+/**
+ * Propositional truth table row evaluation.
+ */
+export interface TruthRow {
+  p: boolean;
+  q: boolean;
+  notP: boolean;
+  and: boolean;
+  or: boolean;
+  implies: boolean;
+  isVacuous: boolean;
+  iff: boolean;
+  xor: boolean;
+}
+
+export function evaluateTruthRow(p: boolean, q: boolean): TruthRow {
+  return {
+    p,
+    q,
+    notP: !p,
+    and: p && q,
+    or: p || q,
+    implies: !p || q,
+    isVacuous: !p,
+    iff: p === q,
+    xor: p !== q,
+  };
+}
+
+export function evaluateEquivalences(p: boolean, q: boolean) {
+  const deMorganLeft = !(p && q);
+  const deMorganRight = !p || !q;
+  const implication = !p || q;
+  const contrapositive = q || !p; // ¬Q → ¬P
+  const converse = !q || p; // Q → P
+
+  return {
+    deMorganLeft,
+    deMorganRight,
+    deMorganMatch: deMorganLeft === deMorganRight,
+    implication,
+    contrapositive,
+    contrapositiveMatch: implication === contrapositive,
+    converse,
+    converseDiffersHere: implication !== converse,
+  };
+}
+
+/**
+ * Monty Hall batch simulation.
+ */
+export function simulateMontyHallBatch(
+  trials: number,
+  rng: () => number = Math.random
+): { switchWins: number; stayWins: number; trials: number } {
+  const safeTrials = Math.max(0, Math.floor(trials));
+  let switchWins = 0;
+  let stayWins = 0;
+  for (let i = 0; i < safeTrials; i++) {
+    const prize = Math.floor(rng() * 3);
+    const pick = Math.floor(rng() * 3);
+    if (pick === prize) stayWins++;
+    else switchWins++;
+  }
+  return { switchWins, stayWins, trials: safeTrials };
+}
+
+/**
+ * Search modules and extract a readable snippet around the first occurrence.
+ */
+export interface ModuleSearchHit {
+  module: ModuleItem;
+  snippet: string | null;
+}
+
+export function searchModules(
+  modules: readonly ModuleItem[],
+  query: string
+): ModuleSearchHit[] {
+  const q = query.trim().toLowerCase();
+  if (!q) {
+    return modules.map((module) => ({ module, snippet: null }));
+  }
+
+  const hits: ModuleSearchHit[] = [];
+  for (const mod of modules) {
+    const hay = mod.searchText.toLowerCase();
+    const pos = hay.indexOf(q);
+    if (pos === -1) continue;
+
+    const start = Math.max(0, pos - 34);
+    const end = Math.min(mod.searchText.length, pos + q.length + 52);
+    const raw = mod.searchText.slice(start, end).replace(/\s+/g, ' ').trim();
+    const snippet = `${start > 0 ? '…' : ''}${raw}${end < mod.searchText.length ? '…' : ''}`;
+    hits.push({ module: mod, snippet });
+  }
+  return hits;
+}
+
+/**
+ * Estimate reading time in minutes from plain searchText word count.
+ */
+export function estimateReadMinutes(searchText: string): number {
+  const words = searchText.trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(2, Math.round(words / 185));
+}
