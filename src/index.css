@@ -8,6 +8,7 @@
 }
 
 :root {
+  --font-dyslexia: "Lexend", "Atkinson Hyperlegible", "Verdana", -apple-system, BlinkMacSystemFont, sans-serif;
   --canvas: #f8fafc;
   --surface: #ffffff;
   --surface-subtle: #f1f5f9;
@@ -25,51 +26,107 @@
   --warn-soft: #fffbeb;
   --invalid: #be123c;
   --invalid-soft: #fff1f2;
+  --ruler-tint: rgba(55, 48, 163, 0.08);
+  --ruler-border: rgba(55, 48, 163, 0.24);
 }
 
-.dark {
-  --canvas: #0b1120;
-  --surface: #111827;
-  --surface-subtle: #1e293b;
-  --border-hairline: #273449;
-  --ink: #f1f5f9;
-  --ink-muted: #94a3b8;
-  --accent: #818cf8;
-  --accent-strong: #a5b4fc;
+/* Eye-Comfort Warm / Sepia Theme (Reduced Blue Light & Zero Pure-White Glare) */
+[data-theme="warm"] {
+  --canvas: #f3ecdc;
+  --surface: #fbf7ec;
+  --surface-subtle: #eae0ca;
+  --border-hairline: #d6c8ad;
+  --ink: #241e18;
+  --ink-muted: #5a4f43;
+  --accent: #3730a3;
+  --accent-strong: #2e2885;
+  --accent-btn: #3730a3;
+  --accent-btn-hover: #2e2885;
+  --accent-soft: #e9e4f5;
+  --valid: #0f6b4e;
+  --valid-soft: #e3f2eb;
+  --warn: #9a4708;
+  --warn-soft: #f9edd5;
+  --invalid: #a61b3a;
+  --invalid-soft: #fae4e8;
+  --ruler-tint: rgba(154, 71, 8, 0.09);
+  --ruler-border: rgba(154, 71, 8, 0.28);
+}
+
+/* Soft Dark Mode (Low Halation — No Harsh Pure Black/Pure White) */
+.dark,
+[data-theme="dark"] {
+  --canvas: #0d1321;
+  --surface: #141c2f;
+  --surface-subtle: #1d2840;
+  --border-hairline: #2b3a55;
+  --ink: #ece9e1;
+  --ink-muted: #a3b0c4;
+  --accent: #8c96ff;
+  --accent-strong: #adb5ff;
   --accent-btn: #4f46e5;
   --accent-btn-hover: #4338ca;
-  --accent-soft: rgba(99, 102, 241, 0.14);
+  --accent-soft: rgba(129, 140, 248, 0.15);
   --valid: #34d399;
-  --valid-soft: rgba(16, 185, 129, 0.12);
+  --valid-soft: rgba(16, 185, 129, 0.14);
   --warn: #fbbf24;
-  --warn-soft: rgba(245, 158, 11, 0.12);
+  --warn-soft: rgba(245, 158, 11, 0.14);
   --invalid: #fb7185;
-  --invalid-soft: rgba(244, 63, 94, 0.13);
+  --invalid-soft: rgba(244, 63, 94, 0.15);
+  --ruler-tint: rgba(140, 150, 255, 0.12);
+  --ruler-border: rgba(140, 150, 255, 0.34);
 }
 
-[data-dyslexia="on"] {
-  --canvas: #f6f2e8;
-  --surface: #fcfaf3;
-  --surface-subtle: #eee7d7;
-  --border-hairline: #ddd4c0;
-  --ink: #1c1917;
-  --ink-muted: #57534e;
+/* Global Dyslexia Mode Overrides (Soft Cream on Light, Deeper Warm on Warm, Low-Halation Charcoal on Dark) */
+[data-dyslexia="on"][data-theme="light"] {
+  --canvas: #f5efe2;
+  --surface: #fcf9f0;
+  --surface-subtle: #ece4d2;
+  --border-hairline: #d9ceb7;
+  --ink: #1e1b18;
+  --ink-muted: #524b42;
+  --ruler-tint: rgba(180, 83, 9, 0.09);
+  --ruler-border: rgba(180, 83, 9, 0.28);
 }
 
-.dark[data-dyslexia="on"] {
-  --canvas: #13161b;
-  --surface: #1a1e25;
-  --surface-subtle: #232933;
-  --border-hairline: #323a48;
-  --ink: #eae6dc;
-  --ink-muted: #b0aa9c;
+[data-dyslexia="on"][data-theme="warm"] {
+  --canvas: #f0e8d5;
+  --surface: #faf4e6;
+  --surface-subtle: #e6dac1;
+  --border-hairline: #d1c2a5;
+  --ink: #221d17;
+  --ink-muted: #564c40;
 }
 
+.dark[data-dyslexia="on"],
+[data-theme="dark"][data-dyslexia="on"] {
+  --canvas: #15181e;
+  --surface: #1c2028;
+  --surface-subtle: #252b36;
+  --border-hairline: #363f4f;
+  --ink: #ede7d9;
+  --ink-muted: #b5ae9f;
+}
+
+/* Global Root Font Scale — Applies Uniformly Across Modul, Lab, Bank Soal, Riwayat & Profil */
 html {
+  font-size: 16px;
   font-family: var(--font-sans);
   background-color: var(--canvas);
   color: var(--ink);
   scroll-behavior: smooth;
+}
+
+html[data-font-scale="sm"] {
+  font-size: 15px;
+}
+
+html[data-font-scale="md"] {
+  font-size: 16px;
+}
+
+html[data-font-scale="lg"] {
+  font-size: 18px;
 }
 
 body {
@@ -88,6 +145,72 @@ h1, h2, h3, h4 {
   text-wrap: balance;
 }
 
+/* ===== Global Dyslexia Typography & Spacing Across ALL Views ===== */
+html[data-dyslexia="on"],
+html[data-dyslexia="on"] body,
+html[data-dyslexia="on"] h1,
+html[data-dyslexia="on"] h2,
+html[data-dyslexia="on"] h3,
+html[data-dyslexia="on"] h4,
+html[data-dyslexia="on"] button,
+html[data-dyslexia="on"] input,
+html[data-dyslexia="on"] select,
+html[data-dyslexia="on"] textarea {
+  font-family: var(--font-dyslexia);
+}
+
+html[data-dyslexia="on"] body {
+  letter-spacing: 0.032em;
+  word-spacing: 0.12em;
+  line-height: 1.82;
+}
+
+/* Apply generous spacing to all reading surfaces: Modul, Lab, Bank Soal, Riwayat, Profil */
+html[data-dyslexia="on"] main p,
+html[data-dyslexia="on"] main li,
+html[data-dyslexia="on"] main td,
+html[data-dyslexia="on"] main th,
+html[data-dyslexia="on"] main label,
+html[data-dyslexia="on"] main summary,
+html[data-dyslexia="on"] [role="radio"],
+html[data-dyslexia="on"] [role="dialog"] p,
+html[data-dyslexia="on"] [role="dialog"] label {
+  line-height: 1.9;
+  letter-spacing: 0.035em;
+  word-spacing: 0.13em;
+}
+
+html[data-dyslexia="on"] main h1,
+html[data-dyslexia="on"] main h2,
+html[data-dyslexia="on"] main h3,
+html[data-dyslexia="on"] main h4 {
+  letter-spacing: 0.025em;
+  word-spacing: 0.09em;
+  line-height: 1.45;
+}
+
+/* Neutralize italics globally in dyslexia mode (italics distort letter recognition) */
+html[data-dyslexia="on"] em,
+html[data-dyslexia="on"] i,
+html[data-dyslexia="on"] .italic {
+  font-style: normal !important;
+  background-color: var(--surface-subtle);
+  padding: 0.05rem 0.3rem;
+  border-radius: 4px;
+}
+
+/* Keep monospace formulas readable with extra spacing in dyslexia mode */
+html[data-dyslexia="on"] code,
+html[data-dyslexia="on"] .font-mono {
+  letter-spacing: 0.04em;
+}
+
+/* Prevent justified text walls in dyslexia mode */
+html[data-dyslexia="on"] main p,
+html[data-dyslexia="on"] main li {
+  text-align: left;
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
@@ -97,6 +220,7 @@ button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 select:focus-visible,
+textarea:focus-visible,
 summary:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -110,32 +234,15 @@ summary:focus-visible {
   color: var(--ink);
 }
 
-[data-font-scale="sm"] .mod-body {
-  font-size: 0.91rem;
-  line-height: 1.7;
-}
-
-[data-font-scale="lg"] .mod-body {
-  font-size: 1.09rem;
-  line-height: 1.85;
-}
-
 [data-dyslexia="on"] .mod-body {
-  max-width: 62ch;
+  max-width: 60ch;
   line-height: 2.02;
-  letter-spacing: 0.03em;
-  word-spacing: 0.11em;
+  letter-spacing: 0.035em;
+  word-spacing: 0.13em;
 }
 
 [data-dyslexia="on"] .mod-body p {
-  margin: 1.1rem 0;
-}
-
-[data-dyslexia="on"] .mod-body em {
-  font-style: normal;
-  background-color: var(--surface-subtle);
-  padding: 0.06rem 0.3rem;
-  border-radius: 4px;
+  margin: 1.15rem 0;
 }
 
 .mod-body h2,
@@ -224,7 +331,7 @@ summary:focus-visible {
   font-size: inherit;
 }
 
-/* Refined Callouts (No thick border-l-4 cliché) */
+/* Refined Callouts */
 .mod-body .callout {
   border-radius: 10px;
   padding: 1rem 1.2rem;
@@ -409,5 +516,18 @@ summary:focus-visible {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Clean Print Layout for Assessment Reports */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
   }
 }

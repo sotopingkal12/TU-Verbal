@@ -1,14 +1,46 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { User } from 'firebase/auth';
 import modulesData from './data/modules.json';
 import bankSoalData from './data/bankSoal.json';
-import type { AppView, FontScale, LabId, ModuleItem, QuizQuestion, ThemeMode } from './types';
+import type {
+  AppView,
+  FontScale,
+  InProgressQuizState,
+  LabId,
+  ModuleItem,
+  QuizQuestion,
+  QuizSessionRecord,
+  ThemeMode,
+  UserProfile,
+} from './types';
 import { CORE_MODULE_COUNT } from './utils/logicEngine';
+import {
+  DEFAULT_USER_PROFILE,
+  buildBackupJson,
+  computeMasteryAnalytics,
+  mergeSessionLists,
+  parseBackupJson,
+  triggerTextDownload,
+} from './utils/historyAnalytics';
 import { loadStore, saveStore } from './utils/storage';
+import {
+  deleteCloudSession,
+  loadCloudSessions,
+  loadCloudUserDoc,
+  saveCloudSession,
+  saveCloudUserDoc,
+  signInWithGoogle,
+  signOutAccount,
+  subscribeAuth,
+} from './lib/firebase';
 import { TopBar } from './components/TopBar';
 import { ReadingToolbar } from './components/ReadingToolbar';
+import { ReadingGuide } from './components/ReadingGuide';
 import { ModulesView } from './components/ModulesView';
 import { LabsView } from './components/LabsView';
-import { QuizView } from './components/QuizView';
+import { QuizView, type RetryRequest } from './components/QuizView';
+import { HistoryView } from './components/HistoryView';
+import { ProfileModal } from './components/ProfileModal';
 
 const MODULES = modulesData as unknown as ModuleItem[];
 const BANK_SOAL = bankSoalData as unknown as QuizQuestion[];
@@ -22,13 +54,17 @@ export function App() {
   const [doneModules, setDoneModules] = useState<number[]>(() =>
     loadStore<number[]>('cpns_done_mods', [])
   );
-  const [theme, setTheme] = useState<ThemeMode>(() =>
-    loadStore<ThemeMode>('cpns_theme', 'light')
-  );
+  const [theme, setTheme] = useState<ThemeMode>(() => {
+    const saved = loadStore<string>('cpns_theme', 'light');
+    return saved === 'dark' || saved === 'warm' ? saved : 'light';
+  });
   const [dyslexia, setDyslexia] = useState<boolean>(() => {
     const raw = loadStore<string | boolean>('cpns_dyslexia', 'off');
     return raw === true || raw === 'on';
   });
+  const [readingGuide, setReadingGuide] = useState<boolean>(() =>
+    loadStore<boolean>('cpns_reading_guide', false)
+  );
   const [fontScale, setFontScale] = useState<FontScale>(() =>
     loadStore<FontScale>('cpns_font_scale', 'md')
   );
@@ -36,10 +72,29 @@ export function App() {
   const [seenQuestionIds, setSeenQuestionIds] = useState<string[]>(() =>
     loadStore<string[]>('cpns_seen_questions', [])
   );
-  const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
-  const [quickRandomTrigger, setQuickRandomTrigger] = useState(0);
+  const [profile, setProfile] = useState<UserProfile>(() =>
+    loadStore<UserProfile>('cpns_user_profile', DEFAULT_USER_PROFILE)
+  );
+  const [sessions, setSessions] = useState<QuizSessionRecord[]>(() =>
+    loadStore<QuizSessionRecord[]>('cpns_quiz_sessions', [])
+  );
+  const [inProgressQuiz, setInProgressQuiz] = useState<InProgressQuizState | null>(() =>
+    loadStore<InProgressQuizState | null>('cpns_in_progress_quiz', null)
+  );
 
-  // Sync theme, dyslexia, and font-scale attributes on <html>
+  const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+  const [profileModalOpen, setProfileModalOpen] = useState(false);
+  const [quickRandomTrigger, setQuickRandomTrigger] = useState(0);
+  const [retryRequest, setRetryRequest] = useState<RetryRequest | null>(null);
+
+  // Firebase Auth & Cloud Sync State
+  const [authUser, setAuthUser] = useState<User | null>(null);
+  const [authError, setAuthError] = useState<string | null>(null);
+  const [syncStatus, setSyncStatus] = useState<'idle' | 'syncing' | 'synced' | 'error'>('idle');
+  const cloudDocExistsRef = useRef(false);
+  const syncTimerRef = useRef<number | null>(null);
+
+  // Sync theme, dyslexia, readingGuide, and font-scale attributes on <html>
   useEffect(() => {
     const root = document.documentElement;
     root.classList.toggle('dark', theme === 'dark');
@@ -53,9 +108,198 @@ export function App() {
   }, [dyslexia]);
 
   useEffect(() => {
+    saveStore('cpns_reading_guide', readingGuide);
+  }, [readingGuide]);
+
+  useEffect(() => {
     document.documentElement.setAttribute('data-font-scale', fontScale);
     saveStore('cpns_font_scale', fontScale);
   }, [fontScale]);
+
+  // Persist local profile, sessions, and in-progress quiz
+  useEffect(() => {
+    saveStore('cpns_user_profile', profile);
+  }, [profile]);
+
+  useEffect(() => {
+    saveStore('cpns_quiz_sessions', sessions);
+  }, [sessions]);
+
+  const handleSaveInProgress = useCallback((state: InProgressQuizState | null) => {
+    setInProgressQuiz(state);
+    saveStore('cpns_in_progress_quiz', state);
+  }, []);
+
+  // Debounced cloud profile sync when signed in (quota-efficient: >=1.2s debounce)
+  const scheduleCloudProfileSync = useCallback(
+    (
+      uid: string,
+      nextProfile: UserProfile,
+      nextTheme: ThemeMode,
+      nextDyslexia: boolean,
+      nextGuide: boolean,
+      nextScale: FontScale,
+      nextDone: number[],
+      nextSeen: string[]
+    ) => {
+      if (syncTimerRef.current) {
+        window.clearTimeout(syncTimerRef.current);
+      }
+      syncTimerRef.current = window.setTimeout(async () => {
+        setSyncStatus('syncing');
+        try {
+          await saveCloudUserDoc(
+            uid,
+            {
+              profile: nextProfile,
+              theme: nextTheme,
+              dyslexia: nextDyslexia,
+              readingGuide: nextGuide,
+              fontScale: nextScale,
+              doneModules: nextDone,
+              seenQuestionIds: nextSeen,
+            },
+            cloudDocExistsRef.current
+          );
+          cloudDocExistsRef.current = true;
+          setSyncStatus('synced');
+        } catch {
+          setSyncStatus('error');
+        }
+      }, 1200);
+    },
+    []
+  );
+
+  // Subscribe to Firebase Auth & hydrate cloud state cleanly on sign-in
+  useEffect(() => {
+    const unsubscribe = subscribeAuth(async (user) => {
+      setAuthUser(user);
+      if (!user) {
+        cloudDocExistsRef.current = false;
+        setSyncStatus('idle');
+        return;
+      }
+
+      setSyncStatus('syncing');
+      try {
+        const [cloudDoc, cloudSessions] = await Promise.all([
+          loadCloudUserDoc(user.uid),
+          loadCloudSessions(user.uid),
+        ]);
+
+        const localProfile = loadStore<UserProfile>('cpns_user_profile', DEFAULT_USER_PROFILE);
+        const localDone = loadStore<number[]>('cpns_done_mods', []);
+        const localSeen = loadStore<string[]>('cpns_seen_questions', []);
+        const localSessions = loadStore<QuizSessionRecord[]>('cpns_quiz_sessions', []);
+
+        if (cloudDoc) {
+          cloudDocExistsRef.current = true;
+          const mergedDone = Array.from(new Set([...localDone, ...cloudDoc.doneModules]));
+          const mergedSeen = Array.from(new Set([...localSeen, ...cloudDoc.seenQuestionIds]));
+          setProfile(cloudDoc.profile);
+          setTheme(cloudDoc.theme);
+          setDyslexia(cloudDoc.dyslexia);
+          setReadingGuide(cloudDoc.readingGuide);
+          setFontScale(cloudDoc.fontScale);
+          setDoneModules(mergedDone);
+          saveStore('cpns_done_mods', mergedDone);
+          setSeenQuestionIds(mergedSeen);
+          saveStore('cpns_seen_questions', mergedSeen);
+        } else {
+          cloudDocExistsRef.current = false;
+          const initialProfile: UserProfile =
+            localProfile.displayName === DEFAULT_USER_PROFILE.displayName && user.displayName
+              ? { ...localProfile, displayName: user.displayName.slice(0, 80) }
+              : localProfile;
+          setProfile(initialProfile);
+          await saveCloudUserDoc(
+            user.uid,
+            {
+              profile: initialProfile,
+              theme,
+              dyslexia,
+              readingGuide,
+              fontScale,
+              doneModules: localDone,
+              seenQuestionIds: localSeen,
+            },
+            false
+          );
+          cloudDocExistsRef.current = true;
+        }
+
+        const mergedSessions = mergeSessionLists(localSessions, cloudSessions);
+        setSessions(mergedSessions);
+        saveStore('cpns_quiz_sessions', mergedSessions);
+
+        // Push any local-only sessions up to cloud cleanly
+        const cloudIds = new Set(cloudSessions.map((s) => s.id));
+        const missingInCloud = localSessions.filter((s) => !cloudIds.has(s.id)).slice(0, 20);
+        for (const sess of missingInCloud) {
+          await saveCloudSession(user.uid, sess);
+        }
+
+        setSyncStatus('synced');
+      } catch {
+        setSyncStatus('error');
+      }
+    });
+
+    return () => {
+      unsubscribe();
+      if (syncTimerRef.current) window.clearTimeout(syncTimerRef.current);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Trigger debounced cloud sync whenever synced fields change while authenticated
+  useEffect(() => {
+    if (!authUser || !cloudDocExistsRef.current) return;
+    scheduleCloudProfileSync(
+      authUser.uid,
+      profile,
+      theme,
+      dyslexia,
+      readingGuide,
+      fontScale,
+      doneModules,
+      seenQuestionIds
+    );
+  }, [
+    authUser,
+    profile,
+    theme,
+    dyslexia,
+    readingGuide,
+    fontScale,
+    doneModules,
+    seenQuestionIds,
+    scheduleCloudProfileSync,
+  ]);
+
+  const handleSignInGoogle = async () => {
+    setAuthError(null);
+    const { errorCode } = await signInWithGoogle();
+    if (!errorCode) return;
+    if (errorCode === 'auth/popup-closed-by-user') {
+      return;
+    }
+    if (errorCode === 'auth/unauthorized-domain') {
+      setAuthError(
+        `Domain "${window.location.hostname}" belum terdaftar di Firebase Authorized Domains. Data Anda tetap tersimpan aman di browser ini; untuk mengaktifkan login Google di GitHub Pages, tambahkan "${window.location.hostname}" di Firebase Console → Authentication → Settings → Authorized domains.`
+      );
+      return;
+    }
+    setAuthError(
+      'Gagal masuk dengan Google saat ini. Mode lokal tetap aktif dan seluruh progres Anda tersimpan aman.'
+    );
+  };
+
+  const handleSignOut = async () => {
+    setAuthError(null);
+    await signOutAccount();
+  };
 
   const handleSelectModule = (idx: number) => {
     const clamped = Math.max(0, Math.min(MODULES.length - 1, idx));
@@ -65,9 +309,7 @@ export function App() {
 
   const handleToggleDone = (idx: number) => {
     setDoneModules((prev) => {
-      const next = prev.includes(idx)
-        ? prev.filter((id) => id !== idx)
-        : [...prev, idx];
+      const next = prev.includes(idx) ? prev.filter((id) => id !== idx) : [...prev, idx];
       saveStore('cpns_done_mods', next);
       return next;
     });
@@ -79,7 +321,7 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleOpenModuleFromQuiz = (moduleIdx: number) => {
+  const handleOpenModuleFromChild = (moduleIdx: number) => {
     handleSelectModule(moduleIdx);
     setActiveView('modules');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -98,16 +340,91 @@ export function App() {
     saveStore('cpns_seen_questions', []);
   };
 
+  const handleCompleteSession = (record: QuizSessionRecord) => {
+    setSessions((prev) => {
+      const next = mergeSessionLists([record], prev);
+      saveStore('cpns_quiz_sessions', next);
+      return next;
+    });
+
+    if (authUser && cloudDocExistsRef.current) {
+      void saveCloudSession(authUser.uid, record).catch(() => {
+        setSyncStatus('error');
+      });
+    }
+  };
+
+  const handleDeleteSession = (sessionId: string) => {
+    setSessions((prev) => {
+      const next = prev.filter((s) => s.id !== sessionId);
+      saveStore('cpns_quiz_sessions', next);
+      return next;
+    });
+
+    if (authUser) {
+      void deleteCloudSession(authUser.uid, sessionId).catch(() => {
+        setSyncStatus('error');
+      });
+    }
+  };
+
+  const handleRetryQuestionsFromHistory = (questionIds: string[], label: string) => {
+    if (questionIds.length === 0) return;
+    setRetryRequest({ ids: questionIds, label, nonce: Date.now() });
+    setActiveView('quiz');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleQuickRandomQuiz = () => {
     setActiveView('quiz');
     setQuickRandomTrigger((prev) => prev + 1);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleExportBackup = () => {
+    const json = buildBackupJson(profile, doneModules, seenQuestionIds, sessions);
+    const dateTag = new Date().toISOString().slice(0, 10);
+    triggerTextDownload(
+      `backup-logika-cpns-${dateTag}.json`,
+      json,
+      'application/json;charset=utf-8'
+    );
+  };
+
+  const handleImportBackup = (rawJson: string): { ok: boolean; message: string } => {
+    const parsed = parseBackupJson(rawJson);
+    if (!parsed) {
+      return {
+        ok: false,
+        message: 'File backup tidak valid. Pastikan menggunakan file .json hasil ekspor portal ini.',
+      };
+    }
+
+    const mergedDone = Array.from(new Set([...doneModules, ...parsed.doneModules]));
+    const mergedSeen = Array.from(new Set([...seenQuestionIds, ...parsed.seenQuestionIds]));
+    const mergedSessions = mergeSessionLists(sessions, parsed.sessions);
+
+    setProfile(parsed.profile);
+    setDoneModules(mergedDone);
+    saveStore('cpns_done_mods', mergedDone);
+    setSeenQuestionIds(mergedSeen);
+    saveStore('cpns_seen_questions', mergedSeen);
+    setSessions(mergedSessions);
+    saveStore('cpns_quiz_sessions', mergedSessions);
+
+    return {
+      ok: true,
+      message: `Berhasil mengimpor profil & ${parsed.sessions.length} sesi pengerjaan.`,
+    };
+  };
+
   const completedCoreCount = doneModules.filter((id) => id < CORE_MODULE_COUNT).length;
+  const analytics = useMemo(() => computeMasteryAnalytics(sessions), [sessions]);
 
   return (
     <div id="top" className="flex min-h-screen flex-col bg-[var(--canvas)] text-[var(--ink)]">
+      <ReadingGuide active={readingGuide} />
+
       <TopBar
         activeView={activeView}
         onSelectView={(v) => {
@@ -117,6 +434,10 @@ export function App() {
         }}
         onQuickRandomQuiz={handleQuickRandomQuiz}
         onOpenMobileModules={() => setMobileDrawerOpen(true)}
+        profile={profile}
+        isCloudSignedIn={Boolean(authUser)}
+        onOpenProfile={() => setProfileModalOpen(true)}
+        sessionCount={sessions.length}
       />
 
       <ReadingToolbar
@@ -127,15 +448,18 @@ export function App() {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
         theme={theme}
-        onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+        onChangeTheme={setTheme}
         dyslexia={dyslexia}
         onToggleDyslexia={() => setDyslexia((prev) => !prev)}
+        readingGuide={readingGuide}
+        onToggleReadingGuide={() => setReadingGuide((prev) => !prev)}
         fontScale={fontScale}
         onChangeFontScale={setFontScale}
+        profile={profile}
         completedCoreCount={completedCoreCount}
         totalCoreCount={CORE_MODULE_COUNT}
-        seenQuestionCount={seenQuestionIds.length}
-        totalQuestionCount={BANK_SOAL.length}
+        todayAttempts={analytics.todayAttempts}
+        sessionCount={sessions.length}
       />
 
       <main className="flex-1">
@@ -167,11 +491,52 @@ export function App() {
             seenIds={seenQuestionIds}
             onRecordSeen={handleRecordSeen}
             onResetSeen={handleResetSeen}
-            onOpenModule={handleOpenModuleFromQuiz}
+            onOpenModule={handleOpenModuleFromChild}
             quickRandomTrigger={quickRandomTrigger}
+            inProgress={inProgressQuiz}
+            onSaveInProgress={handleSaveInProgress}
+            onCompleteSession={handleCompleteSession}
+            onOpenHistory={() => {
+              setActiveView('history');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            retryRequest={retryRequest}
+          />
+        )}
+
+        {activeView === 'history' && (
+          <HistoryView
+            profile={profile}
+            sessions={sessions}
+            bank={BANK_SOAL}
+            modules={MODULES}
+            doneModules={doneModules}
+            onRetryQuestions={handleRetryQuestionsFromHistory}
+            onDeleteSession={handleDeleteSession}
+            onOpenModule={handleOpenModuleFromChild}
+            onJumpToQuiz={() => {
+              setActiveView('quiz');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onExportBackup={handleExportBackup}
+            onImportBackup={handleImportBackup}
           />
         )}
       </main>
+
+      <ProfileModal
+        open={profileModalOpen}
+        onClose={() => setProfileModalOpen(false)}
+        profile={profile}
+        onSaveProfile={setProfile}
+        authUser={authUser}
+        authError={authError}
+        syncStatus={syncStatus}
+        onSignInGoogle={handleSignInGoogle}
+        onSignOut={handleSignOut}
+        onExportBackup={handleExportBackup}
+        onImportBackup={handleImportBackup}
+      />
 
       <footer className="mt-12 border-t border-[var(--border-hairline)] bg-[var(--surface)]">
         <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-3 px-4 py-5 text-xs text-[var(--ink-muted)] sm:px-6 lg:px-8">
@@ -179,7 +544,7 @@ export function App() {
             Portal Belajar Logika, Silogisme &amp; Bayes — Persiapan TIU CPNS 2026
           </span>
           <span>
-            7 Modul Kurikulum · 5 Lab Interaktif · Bank 80 Soal Terverifikasi
+            7 Modul Kurikulum · 5 Lab Interaktif · Bank 80 Soal &amp; Analisis Riwayat
           </span>
         </div>
       </footer>

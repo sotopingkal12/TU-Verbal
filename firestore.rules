@@ -1,0 +1,284 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 0: Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ===== Global Primitives =====
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    // ===== Validation Blueprint: UserProfile =====
+    function isValidAvatarColor(color) {
+      return color is string && color.size() <= 16 && color in ['indigo', 'emerald', 'amber', 'rose', 'slate', 'teal'];
+    }
+
+    function isValidTheme(theme) {
+      return theme is string && theme.size() <= 16 && theme in ['light', 'warm', 'dark'];
+    }
+
+    function isValidFontScale(scale) {
+      return scale is string && scale.size() <= 8 && scale in ['sm', 'md', 'lg'];
+    }
+
+    function isValidDoneModules(arr) {
+      return arr is list
+        && arr.size() <= 10
+        && (arr.size() == 0 || (arr[0] is int && arr[0] >= 0 && arr[0] <= 10));
+    }
+
+    function isValidSeenIds(arr) {
+      return arr is list
+        && arr.size() <= 100
+        && (arr.size() == 0 || (arr[0] is string && arr[0].size() >= 1 && arr[0].size() <= 32));
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll([
+        'uid',
+        'displayName',
+        'targetFormation',
+        'targetScore',
+        'dailyGoal',
+        'avatarColor',
+        'theme',
+        'dyslexia',
+        'readingGuide',
+        'fontScale',
+        'doneModules',
+        'seenQuestionIds',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'uid',
+        'displayName',
+        'targetFormation',
+        'targetScore',
+        'dailyGoal',
+        'avatarColor',
+        'theme',
+        'dyslexia',
+        'readingGuide',
+        'fontScale',
+        'doneModules',
+        'seenQuestionIds',
+        'createdAt',
+        'updatedAt'
+      ])
+      && isValidId(data.uid)
+      && data.uid == request.auth.uid
+      && data.displayName is string
+      && data.displayName.size() >= 1
+      && data.displayName.size() <= 80
+      && data.targetFormation is string
+      && data.targetFormation.size() <= 100
+      && data.targetScore is number
+      && data.targetScore >= 50
+      && data.targetScore <= 175
+      && data.dailyGoal is number
+      && data.dailyGoal >= 1
+      && data.dailyGoal <= 80
+      && isValidAvatarColor(data.avatarColor)
+      && isValidTheme(data.theme)
+      && data.dyslexia is bool
+      && data.readingGuide is bool
+      && isValidFontScale(data.fontScale)
+      && isValidDoneModules(data.doneModules)
+      && isValidSeenIds(data.seenQuestionIds)
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    // ===== Validation Blueprint: QuizSession =====
+    function isValidSessionItems(items) {
+      return items is list
+        && items.size() >= 1
+        && items.size() <= 80
+        && items[0] is map
+        && items[0].keys().hasAll(['questionId', 'batch', 'scheme', 'moduleIdx', 'isCorrect', 'unanswered'])
+        && items[0].questionId is string
+        && items[0].questionId.size() >= 1
+        && items[0].questionId.size() <= 32
+        && items[0].batch is number
+        && items[0].scheme is string
+        && items[0].scheme.size() <= 120
+        && items[0].moduleIdx is number
+        && items[0].isCorrect is bool
+        && items[0].unanswered is bool;
+    }
+
+    function isValidQuizSession(data, userId, sessionId) {
+      return data.keys().hasAll([
+        'id',
+        'uid',
+        'mode',
+        'batch',
+        'startedAt',
+        'completedAt',
+        'durationSec',
+        'totalQuestions',
+        'correctCount',
+        'wrongCount',
+        'unansweredCount',
+        'accuracyPct',
+        'shuffleQuestions',
+        'shuffleOptions',
+        'items',
+        'createdAt'
+      ])
+      && data.keys().hasOnly([
+        'id',
+        'uid',
+        'mode',
+        'batch',
+        'startedAt',
+        'completedAt',
+        'durationSec',
+        'totalQuestions',
+        'correctCount',
+        'wrongCount',
+        'unansweredCount',
+        'accuracyPct',
+        'shuffleQuestions',
+        'shuffleOptions',
+        'items',
+        'createdAt'
+      ])
+      && isValidId(data.id)
+      && data.id == sessionId
+      && isValidId(data.uid)
+      && data.uid == request.auth.uid
+      && data.uid == userId
+      && data.mode is string
+      && data.mode.size() <= 16
+      && data.mode in ['study', 'exam']
+      && data.batch is string
+      && data.batch.size() >= 1
+      && data.batch.size() <= 20
+      && data.startedAt is string
+      && data.startedAt.size() >= 1
+      && data.startedAt.size() <= 40
+      && data.completedAt is string
+      && data.completedAt.size() >= 1
+      && data.completedAt.size() <= 40
+      && data.durationSec is number
+      && data.durationSec >= 0
+      && data.durationSec <= 86400
+      && data.totalQuestions is number
+      && data.totalQuestions >= 1
+      && data.totalQuestions <= 80
+      && data.correctCount is number
+      && data.correctCount >= 0
+      && data.correctCount <= data.totalQuestions
+      && data.wrongCount is number
+      && data.wrongCount >= 0
+      && data.wrongCount <= data.totalQuestions
+      && data.unansweredCount is number
+      && data.unansweredCount >= 0
+      && data.unansweredCount <= data.totalQuestions
+      && data.accuracyPct is number
+      && data.accuracyPct >= 0
+      && data.accuracyPct <= 100
+      && data.shuffleQuestions is bool
+      && data.shuffleOptions is bool
+      && isValidSessionItems(data.items)
+      && data.createdAt is timestamp;
+    }
+
+    // ===== Collection: /users/{userId} =====
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action 1: Update personal profile fields
+          incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'targetFormation', 'targetScore', 'dailyGoal', 'avatarColor', 'updatedAt'])
+          // Action 2: Update display & accessibility preferences
+          || incoming().diff(existing()).affectedKeys().hasOnly(['theme', 'dyslexia', 'readingGuide', 'fontScale', 'updatedAt'])
+          // Action 3: Update study progress
+          || incoming().diff(existing()).affectedKeys().hasOnly(['doneModules', 'seenQuestionIds', 'updatedAt'])
+          // Action 4: Full profile & progress sync / merge
+          || incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayName',
+            'targetFormation',
+            'targetScore',
+            'dailyGoal',
+            'avatarColor',
+            'theme',
+            'dyslexia',
+            'readingGuide',
+            'fontScale',
+            'doneModules',
+            'seenQuestionIds',
+            'updatedAt'
+          ])
+        );
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      // ===== Subcollection: /users/{userId}/sessions/{sessionId} =====
+      match /sessions/{sessionId} {
+        allow get: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(sessionId)
+          && existing().uid == request.auth.uid;
+
+        allow list: if isOwner(userId)
+          && isValidId(userId)
+          && existing().uid == request.auth.uid;
+
+        allow create: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(sessionId)
+          && isValidQuizSession(incoming(), userId, sessionId)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        // Terminal State Locking: Completed quiz sessions are immutable
+        allow update: if false;
+
+        allow delete: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(sessionId)
+          && existing().uid == request.auth.uid;
+      }
+    }
+  }
+}

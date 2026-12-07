@@ -8,6 +8,9 @@ const STATIC_BUNDLE_FILES = new Set([
   'app.js',
   'app.css',
   'vendor.js',
+  'vendor-auth.js',
+  'vendor-firestore.js',
+  'vendor-firebase-core.js',
   'data-modules.js',
   'data-soal.js',
 ]);
@@ -76,6 +79,15 @@ export default defineConfig({
           return 'assets/[name][extname]';
         },
         manualChunks(id) {
+          if (id.includes('@firebase/firestore') || id.includes('firebase/firestore')) {
+            return 'vendor-firestore';
+          }
+          if (id.includes('@firebase/auth') || id.includes('firebase/auth')) {
+            return 'vendor-auth';
+          }
+          if (id.includes('@firebase/') || id.includes('node_modules/firebase/')) {
+            return 'vendor-firebase-core';
+          }
           if (id.includes('node_modules')) {
             return 'vendor';
           }

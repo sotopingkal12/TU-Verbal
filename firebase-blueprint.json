@@ -1,0 +1,207 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Personal study profile, accessibility preferences, and module progress for a CPNS learner.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the profile owner."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Learner display name or nickname."
+        },
+        "targetFormation": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Target CPNS formation or position."
+        },
+        "targetScore": {
+          "type": "number",
+          "description": "Target TIU CPNS score (50 to 175)."
+        },
+        "dailyGoal": {
+          "type": "number",
+          "description": "Daily practice question goal (1 to 80)."
+        },
+        "avatarColor": {
+          "type": "string",
+          "enum": ["indigo", "emerald", "amber", "rose", "slate", "teal"],
+          "description": "Avatar accent color token."
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "warm", "dark"],
+          "description": "Eye-comfort color theme."
+        },
+        "dyslexia": {
+          "type": "boolean",
+          "description": "Global dyslexia-friendly typography and spacing toggle."
+        },
+        "readingGuide": {
+          "type": "boolean",
+          "description": "Optional reading ruler bar toggle."
+        },
+        "fontScale": {
+          "type": "string",
+          "enum": ["sm", "md", "lg"],
+          "description": "Global reading font scale."
+        },
+        "doneModules": {
+          "type": "array",
+          "description": "Completed module indices (max 10)."
+        },
+        "seenQuestionIds": {
+          "type": "array",
+          "description": "Question IDs attempted by the learner (max 100)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "targetFormation",
+        "targetScore",
+        "dailyGoal",
+        "avatarColor",
+        "theme",
+        "dyslexia",
+        "readingGuide",
+        "fontScale",
+        "doneModules",
+        "seenQuestionIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuizSession": {
+      "title": "QuizSession",
+      "description": "Immutable completed quiz practice or CAT exam session record including per-question mistake outcomes.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique session identifier."
+        },
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner UID matching parent user document."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["study", "exam"],
+          "description": "Quiz mode (study or CAT exam)."
+        },
+        "batch": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20,
+          "description": "Selected batch filter or retry label."
+        },
+        "startedAt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "ISO start timestamp."
+        },
+        "completedAt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "ISO completion timestamp."
+        },
+        "durationSec": {
+          "type": "number",
+          "description": "Elapsed seconds (0 to 86400)."
+        },
+        "totalQuestions": {
+          "type": "number",
+          "description": "Total questions in session (1 to 80)."
+        },
+        "correctCount": {
+          "type": "number",
+          "description": "Correct answers count (0 to 80)."
+        },
+        "wrongCount": {
+          "type": "number",
+          "description": "Incorrect or unanswered count (0 to 80)."
+        },
+        "unansweredCount": {
+          "type": "number",
+          "description": "Unanswered questions count (0 to 80)."
+        },
+        "accuracyPct": {
+          "type": "number",
+          "description": "Accuracy percentage (0 to 100)."
+        },
+        "shuffleQuestions": {
+          "type": "boolean",
+          "description": "Whether question order was shuffled."
+        },
+        "shuffleOptions": {
+          "type": "boolean",
+          "description": "Whether A-E option order was shuffled."
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded per-question attempt outcomes (max 80)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "uid",
+        "mode",
+        "batch",
+        "startedAt",
+        "completedAt",
+        "durationSec",
+        "totalQuestions",
+        "correctCount",
+        "wrongCount",
+        "unansweredCount",
+        "accuracyPct",
+        "shuffleQuestions",
+        "shuffleOptions",
+        "items",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private learner profile, study targets, accessibility settings, and module progress."
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/QuizSession" },
+      "description": "Immutable completed quiz sessions with per-question outcomes for history, error pattern diagnostics, and assessment export."
+    }
+  }
+}

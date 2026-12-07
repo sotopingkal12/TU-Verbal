@@ -6,17 +6,22 @@ import {
   CheckCircle2,
   Clock,
   Flag,
+  History,
   Play,
   RotateCcw,
   Shuffle,
+  Trash2,
   XCircle,
 } from 'lucide-react';
 import type {
   ActiveQuizQuestion,
+  InProgressQuizState,
   ModuleItem,
   QuizConfig,
   QuizMode,
   QuizQuestion,
+  QuizSessionItem,
+  QuizSessionRecord,
 } from '../types';
 import {
   BATCH_META,
@@ -26,6 +31,12 @@ import {
   formatTimer,
 } from '../utils/logicEngine';
 
+export interface RetryRequest {
+  ids: string[];
+  label: string;
+  nonce: number;
+}
+
 interface QuizViewProps {
   bank: readonly QuizQuestion[];
   modules: readonly ModuleItem[];
@@ -34,6 +45,11 @@ interface QuizViewProps {
   onResetSeen: () => void;
   onOpenModule: (moduleIdx: number) => void;
   quickRandomTrigger: number;
+  inProgress: InProgressQuizState | null;
+  onSaveInProgress: (state: InProgressQuizState | null) => void;
+  onCompleteSession: (record: QuizSessionRecord) => void;
+  onOpenHistory: () => void;
+  retryRequest: RetryRequest | null;
 }
 
 type QuizPhase = 'setup' | 'active' | 'summary';
@@ -50,6 +66,11 @@ export function QuizView({
   onResetSeen,
   onOpenModule,
   quickRandomTrigger,
+  inProgress,
+  onSaveInProgress,
+  onCompleteSession,
+  onOpenHistory,
+  retryRequest,
 }: QuizViewProps) {
   const [config, setConfig] = useState<QuizConfig>({
     batch: 'all',
@@ -69,8 +90,13 @@ export function QuizView({
   const [showAllOptionsBreakdown, setShowAllOptionsBreakdown] = useState(false);
   const [confirmSubmit, setConfirmSubmit] = useState(false);
   const [reviewFilter, setReviewFilter] = useState<ReviewFilter>('all');
+  const [sessionLabel, setSessionLabel] = useState<string | undefined>(undefined);
 
+  const startedAtRef = useRef<string>(new Date().toISOString());
   const lastTriggerRef = useRef(quickRandomTrigger);
+  const lastRetryNonceRef = useRef<number>(retryRequest?.nonce ?? 0);
+
+  const bankById = useMemo(() => new Map(bank.map((q) => [q.id, q])), [bank]);
 
   const batchPool = useMemo(
     () => filterQuestionsByBatch(bank, config.batch),
@@ -87,6 +113,35 @@ export function QuizView({
   const effectiveMax = Math.max(1, batchPool.length);
   const clampedCount = Math.min(config.count, effectiveMax);
 
+  const buildInProgressSnapshot = (
+    activeSession: ActiveQuizQuestion[],
+    activeCfg: QuizConfig,
+    idx: number,
+    ans: Record<string, number>,
+    flg: Record<string, boolean>,
+    sec: number,
+    label?: string
+  ): InProgressQuizState => {
+    const optionPermutations: Record<string, number[]> = {};
+    for (const q of activeSession) {
+      optionPermutations[q.id] = q.presentedOptions.map((opt) => {
+        const origIdx = q.options.findIndex((o) => o.text === opt.text);
+        return origIdx >= 0 ? origIdx : 0;
+      });
+    }
+    return {
+      config: activeCfg,
+      questionIds: activeSession.map((q) => q.id),
+      optionPermutations,
+      currentIdx: idx,
+      answers: ans,
+      flagged: flg,
+      elapsedSec: sec,
+      startedAt: startedAtRef.current,
+      label,
+    };
+  };
+
   // Live timer while quiz is active
   useEffect(() => {
     if (phase !== 'active') return;
@@ -96,16 +151,68 @@ export function QuizView({
     return () => window.clearInterval(id);
   }, [phase]);
 
+  // Auto-save active session state on key state changes
+  useEffect(() => {
+    if (phase !== 'active' || session.length === 0) return;
+    onSaveInProgress(
+      buildInProgressSnapshot(
+        session,
+        config,
+        currentIdx,
+        answers,
+        flagged,
+        elapsedSec,
+        sessionLabel
+      )
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase, session, currentIdx, answers, flagged, sessionLabel]);
+
   const launchSession = (customConfig?: QuizConfig) => {
     const activeCfg = customConfig ?? { ...config, count: clampedCount };
     const nextList = buildQuizSession(bank, activeCfg, seenIds);
     if (nextList.length === 0) return;
 
+    startedAtRef.current = new Date().toISOString();
+    setSessionLabel(undefined);
     setSession(nextList);
     setCurrentIdx(0);
     setAnswers({});
     setFlagged({});
     setElapsedSec(0);
+    setShowAllOptionsBreakdown(false);
+    setConfirmSubmit(false);
+    setReviewFilter('all');
+    setPhase('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const resumeSavedSession = () => {
+    if (!inProgress) return;
+    const restored: ActiveQuizQuestion[] = [];
+    for (const qId of inProgress.questionIds) {
+      const base = bankById.get(qId);
+      if (!base) continue;
+      const perm = inProgress.optionPermutations[qId];
+      const presentedOptions =
+        Array.isArray(perm) && perm.length === base.options.length
+          ? perm.map((i) => base.options[i] ?? base.options[0])
+          : base.options.slice();
+      restored.push({ ...base, presentedOptions });
+    }
+    if (restored.length === 0) {
+      onSaveInProgress(null);
+      return;
+    }
+
+    startedAtRef.current = inProgress.startedAt || new Date().toISOString();
+    setConfig(inProgress.config);
+    setSessionLabel(inProgress.label);
+    setSession(restored);
+    setCurrentIdx(Math.max(0, Math.min(restored.length - 1, inProgress.currentIdx)));
+    setAnswers(inProgress.answers ?? {});
+    setFlagged(inProgress.flagged ?? {});
+    setElapsedSec(Math.max(0, inProgress.elapsedSec ?? 0));
     setShowAllOptionsBreakdown(false);
     setConfirmSubmit(false);
     setReviewFilter('all');
@@ -132,9 +239,87 @@ export function QuizView({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [quickRandomTrigger]);
 
+  // Handle external retry trigger from HistoryView (Mistake Bank / Session Log)
+  useEffect(() => {
+    if (!retryRequest || retryRequest.nonce === lastRetryNonceRef.current) return;
+    lastRetryNonceRef.current = retryRequest.nonce;
+    const matched = retryRequest.ids
+      .map((id) => bankById.get(id))
+      .filter((q): q is QuizQuestion => Boolean(q));
+    if (matched.length === 0) return;
+
+    const retryList = buildRetrySession(matched, true);
+    startedAtRef.current = new Date().toISOString();
+    setConfig((prev) => ({
+      ...prev,
+      mode: 'study',
+      shuffleQuestions: true,
+      shuffleOptions: true,
+    }));
+    setSessionLabel(retryRequest.label);
+    setSession(retryList);
+    setCurrentIdx(0);
+    setAnswers({});
+    setFlagged({});
+    setElapsedSec(0);
+    setShowAllOptionsBreakdown(false);
+    setConfirmSubmit(false);
+    setReviewFilter('all');
+    setPhase('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [retryRequest, bankById]);
+
   const finishSession = () => {
     const answeredIds = session.map((q) => q.id);
     onRecordSeen(answeredIds);
+
+    const items: QuizSessionItem[] = session.map((q) => {
+      const chosenIdx = answers[q.id];
+      const chosenOpt = chosenIdx !== undefined ? q.presentedOptions[chosenIdx] : null;
+      const correctOpt = q.presentedOptions.find((o) => o.isCorrect) ?? q.options[0];
+      const unanswered = !chosenOpt;
+      const isCorrect = Boolean(chosenOpt?.isCorrect);
+      return {
+        questionId: q.id,
+        batch: q.batch,
+        scheme: q.scheme,
+        moduleIdx: q.moduleIdx,
+        isCorrect,
+        unanswered,
+        chosenText: chosenOpt?.text ?? '',
+        chosenReason: chosenOpt?.reason ?? '',
+        correctText: correctOpt.text,
+      };
+    });
+
+    const totalQuestions = items.length;
+    const correctCount = items.filter((i) => i.isCorrect).length;
+    const unansweredCount = items.filter((i) => i.unanswered).length;
+    const wrongCount = totalQuestions - correctCount;
+    const accuracyPct =
+      totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 0;
+
+    if (totalQuestions > 0) {
+      const record: QuizSessionRecord = {
+        id: `sess_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        mode: config.mode,
+        batch: sessionLabel ? 'perbaikan' : config.batch,
+        startedAt: startedAtRef.current,
+        completedAt: new Date().toISOString(),
+        durationSec: elapsedSec,
+        totalQuestions,
+        correctCount,
+        wrongCount,
+        unansweredCount,
+        accuracyPct,
+        shuffleQuestions: config.shuffleQuestions,
+        shuffleOptions: config.shuffleOptions,
+        items,
+      };
+      onCompleteSession(record);
+    }
+
+    onSaveInProgress(null);
     setConfirmSubmit(false);
     setPhase('summary');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -179,6 +364,8 @@ export function QuizView({
   const handleRetryMissed = (missedQuestions: QuizQuestion[]) => {
     const retryList = buildRetrySession(missedQuestions, config.shuffleOptions);
     if (retryList.length === 0) return;
+    startedAtRef.current = new Date().toISOString();
+    setSessionLabel(`Ulang ${retryList.length} Soal Salah`);
     setSession(retryList);
     setCurrentIdx(0);
     setAnswers({});
@@ -207,6 +394,42 @@ export function QuizView({
               Seluruh 80 soal telah diaudit secara formal. Urutan soal dan posisi pilihan jawaban (A–E) diacak otomatis setiap sesi agar kamu melatih penalaran murni, bukan hafalan posisi huruf.
             </p>
           </div>
+
+          {/* Saved In-Progress Session Resume Banner */}
+          {inProgress && inProgress.questionIds.length > 0 && (
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--accent)]/35 bg-[var(--accent-soft)] p-4">
+              <div>
+                <div className="text-sm font-bold text-[var(--ink)]">
+                  Ada sesi pengerjaan yang belum selesai
+                </div>
+                <div className="mt-0.5 text-xs text-[var(--ink-muted)] tabular-nums">
+                  {inProgress.config.mode === 'exam' ? 'Simulasi CAT' : 'Mode Belajar'} ·{' '}
+                  {Object.keys(inProgress.answers).length}/{inProgress.questionIds.length} soal terjawab ·{' '}
+                  Waktu {formatTimer(inProgress.elapsedSec)}
+                  {inProgress.label ? ` · ${inProgress.label}` : ''}
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={resumeSavedSession}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-btn)] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-btn-hover)] transition-colors cursor-pointer"
+                >
+                  <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Lanjutkan Sesi</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onSaveInProgress(null)}
+                  aria-label="Hapus sesi tersimpan"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface)] px-3 py-2 text-xs font-semibold text-[var(--ink-muted)] hover:text-[var(--invalid)] cursor-pointer"
+                >
+                  <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Buang</span>
+                </button>
+              </div>
+            </div>
+          )}
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {/* Batch Selection */}
@@ -937,6 +1160,15 @@ export function QuizView({
               <span>Latih Ulang {wrongItems.length} Soal Salah (Acak)</span>
             </button>
           )}
+
+          <button
+            type="button"
+            onClick={onOpenHistory}
+            className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--canvas)] px-4 py-2.5 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--surface-subtle)] transition-colors cursor-pointer"
+          >
+            <History className="h-4 w-4" aria-hidden="true" />
+            <span>Lihat Riwayat &amp; Ekspor Laporan</span>
+          </button>
 
           <button
             type="button"
