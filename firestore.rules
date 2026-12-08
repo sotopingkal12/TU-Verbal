@@ -121,6 +121,19 @@ service cloud.firestore {
         && items.size() <= 80
         && items[0] is map
         && items[0].keys().hasAll(['questionId', 'batch', 'scheme', 'moduleIdx', 'isCorrect', 'unanswered'])
+        && items[0].keys().hasOnly([
+          'questionId',
+          'batch',
+          'scheme',
+          'moduleIdx',
+          'isCorrect',
+          'unanswered',
+          'chosenText',
+          'chosenReason',
+          'correctText',
+          'timeSpentSec',
+          'wasFlagged'
+        ])
         && items[0].questionId is string
         && items[0].questionId.size() >= 1
         && items[0].questionId.size() <= 32
@@ -129,7 +142,12 @@ service cloud.firestore {
         && items[0].scheme.size() <= 120
         && items[0].moduleIdx is number
         && items[0].isCorrect is bool
-        && items[0].unanswered is bool;
+        && items[0].unanswered is bool
+        && (!('chosenText' in items[0]) || (items[0].chosenText is string && items[0].chosenText.size() <= 400))
+        && (!('chosenReason' in items[0]) || (items[0].chosenReason is string && items[0].chosenReason.size() <= 400))
+        && (!('correctText' in items[0]) || (items[0].correctText is string && items[0].correctText.size() <= 400))
+        && (!('timeSpentSec' in items[0]) || (items[0].timeSpentSec is number && items[0].timeSpentSec >= 0 && items[0].timeSpentSec <= 3600))
+        && (!('wasFlagged' in items[0]) || items[0].wasFlagged is bool);
     }
 
     function isValidQuizSession(data, userId, sessionId) {
@@ -167,6 +185,11 @@ service cloud.firestore {
         'shuffleQuestions',
         'shuffleOptions',
         'items',
+        'timeLimitSec',
+        'targetSecPerQuestion',
+        'timedOut',
+        'bknScore',
+        'projectedTiuScore',
         'createdAt'
       ])
       && isValidId(data.id)
@@ -207,6 +230,11 @@ service cloud.firestore {
       && data.shuffleQuestions is bool
       && data.shuffleOptions is bool
       && isValidSessionItems(data.items)
+      && (!('timeLimitSec' in data) || (data.timeLimitSec is number && data.timeLimitSec >= 0 && data.timeLimitSec <= 86400))
+      && (!('targetSecPerQuestion' in data) || (data.targetSecPerQuestion is number && data.targetSecPerQuestion >= 0 && data.targetSecPerQuestion <= 600))
+      && (!('timedOut' in data) || data.timedOut is bool)
+      && (!('bknScore' in data) || (data.bknScore is number && data.bknScore >= 0 && data.bknScore <= 400))
+      && (!('projectedTiuScore' in data) || (data.projectedTiuScore is number && data.projectedTiuScore >= 0 && data.projectedTiuScore <= 175))
       && data.createdAt is timestamp;
     }
 

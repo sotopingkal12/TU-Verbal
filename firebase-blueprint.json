@@ -166,7 +166,27 @@
         },
         "items": {
           "type": "array",
-          "description": "Bounded per-question attempt outcomes (max 80)."
+          "description": "Bounded per-question attempt outcomes including optional timeSpentSec (0..3600) and wasFlagged (max 80)."
+        },
+        "timeLimitSec": {
+          "type": "number",
+          "description": "Optional CAT countdown limit in seconds (0 to 86400)."
+        },
+        "targetSecPerQuestion": {
+          "type": "number",
+          "description": "Optional target pace seconds per question (0 to 600, default 54)."
+        },
+        "timedOut": {
+          "type": "boolean",
+          "description": "Optional flag indicating CAT countdown reached zero and auto-submitted."
+        },
+        "bknScore": {
+          "type": "number",
+          "description": "Optional raw BKN TIU score (+5 per correct answer, 0 to 400)."
+        },
+        "projectedTiuScore": {
+          "type": "number",
+          "description": "Optional projected 35-question TIU scale score (0 to 175)."
         },
         "createdAt": {
           "type": "string",

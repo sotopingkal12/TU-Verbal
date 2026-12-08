@@ -50,6 +50,8 @@ export interface ActiveQuizQuestion extends QuizQuestion {
 
 export type QuizMode = 'study' | 'exam';
 
+export type CatPresetId = 'sprint15' | 'standard35' | 'marathon80' | 'custom';
+
 export interface QuizConfig {
   batch: string; // 'all' | '1' | '2' | '3' | '4' | '5' | '6'
   count: number;
@@ -57,6 +59,12 @@ export interface QuizConfig {
   shuffleQuestions: boolean;
   shuffleOptions: boolean;
   prioritizeUnseen: boolean;
+  /** Countdown limit in seconds for CAT mode (0 or undefined = unlimited). */
+  timeLimitSec?: number;
+  /** Target pacing in seconds per question (BKN TIU standard = 54s). */
+  targetSecPerQuestion?: number;
+  /** Selected CAT preset identifier. */
+  catPreset?: CatPresetId;
 }
 
 export interface QuizSessionItem {
@@ -69,6 +77,10 @@ export interface QuizSessionItem {
   chosenText: string;
   chosenReason: string;
   correctText: string;
+  /** Accumulated seconds spent viewing/solving this specific question. */
+  timeSpentSec?: number;
+  /** Whether the learner flagged this question as "Ragu-ragu". */
+  wasFlagged?: boolean;
 }
 
 export interface QuizSessionRecord {
@@ -86,6 +98,16 @@ export interface QuizSessionRecord {
   shuffleQuestions: boolean;
   shuffleOptions: boolean;
   items: QuizSessionItem[];
+  /** Countdown limit in seconds if CAT timer was active (0 = unlimited). */
+  timeLimitSec?: number;
+  /** Target pacing seconds per question used for this session (default 54). */
+  targetSecPerQuestion?: number;
+  /** True when the CAT countdown hit 00:00 and auto-submitted the session. */
+  timedOut?: boolean;
+  /** Raw BKN TIU score for this session (correctCount * 5). */
+  bknScore?: number;
+  /** Projected 35-question TIU BKN score (0..175; official passing grade = 80). */
+  projectedTiuScore?: number;
 }
 
 export interface InProgressQuizState {
@@ -98,4 +120,8 @@ export interface InProgressQuizState {
   elapsedSec: number;
   startedAt: string;
   label?: string;
+  /** Accumulated active seconds per questionId for accurate resume. */
+  timeSpentByQuestion?: Record<string, number>;
+  /** Whether the learner chose to visually hide the ticking countdown timer. */
+  hideTimer?: boolean;
 }

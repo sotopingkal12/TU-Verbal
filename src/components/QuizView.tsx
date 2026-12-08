@@ -1,20 +1,27 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  AlertTriangle,
   ArrowLeft,
   ArrowRight,
   BookOpen,
   CheckCircle2,
   Clock,
+  Compass,
+  Eye,
+  EyeOff,
   Flag,
+  Gauge,
   History,
   Play,
   RotateCcw,
   Shuffle,
+  Timer,
   Trash2,
   XCircle,
 } from 'lucide-react';
 import type {
   ActiveQuizQuestion,
+  CatPresetId,
   InProgressQuizState,
   ModuleItem,
   QuizConfig,
@@ -30,17 +37,33 @@ import {
   filterQuestionsByBatch,
   formatTimer,
 } from '../utils/logicEngine';
+import {
+  BKN_TARGET_SEC_PER_QUESTION,
+  BKN_TIU_MAX_SCORE,
+  BKN_TIU_PASSING_GRADE,
+  CAT_PRESETS,
+  PACE_OPTIONS,
+  classifySpeedQuadrant,
+  computeBknScores,
+  computeCountdownState,
+  computeSessionSpeedSummary,
+  findNextAttentionIndex,
+  quadrantLabelId,
+} from '../utils/catAnalytics';
 
 export interface RetryRequest {
   ids: string[];
   label: string;
   nonce: number;
+  mode?: QuizMode;
+  targetSecPerQuestion?: number;
 }
 
 interface QuizViewProps {
   bank: readonly QuizQuestion[];
   modules: readonly ModuleItem[];
   seenIds: readonly string[];
+  targetScore: number;
   onRecordSeen: (ids: string[]) => void;
   onResetSeen: () => void;
   onOpenModule: (moduleIdx: number) => void;
@@ -53,15 +76,17 @@ interface QuizViewProps {
 }
 
 type QuizPhase = 'setup' | 'active' | 'summary';
-type ReviewFilter = 'all' | 'wrong' | 'correct';
+type ReviewFilter = 'all' | 'wrong' | 'slow' | 'correct';
+type NavFilter = 'all' | 'unanswered' | 'flagged';
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E'] as const;
-const COUNT_PRESETS = [5, 10, 15, 20, 40, 80] as const;
+const COUNT_PRESETS = [5, 10, 15, 20, 35, 80] as const;
 
 export function QuizView({
   bank,
   modules,
   seenIds,
+  targetScore,
   onRecordSeen,
   onResetSeen,
   onOpenModule,
@@ -79,6 +104,9 @@ export function QuizView({
     shuffleQuestions: true,
     shuffleOptions: true,
     prioritizeUnseen: true,
+    timeLimitSec: 0,
+    targetSecPerQuestion: BKN_TARGET_SEC_PER_QUESTION,
+    catPreset: 'custom',
   });
 
   const [phase, setPhase] = useState<QuizPhase>('setup');
@@ -86,7 +114,11 @@ export function QuizView({
   const [currentIdx, setCurrentIdx] = useState(0);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [flagged, setFlagged] = useState<Record<string, boolean>>({});
+  const [timeSpentByQuestion, setTimeSpentByQuestion] = useState<Record<string, number>>({});
   const [elapsedSec, setElapsedSec] = useState(0);
+  const [hideTimer, setHideTimer] = useState(false);
+  const [navFilter, setNavFilter] = useState<NavFilter>('all');
+  const [timedOutLastSession, setTimedOutLastSession] = useState(false);
   const [showAllOptionsBreakdown, setShowAllOptionsBreakdown] = useState(false);
   const [confirmSubmit, setConfirmSubmit] = useState(false);
   const [reviewFilter, setReviewFilter] = useState<ReviewFilter>('all');
@@ -95,6 +127,14 @@ export function QuizView({
   const startedAtRef = useRef<string>(new Date().toISOString());
   const lastTriggerRef = useRef(quickRandomTrigger);
   const lastRetryNonceRef = useRef<number>(retryRequest?.nonce ?? 0);
+  const hasFinishedRef = useRef(false);
+  const currentQuestionIdRef = useRef<string | null>(null);
+  const timeSpentRef = useRef<Record<string, number>>({});
+  const elapsedRef = useRef(0);
+
+  timeSpentRef.current = timeSpentByQuestion;
+  elapsedRef.current = elapsedSec;
+  currentQuestionIdRef.current = session[currentIdx]?.id ?? null;
 
   const bankById = useMemo(() => new Map(bank.map((q) => [q.id, q])), [bank]);
 
@@ -109,49 +149,164 @@ export function QuizView({
     [batchPool, seenSet]
   );
 
-  // Keep count safely clamped when switching batches
   const effectiveMax = Math.max(1, batchPool.length);
   const clampedCount = Math.min(config.count, effectiveMax);
+  const activeTargetSec = config.targetSecPerQuestion ?? BKN_TARGET_SEC_PER_QUESTION;
+  const computedTimeLimitSec =
+    config.mode === 'exam' && activeTargetSec > 0 ? clampedCount * activeTargetSec : 0;
 
-  const buildInProgressSnapshot = (
-    activeSession: ActiveQuizQuestion[],
-    activeCfg: QuizConfig,
-    idx: number,
-    ans: Record<string, number>,
-    flg: Record<string, boolean>,
-    sec: number,
-    label?: string
-  ): InProgressQuizState => {
-    const optionPermutations: Record<string, number[]> = {};
-    for (const q of activeSession) {
-      optionPermutations[q.id] = q.presentedOptions.map((opt) => {
-        const origIdx = q.options.findIndex((o) => o.text === opt.text);
-        return origIdx >= 0 ? origIdx : 0;
+  const buildInProgressSnapshot = useCallback(
+    (
+      activeSession: ActiveQuizQuestion[],
+      activeCfg: QuizConfig,
+      idx: number,
+      ans: Record<string, number>,
+      flg: Record<string, boolean>,
+      sec: number,
+      perQSec: Record<string, number>,
+      isTimerHidden: boolean,
+      label?: string
+    ): InProgressQuizState => {
+      const optionPermutations: Record<string, number[]> = {};
+      for (const q of activeSession) {
+        optionPermutations[q.id] = q.presentedOptions.map((opt) => {
+          const origIdx = q.options.findIndex((o) => o.text === opt.text);
+          return origIdx >= 0 ? origIdx : 0;
+        });
+      }
+      return {
+        config: activeCfg,
+        questionIds: activeSession.map((q) => q.id),
+        optionPermutations,
+        currentIdx: idx,
+        answers: ans,
+        flagged: flg,
+        elapsedSec: sec,
+        startedAt: startedAtRef.current,
+        label,
+        timeSpentByQuestion: perQSec,
+        hideTimer: isTimerHidden,
+      };
+    },
+    []
+  );
+
+  const finishSession = useCallback(
+    (opts?: { timedOut?: boolean }) => {
+      if (hasFinishedRef.current) return;
+      hasFinishedRef.current = true;
+
+      const isTimedOut = Boolean(opts?.timedOut);
+      const answeredIds = session.map((q) => q.id);
+      onRecordSeen(answeredIds);
+
+      const finalElapsed = elapsedRef.current;
+      const finalPerQ = timeSpentRef.current;
+      const sessionTargetSec =
+        config.targetSecPerQuestion && config.targetSecPerQuestion > 0
+          ? config.targetSecPerQuestion
+          : BKN_TARGET_SEC_PER_QUESTION;
+
+      const items: QuizSessionItem[] = session.map((q) => {
+        const chosenIdx = answers[q.id];
+        const chosenOpt = chosenIdx !== undefined ? q.presentedOptions[chosenIdx] : null;
+        const correctOpt = q.presentedOptions.find((o) => o.isCorrect) ?? q.options[0];
+        const unanswered = !chosenOpt;
+        const isCorrect = Boolean(chosenOpt?.isCorrect);
+        const spent = Math.max(0, Math.min(3600, Math.round(finalPerQ[q.id] ?? 0)));
+        return {
+          questionId: q.id,
+          batch: q.batch,
+          scheme: q.scheme,
+          moduleIdx: q.moduleIdx,
+          isCorrect,
+          unanswered,
+          chosenText: chosenOpt?.text ?? '',
+          chosenReason: chosenOpt?.reason ?? '',
+          correctText: correctOpt.text,
+          timeSpentSec: spent,
+          wasFlagged: Boolean(flagged[q.id]),
+        };
       });
-    }
-    return {
-      config: activeCfg,
-      questionIds: activeSession.map((q) => q.id),
-      optionPermutations,
-      currentIdx: idx,
-      answers: ans,
-      flagged: flg,
-      elapsedSec: sec,
-      startedAt: startedAtRef.current,
-      label,
-    };
-  };
 
-  // Live timer while quiz is active
+      const totalQuestions = items.length;
+      const correctCount = items.filter((i) => i.isCorrect).length;
+      const unansweredCount = items.filter((i) => i.unanswered).length;
+      const wrongCount = totalQuestions - correctCount;
+      const accuracyPct =
+        totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 0;
+      const bkn = computeBknScores(correctCount, totalQuestions);
+
+      if (totalQuestions > 0) {
+        const record: QuizSessionRecord = {
+          id: `sess_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          mode: config.mode,
+          batch: sessionLabel ? 'perbaikan' : config.batch,
+          startedAt: startedAtRef.current,
+          completedAt: new Date().toISOString(),
+          durationSec: finalElapsed,
+          totalQuestions,
+          correctCount,
+          wrongCount,
+          unansweredCount,
+          accuracyPct,
+          shuffleQuestions: config.shuffleQuestions,
+          shuffleOptions: config.shuffleOptions,
+          items,
+          timeLimitSec: config.mode === 'exam' ? Math.max(0, config.timeLimitSec ?? 0) : 0,
+          targetSecPerQuestion: sessionTargetSec,
+          timedOut: isTimedOut,
+          bknScore: bkn.bknScore,
+          projectedTiuScore: bkn.projectedTiuScore,
+        };
+        onCompleteSession(record);
+      }
+
+      setTimedOutLastSession(isTimedOut);
+      onSaveInProgress(null);
+      setConfirmSubmit(false);
+      setPhase('summary');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [
+      answers,
+      config,
+      flagged,
+      onCompleteSession,
+      onRecordSeen,
+      onSaveInProgress,
+      session,
+      sessionLabel,
+    ]
+  );
+
+  // Visibility-aware 1-second session & per-question timer
   useEffect(() => {
     if (phase !== 'active') return;
     const id = window.setInterval(() => {
+      if (document.visibilityState === 'hidden') return;
       setElapsedSec((prev) => prev + 1);
+      const qId = currentQuestionIdRef.current;
+      if (qId) {
+        setTimeSpentByQuestion((prev) => ({
+          ...prev,
+          [qId]: (prev[qId] ?? 0) + 1,
+        }));
+      }
     }, 1000);
     return () => window.clearInterval(id);
   }, [phase]);
 
-  // Auto-save active session state on key state changes
+  // Auto-submit safely once when CAT countdown reaches 00:00
+  useEffect(() => {
+    if (phase !== 'active' || config.mode !== 'exam') return;
+    const limit = config.timeLimitSec ?? 0;
+    if (limit > 0 && elapsedSec >= limit && !hasFinishedRef.current) {
+      finishSession({ timedOut: true });
+    }
+  }, [phase, config.mode, config.timeLimitSec, elapsedSec, finishSession]);
+
+  // Auto-save active session state on key interactions and periodically (every 10s)
   useEffect(() => {
     if (phase !== 'active' || session.length === 0) return;
     onSaveInProgress(
@@ -161,30 +316,105 @@ export function QuizView({
         currentIdx,
         answers,
         flagged,
-        elapsedSec,
+        elapsedRef.current,
+        timeSpentRef.current,
+        hideTimer,
         sessionLabel
       )
     );
+  }, [
+    phase,
+    session,
+    config,
+    currentIdx,
+    answers,
+    flagged,
+    hideTimer,
+    sessionLabel,
+    buildInProgressSnapshot,
+    onSaveInProgress,
+  ]);
+
+  useEffect(() => {
+    if (phase !== 'active' || session.length === 0) return;
+    if (elapsedSec > 0 && elapsedSec % 10 === 0) {
+      onSaveInProgress(
+        buildInProgressSnapshot(
+          session,
+          config,
+          currentIdx,
+          answers,
+          flagged,
+          elapsedSec,
+          timeSpentRef.current,
+          hideTimer,
+          sessionLabel
+        )
+      );
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [phase, session, currentIdx, answers, flagged, sessionLabel]);
+  }, [elapsedSec]);
 
-  const launchSession = (customConfig?: QuizConfig) => {
-    const activeCfg = customConfig ?? { ...config, count: clampedCount };
-    const nextList = buildQuizSession(bank, activeCfg, seenIds);
-    if (nextList.length === 0) return;
+  const launchSession = useCallback(
+    (customConfig?: QuizConfig) => {
+      const baseCfg = customConfig ?? {
+        ...config,
+        count: clampedCount,
+        timeLimitSec: computedTimeLimitSec,
+      };
+      const nextList = buildQuizSession(bank, baseCfg, seenIds);
+      if (nextList.length === 0) return;
 
-    startedAtRef.current = new Date().toISOString();
-    setSessionLabel(undefined);
-    setSession(nextList);
-    setCurrentIdx(0);
-    setAnswers({});
-    setFlagged({});
-    setElapsedSec(0);
-    setShowAllOptionsBreakdown(false);
-    setConfirmSubmit(false);
-    setReviewFilter('all');
-    setPhase('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+      const resolvedLimit =
+        baseCfg.mode === 'exam' && (baseCfg.targetSecPerQuestion ?? BKN_TARGET_SEC_PER_QUESTION) > 0
+          ? baseCfg.timeLimitSec ??
+            nextList.length * (baseCfg.targetSecPerQuestion ?? BKN_TARGET_SEC_PER_QUESTION)
+          : 0;
+      const finalCfg: QuizConfig = {
+        ...baseCfg,
+        count: nextList.length,
+        timeLimitSec: resolvedLimit,
+        targetSecPerQuestion: baseCfg.targetSecPerQuestion ?? BKN_TARGET_SEC_PER_QUESTION,
+      };
+
+      hasFinishedRef.current = false;
+      startedAtRef.current = new Date().toISOString();
+      setConfig(finalCfg);
+      setSessionLabel(undefined);
+      setSession(nextList);
+      setCurrentIdx(0);
+      setAnswers({});
+      setFlagged({});
+      setTimeSpentByQuestion({});
+      setElapsedSec(0);
+      setHideTimer(false);
+      setNavFilter('all');
+      setTimedOutLastSession(false);
+      setShowAllOptionsBreakdown(false);
+      setConfirmSubmit(false);
+      setReviewFilter('all');
+      setPhase('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [bank, clampedCount, computedTimeLimitSec, config, seenIds]
+  );
+
+  const applyCatPreset = (presetId: Exclude<CatPresetId, 'custom'>) => {
+    const spec = CAT_PRESETS.find((p) => p.id === presetId);
+    if (!spec) return;
+    const nextCfg: QuizConfig = {
+      ...config,
+      mode: 'exam',
+      batch: 'all',
+      count: Math.min(spec.count, bank.length),
+      targetSecPerQuestion: spec.targetSecPerQuestion,
+      timeLimitSec: Math.min(spec.count, bank.length) * spec.targetSecPerQuestion,
+      catPreset: presetId,
+      shuffleQuestions: true,
+      shuffleOptions: true,
+      prioritizeUnseen: true,
+    };
+    setConfig(nextCfg);
   };
 
   const resumeSavedSession = () => {
@@ -205,14 +435,24 @@ export function QuizView({
       return;
     }
 
+    hasFinishedRef.current = false;
     startedAtRef.current = inProgress.startedAt || new Date().toISOString();
-    setConfig(inProgress.config);
+    setConfig({
+      ...inProgress.config,
+      targetSecPerQuestion:
+        inProgress.config.targetSecPerQuestion ?? BKN_TARGET_SEC_PER_QUESTION,
+      timeLimitSec: inProgress.config.timeLimitSec ?? 0,
+    });
     setSessionLabel(inProgress.label);
     setSession(restored);
     setCurrentIdx(Math.max(0, Math.min(restored.length - 1, inProgress.currentIdx)));
     setAnswers(inProgress.answers ?? {});
     setFlagged(inProgress.flagged ?? {});
+    setTimeSpentByQuestion(inProgress.timeSpentByQuestion ?? {});
     setElapsedSec(Math.max(0, inProgress.elapsedSec ?? 0));
+    setHideTimer(Boolean(inProgress.hideTimer));
+    setNavFilter('all');
+    setTimedOutLastSession(false);
     setShowAllOptionsBreakdown(false);
     setConfirmSubmit(false);
     setReviewFilter('all');
@@ -232,14 +472,15 @@ export function QuizView({
         shuffleQuestions: true,
         shuffleOptions: true,
         prioritizeUnseen: true,
+        timeLimitSec: 0,
+        targetSecPerQuestion: BKN_TARGET_SEC_PER_QUESTION,
+        catPreset: 'custom',
       };
-      setConfig(quickCfg);
       launchSession(quickCfg);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [quickRandomTrigger]);
+  }, [quickRandomTrigger, config, launchSession]);
 
-  // Handle external retry trigger from HistoryView (Mistake Bank / Session Log)
+  // Handle external retry trigger from HistoryView (Mistake Bank / Speed Drill / Session Log)
   useEffect(() => {
     if (!retryRequest || retryRequest.nonce === lastRetryNonceRef.current) return;
     lastRetryNonceRef.current = retryRequest.nonce;
@@ -249,19 +490,32 @@ export function QuizView({
     if (matched.length === 0) return;
 
     const retryList = buildRetrySession(matched, true);
+    const nextMode: QuizMode = retryRequest.mode ?? 'study';
+    const nextTarget = retryRequest.targetSecPerQuestion ?? BKN_TARGET_SEC_PER_QUESTION;
+    const nextLimit = nextMode === 'exam' && nextTarget > 0 ? retryList.length * nextTarget : 0;
+
+    hasFinishedRef.current = false;
     startedAtRef.current = new Date().toISOString();
     setConfig((prev) => ({
       ...prev,
-      mode: 'study',
+      mode: nextMode,
+      count: retryList.length,
       shuffleQuestions: true,
       shuffleOptions: true,
+      targetSecPerQuestion: nextTarget,
+      timeLimitSec: nextLimit,
+      catPreset: 'custom',
     }));
     setSessionLabel(retryRequest.label);
     setSession(retryList);
     setCurrentIdx(0);
     setAnswers({});
     setFlagged({});
+    setTimeSpentByQuestion({});
     setElapsedSec(0);
+    setHideTimer(false);
+    setNavFilter('all');
+    setTimedOutLastSession(false);
     setShowAllOptionsBreakdown(false);
     setConfirmSubmit(false);
     setReviewFilter('all');
@@ -269,81 +523,27 @@ export function QuizView({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [retryRequest, bankById]);
 
-  const finishSession = () => {
-    const answeredIds = session.map((q) => q.id);
-    onRecordSeen(answeredIds);
+  const handleSelectOption = useCallback(
+    (optionIdx: number) => {
+      const q = session[currentIdx];
+      if (!q || optionIdx < 0 || optionIdx >= q.presentedOptions.length) return;
 
-    const items: QuizSessionItem[] = session.map((q) => {
-      const chosenIdx = answers[q.id];
-      const chosenOpt = chosenIdx !== undefined ? q.presentedOptions[chosenIdx] : null;
-      const correctOpt = q.presentedOptions.find((o) => o.isCorrect) ?? q.options[0];
-      const unanswered = !chosenOpt;
-      const isCorrect = Boolean(chosenOpt?.isCorrect);
-      return {
-        questionId: q.id,
-        batch: q.batch,
-        scheme: q.scheme,
-        moduleIdx: q.moduleIdx,
-        isCorrect,
-        unanswered,
-        chosenText: chosenOpt?.text ?? '',
-        chosenReason: chosenOpt?.reason ?? '',
-        correctText: correctOpt.text,
-      };
-    });
+      if (config.mode === 'study') {
+        if (answers[q.id] !== undefined) return;
+        setAnswers((prev) => ({ ...prev, [q.id]: optionIdx }));
+        onRecordSeen([q.id]);
+      } else {
+        setAnswers((prev) => ({ ...prev, [q.id]: optionIdx }));
+      }
+    },
+    [answers, config.mode, currentIdx, onRecordSeen, session]
+  );
 
-    const totalQuestions = items.length;
-    const correctCount = items.filter((i) => i.isCorrect).length;
-    const unansweredCount = items.filter((i) => i.unanswered).length;
-    const wrongCount = totalQuestions - correctCount;
-    const accuracyPct =
-      totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 0;
-
-    if (totalQuestions > 0) {
-      const record: QuizSessionRecord = {
-        id: `sess_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-        mode: config.mode,
-        batch: sessionLabel ? 'perbaikan' : config.batch,
-        startedAt: startedAtRef.current,
-        completedAt: new Date().toISOString(),
-        durationSec: elapsedSec,
-        totalQuestions,
-        correctCount,
-        wrongCount,
-        unansweredCount,
-        accuracyPct,
-        shuffleQuestions: config.shuffleQuestions,
-        shuffleOptions: config.shuffleOptions,
-        items,
-      };
-      onCompleteSession(record);
-    }
-
-    onSaveInProgress(null);
-    setConfirmSubmit(false);
-    setPhase('summary');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const handleSelectOption = (optionIdx: number) => {
-    const q = session[currentIdx];
-    if (!q) return;
-
-    if (config.mode === 'study') {
-      if (answers[q.id] !== undefined) return; // locked after answering in study mode
-      setAnswers((prev) => ({ ...prev, [q.id]: optionIdx }));
-      onRecordSeen([q.id]);
-    } else {
-      // Exam CAT mode allows changing answers before submitting
-      setAnswers((prev) => ({ ...prev, [q.id]: optionIdx }));
-    }
-  };
-
-  const handleToggleFlag = (questionId: string) => {
+  const handleToggleFlag = useCallback((questionId: string) => {
     setFlagged((prev) => ({ ...prev, [questionId]: !prev[questionId] }));
-  };
+  }, []);
 
-  const handleNext = () => {
+  const handleNext = useCallback(() => {
     setShowAllOptionsBreakdown(false);
     if (currentIdx + 1 < session.length) {
       setCurrentIdx((prev) => prev + 1);
@@ -351,26 +551,111 @@ export function QuizView({
     } else {
       finishSession();
     }
-  };
+  }, [currentIdx, finishSession, session.length]);
 
-  const handlePrev = () => {
+  const handlePrev = useCallback(() => {
     setShowAllOptionsBreakdown(false);
     if (currentIdx > 0) {
       setCurrentIdx((prev) => prev - 1);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-  };
+  }, [currentIdx]);
 
-  const handleRetryMissed = (missedQuestions: QuizQuestion[]) => {
-    const retryList = buildRetrySession(missedQuestions, config.shuffleOptions);
+  // CAT Keyboard Shortcuts (A-E / 1-5 select, Arrows move, R/F toggle flag)
+  useEffect(() => {
+    if (phase !== 'active') return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (document.querySelector('[role="dialog"]')) return;
+
+      const q = session[currentIdx];
+      if (!q) return;
+
+      const key = e.key.toLowerCase();
+      const letterIdx = ['a', 'b', 'c', 'd', 'e'].indexOf(key);
+      const digitIdx = ['1', '2', '3', '4', '5'].indexOf(key);
+      if (letterIdx >= 0) {
+        e.preventDefault();
+        handleSelectOption(letterIdx);
+        return;
+      }
+      if (digitIdx >= 0) {
+        e.preventDefault();
+        handleSelectOption(digitIdx);
+        return;
+      }
+
+      if (config.mode === 'exam') {
+        if (e.key === 'ArrowRight' && currentIdx + 1 < session.length) {
+          e.preventDefault();
+          handleNext();
+        } else if (e.key === 'ArrowLeft' && currentIdx > 0) {
+          e.preventDefault();
+          handlePrev();
+        } else if (key === 'r' || key === 'f') {
+          e.preventDefault();
+          handleToggleFlag(q.id);
+        }
+      } else if (e.key === 'ArrowRight' && answers[q.id] !== undefined) {
+        e.preventDefault();
+        handleNext();
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [
+    answers,
+    config.mode,
+    currentIdx,
+    handleNext,
+    handlePrev,
+    handleSelectOption,
+    handleToggleFlag,
+    phase,
+    session,
+  ]);
+
+  const handleRetryCustomQuestions = (
+    questions: QuizQuestion[],
+    label: string,
+    mode: QuizMode = config.mode
+  ) => {
+    const retryList = buildRetrySession(questions, config.shuffleOptions);
     if (retryList.length === 0) return;
+    const targetSec = BKN_TARGET_SEC_PER_QUESTION;
+    const nextLimit = mode === 'exam' ? retryList.length * targetSec : 0;
+
+    hasFinishedRef.current = false;
     startedAtRef.current = new Date().toISOString();
-    setSessionLabel(`Ulang ${retryList.length} Soal Salah`);
+    setConfig((prev) => ({
+      ...prev,
+      mode,
+      count: retryList.length,
+      targetSecPerQuestion: targetSec,
+      timeLimitSec: nextLimit,
+      catPreset: 'custom',
+    }));
+    setSessionLabel(label);
     setSession(retryList);
     setCurrentIdx(0);
     setAnswers({});
     setFlagged({});
+    setTimeSpentByQuestion({});
     setElapsedSec(0);
+    setHideTimer(false);
+    setNavFilter('all');
+    setTimedOutLastSession(false);
     setShowAllOptionsBreakdown(false);
     setConfirmSubmit(false);
     setReviewFilter('all');
@@ -380,32 +665,38 @@ export function QuizView({
 
   // ==================== SETUP PHASE ====================
   if (phase === 'setup') {
+    const resumeCountdown = inProgress
+      ? computeCountdownState(inProgress.config.timeLimitSec, inProgress.elapsedSec)
+      : null;
+
     return (
-      <div className="mx-auto max-w-[920px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-        <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface)] p-6 sm:p-8">
-          <div className="border-b border-[var(--border-hairline)] pb-5 mb-6">
+      <div className="mx-auto max-w-[960px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+        <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface)] p-6 sm:p-8 space-y-6">
+          <div className="border-b border-[var(--border-hairline)] pb-5">
             <div className="text-xs font-medium text-[var(--ink-muted)] tabular-nums">
               Bank 80 Soal Terverifikasi · 6 Batch Kurikulum · {seenIds.length}/80 pernah dikerjakan
             </div>
             <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-[var(--ink)]">
-              Latihan &amp; Simulasi CAT Silogisme TIU CPNS
+              Latihan &amp; Simulasi CAT BKN TIU CPNS
             </h1>
             <p className="mt-1.5 text-sm text-[var(--ink-muted)] max-w-2xl">
-              Seluruh 80 soal telah diaudit secara formal. Urutan soal dan posisi pilihan jawaban (A–E) diacak otomatis setiap sesi agar kamu melatih penalaran murni, bukan hafalan posisi huruf.
+              Pilih Mode Belajar untuk pembahasan langsung, atau Simulasi CAT BKN dengan hitung mundur resmi 54 detik/soal, skor skala 0–175, dan analisis waktu tiap soal.
             </p>
           </div>
 
           {/* Saved In-Progress Session Resume Banner */}
           {inProgress && inProgress.questionIds.length > 0 && (
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--accent)]/35 bg-[var(--accent-soft)] p-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--accent)]/35 bg-[var(--accent-soft)] p-4">
               <div>
                 <div className="text-sm font-bold text-[var(--ink)]">
                   Ada sesi pengerjaan yang belum selesai
                 </div>
                 <div className="mt-0.5 text-xs text-[var(--ink-muted)] tabular-nums">
-                  {inProgress.config.mode === 'exam' ? 'Simulasi CAT' : 'Mode Belajar'} ·{' '}
+                  {inProgress.config.mode === 'exam' ? 'Simulasi CAT BKN' : 'Mode Belajar'} ·{' '}
                   {Object.keys(inProgress.answers).length}/{inProgress.questionIds.length} soal terjawab ·{' '}
-                  Waktu {formatTimer(inProgress.elapsedSec)}
+                  {resumeCountdown?.isCountdown
+                    ? `Sisa ${formatTimer(resumeCountdown.remainingSec)}`
+                    : `Waktu ${formatTimer(inProgress.elapsedSec)}`}
                   {inProgress.label ? ` · ${inProgress.label}` : ''}
                 </div>
               </div>
@@ -431,8 +722,165 @@ export function QuizView({
             </div>
           )}
 
+          {/* Mode Selector Cards */}
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Pilih mode pengerjaan">
+            <button
+              type="button"
+              role="radio"
+              aria-checked={config.mode === 'study'}
+              onClick={() =>
+                setConfig((prev) => ({
+                  ...prev,
+                  mode: 'study',
+                  timeLimitSec: 0,
+                  catPreset: 'custom',
+                }))
+              }
+              className={`rounded-xl border p-4 text-left transition-colors cursor-pointer ${
+                config.mode === 'study'
+                  ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
+                  : 'border-[var(--border-hairline)] bg-[var(--canvas)] hover:bg-[var(--surface-subtle)]'
+              }`}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-display text-sm font-bold text-[var(--ink)]">
+                  Mode Belajar Terbimbing
+                </span>
+                <span className="text-xs font-semibold text-[var(--accent)]">
+                  {config.mode === 'study' ? 'Dipilih' : 'Pilih'}
+                </span>
+              </div>
+              <p className="mt-1 text-xs text-[var(--ink-muted)]">
+                Pembahasan formal &amp; analisis jebakan langsung muncul setelah menjawab tiap soal, tetap mencatat durasi per soal.
+              </p>
+            </button>
+
+            <button
+              type="button"
+              role="radio"
+              aria-checked={config.mode === 'exam'}
+              onClick={() =>
+                setConfig((prev) => {
+                  const target = prev.targetSecPerQuestion ?? BKN_TARGET_SEC_PER_QUESTION;
+                  return {
+                    ...prev,
+                    mode: 'exam',
+                    targetSecPerQuestion: target,
+                    timeLimitSec: target > 0 ? Math.min(prev.count, effectiveMax) * target : 0,
+                  };
+                })
+              }
+              className={`rounded-xl border p-4 text-left transition-colors cursor-pointer ${
+                config.mode === 'exam'
+                  ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
+                  : 'border-[var(--border-hairline)] bg-[var(--canvas)] hover:bg-[var(--surface-subtle)]'
+              }`}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-display text-sm font-bold text-[var(--ink)]">
+                  Simulasi CAT BKN Resmi
+                </span>
+                <span className="text-xs font-semibold text-[var(--accent)]">
+                  {config.mode === 'exam' ? 'Dipilih' : 'Pilih'}
+                </span>
+              </div>
+              <p className="mt-1 text-xs text-[var(--ink-muted)]">
+                Timer mundur realistis, navigator lompat nomor + Ragu-ragu, skor skala TIU 0–175 (ambang batas 80), dan diagnostik waktu.
+              </p>
+            </button>
+          </div>
+
+          {/* 1-Click CAT BKN Presets when in Exam Mode */}
+          {config.mode === 'exam' && (
+            <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--canvas)] p-4 sm:p-5 space-y-4">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <div>
+                  <h2 className="font-display text-sm font-bold text-[var(--ink)]">
+                    Paket Preset Simulasi CAT BKN
+                  </h2>
+                  <p className="text-xs text-[var(--ink-muted)]">
+                    Skor +5 benar · 0 salah/kosong · Ambang batas TIU 80/175 · Auto-kumpul saat 00:00 · Pintasan A–E, ←/→, R
+                  </p>
+                </div>
+                <span className="font-mono text-xs font-semibold text-[var(--accent)] tabular-nums">
+                  {computedTimeLimitSec > 0
+                    ? `Batas: ${formatTimer(computedTimeLimitSec)}`
+                    : 'Tanpa Batas Waktu'}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                {CAT_PRESETS.map((preset) => {
+                  const isActive =
+                    config.catPreset === preset.id &&
+                    config.batch === 'all' &&
+                    clampedCount === preset.count &&
+                    activeTargetSec === preset.targetSecPerQuestion;
+                  return (
+                    <button
+                      key={preset.id}
+                      type="button"
+                      onClick={() => applyCatPreset(preset.id)}
+                      className={`rounded-lg border p-3.5 text-left transition-colors cursor-pointer ${
+                        isActive
+                          ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
+                          : 'border-[var(--border-hairline)] bg-[var(--surface)] hover:bg-[var(--surface-subtle)]'
+                      }`}
+                    >
+                      <div className="text-sm font-bold text-[var(--ink)]">{preset.title}</div>
+                      <div className="mt-0.5 text-xs text-[var(--ink-muted)] tabular-nums">
+                        {preset.subtitle}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Pace / Time Budget Selector */}
+              <div className="pt-1">
+                <div className="mb-2 text-xs font-semibold text-[var(--ink)]">
+                  Target Tempo &amp; Hitung Mundur
+                </div>
+                <div
+                  role="group"
+                  aria-label="Target tempo per soal"
+                  className="grid grid-cols-2 gap-2 sm:grid-cols-4"
+                >
+                  {PACE_OPTIONS.map((opt) => {
+                    const selected = activeTargetSec === opt.sec;
+                    return (
+                      <button
+                        key={opt.sec}
+                        type="button"
+                        onClick={() =>
+                          setConfig((prev) => ({
+                            ...prev,
+                            targetSecPerQuestion: opt.sec,
+                            timeLimitSec: opt.sec > 0 ? clampedCount * opt.sec : 0,
+                            catPreset: 'custom',
+                          }))
+                        }
+                        aria-pressed={selected}
+                        className={`rounded-lg border px-3 py-2 text-left transition-colors cursor-pointer ${
+                          selected
+                            ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
+                            : 'border-[var(--border-hairline)] bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--surface-subtle)]'
+                        }`}
+                      >
+                        <div className="font-mono text-xs font-bold tabular-nums">{opt.label}</div>
+                        <div className="mt-0.5 text-[11px] text-[var(--ink-muted)] leading-snug">
+                          {opt.desc}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Batch & Question Count Controls */}
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {/* Batch Selection */}
             <div className="space-y-1.5">
               <label
                 htmlFor="quiz-batch"
@@ -446,11 +894,17 @@ export function QuizView({
                 onChange={(e) => {
                   const nextBatch = e.target.value;
                   const nextMax = filterQuestionsByBatch(bank, nextBatch).length;
-                  setConfig((prev) => ({
-                    ...prev,
-                    batch: nextBatch,
-                    count: Math.min(prev.count, nextMax),
-                  }));
+                  setConfig((prev) => {
+                    const nextCount = Math.min(prev.count, nextMax);
+                    const target = prev.targetSecPerQuestion ?? BKN_TARGET_SEC_PER_QUESTION;
+                    return {
+                      ...prev,
+                      batch: nextBatch,
+                      count: nextCount,
+                      catPreset: 'custom',
+                      timeLimitSec: prev.mode === 'exam' && target > 0 ? nextCount * target : 0,
+                    };
+                  });
                 }}
                 className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--canvas)] px-3.5 py-2.5 text-sm text-[var(--ink)]"
               >
@@ -465,34 +919,7 @@ export function QuizView({
               </p>
             </div>
 
-            {/* Mode Selection */}
-            <div className="space-y-1.5">
-              <label
-                htmlFor="quiz-mode"
-                className="block text-xs font-semibold text-[var(--ink)]"
-              >
-                Mode Pengerjaan
-              </label>
-              <select
-                id="quiz-mode"
-                value={config.mode}
-                onChange={(e) =>
-                  setConfig((prev) => ({ ...prev, mode: e.target.value as QuizMode }))
-                }
-                className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--canvas)] px-3.5 py-2.5 text-sm text-[var(--ink)]"
-              >
-                <option value="study">Mode Belajar (Pembahasan Langsung per Soal)</option>
-                <option value="exam">Mode Ujian CAT (Navigator Soal + Timer + Skor Akhir)</option>
-              </select>
-              <p className="text-xs text-[var(--ink-muted)]">
-                {config.mode === 'study'
-                  ? 'Langsung tampilkan bukti formal dan analisis jebakan setelah menjawab.'
-                  : 'Navigasi bebas antar nomor soal, tandai ragu-ragu, lalu evaluasi di akhir.'}
-              </p>
-            </div>
-
-            {/* Question Count */}
-            <div className="space-y-2 md:col-span-2">
+            <div className="space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <label
                   htmlFor="quiz-count"
@@ -501,7 +928,10 @@ export function QuizView({
                   Jumlah Soal (1–{effectiveMax})
                 </label>
                 <span className="font-mono text-xs text-[var(--ink-muted)] tabular-nums">
-                  Terpilih: {clampedCount} soal
+                  {clampedCount} soal
+                  {config.mode === 'exam' && computedTimeLimitSec > 0
+                    ? ` · ${formatTimer(computedTimeLimitSec)}`
+                    : ''}
                 </span>
               </div>
 
@@ -518,9 +948,17 @@ export function QuizView({
                     const next = Number.isNaN(parsed)
                       ? 1
                       : Math.max(1, Math.min(effectiveMax, parsed));
-                    setConfig((prev) => ({ ...prev, count: next }));
+                    setConfig((prev) => {
+                      const target = prev.targetSecPerQuestion ?? BKN_TARGET_SEC_PER_QUESTION;
+                      return {
+                        ...prev,
+                        count: next,
+                        catPreset: 'custom',
+                        timeLimitSec: prev.mode === 'exam' && target > 0 ? next * target : 0,
+                      };
+                    });
                   }}
-                  className="w-24 rounded-lg border border-[var(--border-hairline)] bg-[var(--canvas)] px-3 py-2 font-mono text-sm font-semibold text-[var(--ink)] tabular-nums"
+                  className="w-20 rounded-lg border border-[var(--border-hairline)] bg-[var(--canvas)] px-3 py-2 font-mono text-sm font-semibold text-[var(--ink)] tabular-nums"
                 />
 
                 <div className="flex flex-wrap gap-1.5" role="group" aria-label="Preset jumlah soal">
@@ -532,8 +970,18 @@ export function QuizView({
                         key={preset}
                         type="button"
                         disabled={disabled}
-                        onClick={() => setConfig((prev) => ({ ...prev, count: preset }))}
-                        className={`rounded-lg border px-3 py-2 font-mono text-xs font-semibold transition-colors tabular-nums ${
+                        onClick={() =>
+                          setConfig((prev) => {
+                            const target = prev.targetSecPerQuestion ?? BKN_TARGET_SEC_PER_QUESTION;
+                            return {
+                              ...prev,
+                              count: preset,
+                              catPreset: 'custom',
+                              timeLimitSec: prev.mode === 'exam' && target > 0 ? preset * target : 0,
+                            };
+                          })
+                        }
+                        className={`rounded-lg border px-2.5 py-2 font-mono text-xs font-semibold transition-colors tabular-nums ${
                           disabled
                             ? 'cursor-not-allowed border-[var(--border-hairline)] bg-[var(--surface-subtle)]/50 text-[var(--ink-muted)] opacity-40'
                             : isSelected
@@ -545,26 +993,13 @@ export function QuizView({
                       </button>
                     );
                   })}
-                  {!COUNT_PRESETS.includes(effectiveMax as (typeof COUNT_PRESETS)[number]) && (
-                    <button
-                      type="button"
-                      onClick={() => setConfig((prev) => ({ ...prev, count: effectiveMax }))}
-                      className={`rounded-lg border px-3 py-2 font-mono text-xs font-semibold transition-colors cursor-pointer tabular-nums ${
-                        clampedCount === effectiveMax
-                          ? 'border-[var(--accent)] bg-[var(--accent)] text-white'
-                          : 'border-[var(--border-hairline)] bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--surface-subtle)]'
-                      }`}
-                    >
-                      Semua ({effectiveMax})
-                    </button>
-                  )}
                 </div>
               </div>
             </div>
           </div>
 
           {/* Randomization Panel */}
-          <div className="mt-6 rounded-xl border border-[var(--border-hairline)] bg-[var(--canvas)] p-4 sm:p-5">
+          <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--canvas)] p-4 sm:p-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-sm font-semibold text-[var(--ink)]">
                 <Shuffle className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
@@ -594,7 +1029,7 @@ export function QuizView({
                 <span>
                   <strong className="block text-[var(--ink)]">Acak urutan soal</strong>
                   <span className="text-[var(--ink-muted)]">
-                    Soal muncul dalam urutan acak baru setiap sesi.
+                    Urutan acak baru setiap sesi.
                   </span>
                 </span>
               </label>
@@ -611,7 +1046,7 @@ export function QuizView({
                 <span>
                   <strong className="block text-[var(--ink)]">Acak pilihan A–E</strong>
                   <span className="text-[var(--ink-muted)]">
-                    Posisi jawaban benar diacak agar tidak menghafal huruf.
+                    Mencegah hafalan posisi huruf.
                   </span>
                 </span>
               </label>
@@ -628,14 +1063,14 @@ export function QuizView({
                 <span>
                   <strong className="block text-[var(--ink)]">Utamakan soal baru</strong>
                   <span className="text-[var(--ink-muted)]">
-                    Prioritaskan soal yang belum pernah dikerjakan dahulu.
+                    Prioritaskan soal yang belum diuji.
                   </span>
                 </span>
               </label>
             </div>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-4">
             <button
               type="button"
               onClick={() => launchSession()}
@@ -643,16 +1078,16 @@ export function QuizView({
             >
               <Play className="h-4 w-4" aria-hidden="true" />
               <span>
-                Mulai Latihan ({clampedCount} Soal{config.shuffleQuestions ? ' Acak' : ''})
+                {config.mode === 'exam'
+                  ? `Mulai Simulasi CAT (${clampedCount} Soal${computedTimeLimitSec > 0 ? ` · ${formatTimer(computedTimeLimitSec)}` : ''})`
+                  : `Mulai Latihan (${clampedCount} Soal${config.shuffleQuestions ? ' Acak' : ''})`}
               </span>
             </button>
 
             <span className="text-xs text-[var(--ink-muted)]">
-              {config.shuffleQuestions && config.shuffleOptions
-                ? 'Soal & pilihan A–E akan diacak secara otomatis'
-                : config.shuffleQuestions
-                  ? 'Urutan soal diacak · pilihan tetap'
-                  : 'Urutan soal berurutan sesuai batch'}
+              {config.mode === 'exam'
+                ? 'Durasi per soal & tanda Ragu-ragu direkam otomatis'
+                : 'Soal & pilihan A–E diacak otomatis'}
             </span>
           </div>
         </div>
@@ -671,22 +1106,50 @@ export function QuizView({
     const chosenOption = hasAnswered ? q.presentedOptions[selectedIdx] : null;
     const answeredCount = Object.keys(answers).length;
     const unansweredCount = total - answeredCount;
+    const flaggedCount = session.filter((item) => flagged[item.id]).length;
     const isStudy = config.mode === 'study';
     const progressPct = isStudy
       ? Math.round(((currentIdx + (hasAnswered ? 1 : 0)) / total) * 100)
       : Math.round((answeredCount / total) * 100);
     const modTarget = modules[q.moduleIdx] ?? modules[0];
 
+    const countdown = computeCountdownState(
+      isStudy ? 0 : config.timeLimitSec,
+      elapsedSec
+    );
+    const currentQuestionSec = timeSpentByQuestion[q.id] ?? 0;
+    const paceTarget =
+      config.targetSecPerQuestion && config.targetSecPerQuestion > 0
+        ? config.targetSecPerQuestion
+        : BKN_TARGET_SEC_PER_QUESTION;
+    const isOverPaceOnCurrent = !isStudy && currentQuestionSec > paceTarget;
+    const nextAttentionIdx = findNextAttentionIndex(session, currentIdx, answers, flagged);
+
+    const timerToneClass =
+      countdown.urgency === 'critical' || countdown.urgency === 'expired'
+        ? 'text-[var(--invalid)]'
+        : countdown.urgency === 'warn'
+          ? 'text-[var(--warn)]'
+          : 'text-[var(--accent)]';
+
+    const navIndices = session
+      .map((item, idx) => ({ item, idx }))
+      .filter(({ item }) => {
+        if (navFilter === 'unanswered') return answers[item.id] === undefined;
+        if (navFilter === 'flagged') return Boolean(flagged[item.id]);
+        return true;
+      });
+
     return (
-      <div className="mx-auto max-w-[1200px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+      <div className="mx-auto max-w-[1240px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
         <div
           className={`grid grid-cols-1 gap-6 items-start ${
-            !isStudy ? 'lg:grid-cols-[minmax(0,1fr)_272px]' : 'max-w-[840px] mx-auto'
+            !isStudy ? 'lg:grid-cols-[minmax(0,1fr)_300px]' : 'max-w-[840px] mx-auto'
           }`}
         >
-          {/* Main Question Card */}
+          {/* Main Question Stage */}
           <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface)] p-5 sm:p-8">
-            {/* Session Meta Bar */}
+            {/* Session Meta & Timer Bar */}
             <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border-hairline)]">
               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[var(--ink-muted)] tabular-nums">
                 <strong className="font-display text-sm font-bold text-[var(--ink)]">
@@ -696,19 +1159,63 @@ export function QuizView({
                 <span>Batch {q.batch}</span>
                 <span aria-hidden="true">·</span>
                 <span className="font-mono">{q.id}</span>
-                {config.shuffleQuestions && (
+                {!hideTimer && (
                   <>
                     <span aria-hidden="true">·</span>
-                    <span>Diacak</span>
+                    <span
+                      className={`font-mono ${isOverPaceOnCurrent ? 'font-semibold text-[var(--warn)]' : ''}`}
+                    >
+                      Soal ini: {currentQuestionSec} dtk
+                    </span>
                   </>
                 )}
               </div>
 
-              <div className="flex items-center gap-2.5">
-                <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--accent)] tabular-nums">
-                  <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{formatTimer(elapsedSec)}</span>
+              <div className="flex flex-wrap items-center gap-2">
+                {/* Countdown / Elapsed Display */}
+                <span
+                  data-testid="cat-timer-display"
+                  className={`inline-flex items-center gap-1.5 font-mono text-xs font-semibold tabular-nums ${timerToneClass}`}
+                >
+                  {countdown.isCountdown ? (
+                    <Timer className="h-3.5 w-3.5" aria-hidden="true" />
+                  ) : (
+                    <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                  )}
+                  <span>
+                    {hideTimer
+                      ? countdown.urgency === 'critical'
+                        ? 'Waktu menipis'
+                        : countdown.urgency === 'warn'
+                          ? 'Sisa <=25%'
+                          : 'Timer disembunyikan'
+                      : countdown.isCountdown
+                        ? `Sisa ${formatTimer(countdown.remainingSec)}`
+                        : formatTimer(elapsedSec)}
+                  </span>
                 </span>
+
+                {!isStudy && (
+                  <button
+                    type="button"
+                    onClick={() => setHideTimer((prev) => !prev)}
+                    aria-pressed={hideTimer}
+                    title={hideTimer ? 'Tampilkan kembali angka timer' : 'Sembunyikan angka timer agar lebih tenang (tetap berjalan)'}
+                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--canvas)] px-2.5 py-1.5 text-xs font-semibold text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors cursor-pointer"
+                  >
+                    {hideTimer ? (
+                      <>
+                        <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Tampilkan Timer</span>
+                      </>
+                    ) : (
+                      <>
+                        <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Sembunyikan</span>
+                      </>
+                    )}
+                  </button>
+                )}
 
                 {isStudy && (
                   <button
@@ -732,6 +1239,27 @@ export function QuizView({
               </div>
             </div>
 
+            {/* Calm Urgency / Pace Advisory Banner (Dual-Coded, Non-Flashing) */}
+            {!isStudy && (countdown.urgency === 'critical' || isOverPaceOnCurrent) && (
+              <div
+                role="status"
+                className={`mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3.5 py-2 text-xs ${
+                  countdown.urgency === 'critical'
+                    ? 'border-[var(--invalid)]/35 bg-[var(--invalid-soft)] text-[var(--invalid)]'
+                    : 'border-[var(--warn)]/35 bg-[var(--warn-soft)] text-[var(--warn)]'
+                }`}
+              >
+                <span className="inline-flex items-center gap-1.5 font-semibold">
+                  <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>
+                    {countdown.urgency === 'critical'
+                      ? `Perhatian: sisa waktu tinggal ${formatTimer(countdown.remainingSec)}. Pastikan semua soal terisi.`
+                      : `Sudah ${currentQuestionSec} dtk di soal ini (target ${paceTarget} dtk). Pertimbangkan tandai Ragu & lanjut dulu.`}
+                  </span>
+                </span>
+              </div>
+            )}
+
             {/* Progress Bar */}
             <div className="mt-4 mb-6 h-1.5 w-full overflow-hidden rounded-full bg-[var(--surface-subtle)]">
               <div
@@ -740,7 +1268,7 @@ export function QuizView({
               />
             </div>
 
-            {/* Premise Box (Refined Hairline Surface — No Thick Left Border) */}
+            {/* Premise Box */}
             <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--canvas)] p-4 sm:p-5 text-[0.98rem] leading-relaxed text-[var(--ink)]">
               <div className="mb-1.5 text-xs font-semibold text-[var(--ink-muted)]">
                 Premis
@@ -759,8 +1287,7 @@ export function QuizView({
                 const isSelected = selectedIdx === oIdx;
                 let stateClass =
                   'border-[var(--border-hairline)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]/50';
-                let letterClass =
-                  'bg-[var(--surface-subtle)] text-[var(--ink)]';
+                let letterClass = 'bg-[var(--surface-subtle)] text-[var(--ink)]';
 
                 if (isStudy && hasAnswered) {
                   if (opt.isCorrect) {
@@ -789,7 +1316,7 @@ export function QuizView({
                     aria-checked={isSelected}
                     disabled={isStudy && hasAnswered}
                     onClick={() => handleSelectOption(oIdx)}
-                    className={`flex w-full items-start gap-3.5 rounded-xl border p-3.5 sm:p-4 text-left text-sm leading-relaxed transition-colors ${
+                    className={`flex min-h-[48px] w-full items-start gap-3.5 rounded-xl border p-3.5 sm:p-4 text-left text-sm leading-relaxed transition-colors ${
                       isStudy && hasAnswered ? 'cursor-default' : 'cursor-pointer'
                     } ${stateClass}`}
                   >
@@ -839,8 +1366,8 @@ export function QuizView({
                       </>
                     )}
                   </span>
-                  <span className="text-xs text-[var(--ink-muted)]">
-                    Pola: <strong className="text-[var(--ink)]">{q.scheme}</strong>
+                  <span className="text-xs text-[var(--ink-muted)] tabular-nums">
+                    Pola: <strong className="text-[var(--ink)]">{q.scheme}</strong> · {currentQuestionSec} dtk
                   </span>
                 </div>
 
@@ -906,12 +1433,12 @@ export function QuizView({
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] pt-5">
               {!isStudy ? (
                 <>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <button
                       type="button"
                       disabled={currentIdx === 0}
                       onClick={handlePrev}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface)] px-3.5 py-2 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--surface-subtle)] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface)] px-3.5 py-2 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--surface-subtle)] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                     >
                       <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                       <span>Sebelumnya</span>
@@ -921,7 +1448,7 @@ export function QuizView({
                       type="button"
                       onClick={() => handleToggleFlag(q.id)}
                       aria-pressed={Boolean(flagged[q.id])}
-                      className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-sm font-semibold transition-colors cursor-pointer ${
+                      className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border px-3.5 py-2 text-sm font-semibold transition-colors cursor-pointer ${
                         flagged[q.id]
                           ? 'border-[var(--warn)] bg-[var(--warn-soft)] text-[var(--warn)]'
                           : 'border-[var(--border-hairline)] bg-[var(--surface)] text-[var(--ink-muted)] hover:text-[var(--ink)]'
@@ -936,18 +1463,20 @@ export function QuizView({
                     <button
                       type="button"
                       onClick={handleNext}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-btn)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--accent-btn-hover)] transition-colors cursor-pointer"
+                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[var(--accent-btn)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--accent-btn-hover)] transition-colors cursor-pointer"
                     >
-                      <span>Soal Berikutnya</span>
+                      <span>Simpan &amp; Lanjut</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </button>
                   ) : (
                     <button
                       type="button"
                       onClick={() =>
-                        unansweredCount > 0 ? setConfirmSubmit(true) : finishSession()
+                        unansweredCount > 0 || flaggedCount > 0
+                          ? setConfirmSubmit(true)
+                          : finishSession()
                       }
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--valid)] px-4 py-2 text-sm font-semibold text-white hover:opacity-90 transition-opacity cursor-pointer"
+                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[var(--valid)] px-4 py-2 text-sm font-semibold text-white hover:opacity-90 transition-opacity cursor-pointer"
                     >
                       <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                       <span>Selesai &amp; Nilai</span>
@@ -972,11 +1501,18 @@ export function QuizView({
               )}
             </div>
 
+            {!isStudy && (
+              <div className="mt-3 text-[11px] text-[var(--ink-muted)]">
+                Pintasan keyboard: A–E pilih jawaban · ← / → pindah nomor · R tandai Ragu-ragu
+              </div>
+            )}
+
             {/* Inline Exam Submission Confirmation */}
             {!isStudy && confirmSubmit && (
               <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--warn)]/40 bg-[var(--warn-soft)] p-4 text-sm">
                 <span className="text-[var(--ink)]">
-                  Masih ada <strong>{unansweredCount}</strong> soal belum dijawab. Tetap kumpulkan sekarang?
+                  Masih ada <strong>{unansweredCount}</strong> soal belum dijawab
+                  {flaggedCount > 0 ? ` dan ${flaggedCount} soal ditandai ragu-ragu` : ''}. Tetap kumpulkan sekarang?
                 </span>
                 <div className="flex items-center gap-2">
                   <button
@@ -988,8 +1524,8 @@ export function QuizView({
                   </button>
                   <button
                     type="button"
-                    onClick={finishSession}
-                    className="rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-white cursor-pointer"
+                    onClick={() => finishSession()}
+                    className="rounded-lg bg-[var(--accent-btn)] px-3 py-1.5 text-xs font-semibold text-white cursor-pointer"
                   >
                     Ya, Selesaikan Ujian
                   </button>
@@ -998,77 +1534,147 @@ export function QuizView({
             )}
           </div>
 
-          {/* Exam CAT Question Navigator Sidebar */}
+          {/* Exam CAT Question Navigator Deck */}
           {!isStudy && (
-            <aside className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface)] p-5 lg:sticky lg:top-20">
-              <div className="mb-3 flex items-center justify-between">
+            <aside className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface)] p-5 lg:sticky lg:top-20 space-y-4">
+              <div className="flex items-center justify-between">
                 <h3 className="font-display text-sm font-bold text-[var(--ink)]">
-                  Navigator CAT
+                  Navigator CAT BKN
                 </h3>
                 <span className="font-mono text-xs text-[var(--ink-muted)] tabular-nums">
-                  {answeredCount}/{total} terjawab
+                  Target {paceTarget} dtk
                 </span>
               </div>
 
-              <div className="grid grid-cols-5 gap-1.5">
-                {session.map((item, idx) => {
-                  const isCurrent = idx === currentIdx;
-                  const isAnswered = answers[item.id] !== undefined;
-                  const isFlagged = Boolean(flagged[item.id]);
-
-                  let btnTone =
-                    'border-[var(--border-hairline)] bg-[var(--canvas)] text-[var(--ink-muted)]';
-                  if (isFlagged) {
-                    btnTone =
-                      'border-[var(--warn)] bg-[var(--warn-soft)] text-[var(--warn)]';
-                  } else if (isAnswered) {
-                    btnTone =
-                      'border-[var(--valid)]/50 bg-[var(--valid-soft)] text-[var(--valid)]';
-                  }
-
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => {
-                        setCurrentIdx(idx);
-                        setConfirmSubmit(false);
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                      }}
-                      aria-label={`Nomor ${idx + 1}${isAnswered ? ', terjawab' : ', belum dijawab'}${isFlagged ? ', ragu-ragu' : ''}`}
-                      className={`h-9 rounded-lg border font-mono text-xs font-semibold transition-all cursor-pointer tabular-nums ${btnTone} ${
-                        isCurrent ? 'ring-2 ring-[var(--accent)] ring-offset-1' : ''
-                      }`}
-                    >
-                      {idx + 1}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="mt-4 space-y-1.5 border-t border-[var(--border-hairline)] pt-3 text-xs text-[var(--ink-muted)]">
-                <div className="flex items-center gap-2">
-                  <span className="h-3 w-3 rounded-xs border border-[var(--valid)]/60 bg-[var(--valid-soft)]" />
-                  <span>Sudah dijawab</span>
+              {/* 3-Metric Compact Status Strip */}
+              <div className="grid grid-cols-3 gap-2 text-center">
+                <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--canvas)] py-2 px-1">
+                  <div className="font-mono text-base font-bold text-[var(--valid)] tabular-nums">
+                    {answeredCount}
+                  </div>
+                  <div className="text-[11px] text-[var(--ink-muted)]">Terjawab</div>
                 </div>
-                <div className="flex items-center gap-2">
-                  <span className="h-3 w-3 rounded-xs border border-[var(--warn)] bg-[var(--warn-soft)]" />
-                  <span>Ditandai ragu-ragu</span>
+                <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--canvas)] py-2 px-1">
+                  <div className="font-mono text-base font-bold text-[var(--warn)] tabular-nums">
+                    {flaggedCount}
+                  </div>
+                  <div className="text-[11px] text-[var(--ink-muted)]">Ragu</div>
                 </div>
-                <div className="flex items-center gap-2">
-                  <span className="h-3 w-3 rounded-xs border border-[var(--border-hairline)] bg-[var(--canvas)]" />
-                  <span>Belum dijawab</span>
+                <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--canvas)] py-2 px-1">
+                  <div className="font-mono text-base font-bold text-[var(--ink)] tabular-nums">
+                    {unansweredCount}
+                  </div>
+                  <div className="text-[11px] text-[var(--ink-muted)]">Kosong</div>
                 </div>
               </div>
+
+              {/* Quick Filter Tabs */}
+              <div
+                role="group"
+                aria-label="Filter nomor navigator CAT"
+                className="grid grid-cols-3 gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] p-0.5"
+              >
+                {(
+                  [
+                    { id: 'all', label: 'Semua' },
+                    { id: 'unanswered', label: 'Kosong' },
+                    { id: 'flagged', label: 'Ragu' },
+                  ] as { id: NavFilter; label: string }[]
+                ).map((f) => (
+                  <button
+                    key={f.id}
+                    type="button"
+                    onClick={() => setNavFilter(f.id)}
+                    aria-pressed={navFilter === f.id}
+                    className={`rounded-md py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                      navFilter === f.id
+                        ? 'bg-[var(--surface)] text-[var(--accent)] shadow-xs'
+                        : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
+                    }`}
+                  >
+                    {f.label}
+                  </button>
+                ))}
+              </div>
+
+              {/* Number Grid */}
+              {navIndices.length === 0 ? (
+                <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--canvas)] p-3 text-center text-xs text-[var(--ink-muted)]">
+                  Tidak ada soal pada filter ini.
+                </div>
+              ) : (
+                <div className="grid grid-cols-5 gap-1.5 max-h-[260px] overflow-y-auto p-1">
+                  {navIndices.map(({ item, idx }) => {
+                    const isCurrent = idx === currentIdx;
+                    const isAnswered = answers[item.id] !== undefined;
+                    const isFlagged = Boolean(flagged[item.id]);
+                    const spent = timeSpentByQuestion[item.id] ?? 0;
+
+                    let btnTone =
+                      'border-[var(--border-hairline)] bg-[var(--canvas)] text-[var(--ink-muted)]';
+                    if (isFlagged) {
+                      btnTone =
+                        'border-[var(--warn)] bg-[var(--warn-soft)] text-[var(--warn)]';
+                    } else if (isAnswered) {
+                      btnTone =
+                        'border-[var(--valid)]/50 bg-[var(--valid-soft)] text-[var(--valid)]';
+                    }
+
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => {
+                          setCurrentIdx(idx);
+                          setConfirmSubmit(false);
+                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }}
+                        aria-label={`Nomor ${idx + 1}${isAnswered ? ', terjawab' : ', belum dijawab'}${isFlagged ? ', ragu-ragu' : ''}${spent > 0 ? `, ${spent} detik` : ''}`}
+                        className={`relative h-9 rounded-lg border font-mono text-xs font-semibold transition-all cursor-pointer tabular-nums ${btnTone} ${
+                          isCurrent ? 'ring-2 ring-[var(--accent)] ring-offset-1' : ''
+                        }`}
+                      >
+                        {idx + 1}
+                        {isFlagged && (
+                          <span
+                            aria-hidden="true"
+                            className="absolute right-0.5 top-0.5 text-[9px] leading-none"
+                          >
+                            ⚑
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
+              {/* Jump to Next Unanswered / Flagged */}
+              {nextAttentionIdx !== null && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCurrentIdx(nextAttentionIdx);
+                    setConfirmSubmit(false);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--canvas)] px-3 py-2 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--surface-subtle)] transition-colors cursor-pointer"
+                >
+                  <Compass className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+                  <span>Lompat ke Kosong / Ragu (#{nextAttentionIdx + 1})</span>
+                </button>
+              )}
 
               <button
                 type="button"
                 onClick={() =>
-                  unansweredCount > 0 ? setConfirmSubmit(true) : finishSession()
+                  unansweredCount > 0 || flaggedCount > 0
+                    ? setConfirmSubmit(true)
+                    : finishSession()
                 }
-                className="mt-4 w-full rounded-lg bg-[var(--valid)] px-4 py-2 text-xs font-semibold text-white hover:opacity-90 transition-opacity cursor-pointer"
+                className="w-full rounded-lg bg-[var(--valid)] px-4 py-2.5 text-xs font-semibold text-white hover:opacity-90 transition-opacity cursor-pointer"
               >
-                Selesai &amp; Lihat Nilai
+                Selesai &amp; Lihat Nilai CAT
               </button>
             </aside>
           )}
@@ -1078,66 +1684,249 @@ export function QuizView({
   }
 
   // ==================== SUMMARY PHASE ====================
+  const sessionTargetSec =
+    config.targetSecPerQuestion && config.targetSecPerQuestion > 0
+      ? config.targetSecPerQuestion
+      : BKN_TARGET_SEC_PER_QUESTION;
+
   const evaluated = session.map((q) => {
     const chosenIdx = answers[q.id];
     const chosenOpt = chosenIdx !== undefined ? q.presentedOptions[chosenIdx] : null;
     const correctOpt = q.presentedOptions.find((o) => o.isCorrect) ?? q.options[0];
     const isCorrect = Boolean(chosenOpt?.isCorrect);
-    return { q, chosenIdx, chosenOpt, correctOpt, isCorrect };
+    const timeSpentSec = Math.max(0, Math.round(timeSpentByQuestion[q.id] ?? 0));
+    const wasFlagged = Boolean(flagged[q.id]);
+    const quadrant = classifySpeedQuadrant(isCorrect, timeSpentSec, sessionTargetSec);
+    return { q, chosenIdx, chosenOpt, correctOpt, isCorrect, timeSpentSec, wasFlagged, quadrant };
   });
+
+  const summaryItems: QuizSessionItem[] = evaluated.map((e) => ({
+    questionId: e.q.id,
+    batch: e.q.batch,
+    scheme: e.q.scheme,
+    moduleIdx: e.q.moduleIdx,
+    isCorrect: e.isCorrect,
+    unanswered: !e.chosenOpt,
+    chosenText: e.chosenOpt?.text ?? '',
+    chosenReason: e.chosenOpt?.reason ?? '',
+    correctText: e.correctOpt.text,
+    timeSpentSec: e.timeSpentSec,
+    wasFlagged: e.wasFlagged,
+  }));
 
   const totalCount = evaluated.length;
   const correctCount = evaluated.filter((e) => e.isCorrect).length;
   const wrongItems = evaluated.filter((e) => !e.isCorrect);
+  const slowItems = evaluated.filter((e) => e.timeSpentSec > sessionTargetSec);
   const accuracyPct = totalCount > 0 ? Math.round((correctCount / totalCount) * 100) : 0;
-  const avgSec = totalCount > 0 ? Math.round(elapsedSec / totalCount) : 0;
+  const bkn = computeBknScores(correctCount, totalCount);
+  const speedSummary = computeSessionSpeedSummary(summaryItems, elapsedSec, sessionTargetSec);
+  const metPersonalTarget = bkn.projectedTiuScore >= targetScore;
 
   const filteredReview =
     reviewFilter === 'wrong'
       ? wrongItems
-      : reviewFilter === 'correct'
-        ? evaluated.filter((e) => e.isCorrect)
-        : evaluated;
+      : reviewFilter === 'slow'
+        ? slowItems
+        : reviewFilter === 'correct'
+          ? evaluated.filter((e) => e.isCorrect)
+          : evaluated;
+
+  const slowestQuestionsForDrill = speedSummary.slowestItems
+    .filter((s) => s.timeSpentSec > sessionTargetSec || !s.isCorrect)
+    .map((s) => bankById.get(s.questionId))
+    .filter((q): q is QuizQuestion => Boolean(q));
 
   return (
-    <div className="mx-auto max-w-[920px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+    <div className="mx-auto max-w-[960px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
       <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface)] p-6 sm:p-8 space-y-6">
         <div className="border-b border-[var(--border-hairline)] pb-5">
-          <div className="text-xs font-medium text-[var(--ink-muted)]">
-            Hasil Evaluasi Sesi · {config.mode === 'exam' ? 'Mode Ujian CAT' : 'Mode Belajar'}
+          <div className="text-xs font-medium text-[var(--ink-muted)] tabular-nums">
+            Hasil Evaluasi Sesi · {config.mode === 'exam' ? 'Simulasi CAT BKN' : 'Mode Belajar'} · Target {sessionTargetSec} dtk/soal
           </div>
           <h1 className="mt-1 font-display text-2xl font-bold text-[var(--ink)]">
-            Ringkasan Performa Penalaran
+            Ringkasan Performa &amp; Analisis Waktu CAT
           </h1>
         </div>
 
-        {/* KPI Strip */}
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {timedOutLastSession && (
+          <div
+            role="status"
+            className="flex items-center gap-2 rounded-xl border border-[var(--warn)]/40 bg-[var(--warn-soft)] px-4 py-3 text-xs sm:text-sm font-semibold text-[var(--warn)]"
+          >
+            <Timer className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>
+              Waktu Simulasi CAT Habis (00:00) — Seluruh jawaban Anda telah dikumpulkan dan dinilai secara otomatis.
+            </span>
+          </div>
+        )}
+
+        {/* KPI Strip with Official BKN TIU Projection */}
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--canvas)] p-4">
-            <div className="text-xs text-[var(--ink-muted)]">Jawaban Benar</div>
-            <div className="mt-1 font-mono text-2xl font-bold text-[var(--valid)] tabular-nums">
-              {correctCount}/{totalCount}
+            <div className="text-xs text-[var(--ink-muted)]">Proyeksi Skor TIU BKN</div>
+            <div
+              className={`mt-1 font-mono text-2xl font-bold tabular-nums ${
+                bkn.passedOfficialGrade ? 'text-[var(--valid)]' : 'text-[var(--invalid)]'
+              }`}
+            >
+              {bkn.projectedTiuScore}/{BKN_TIU_MAX_SCORE}
+            </div>
+            <div className="mt-0.5 text-xs text-[var(--ink-muted)] tabular-nums">
+              {bkn.passedOfficialGrade
+                ? `Lulus PG ${BKN_TIU_PASSING_GRADE}`
+                : `Di bawah PG ${BKN_TIU_PASSING_GRADE}`}{' '}
+              · {metPersonalTarget ? `Capai target ${targetScore}` : `Target ${targetScore}`}
             </div>
           </div>
+
           <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--canvas)] p-4">
-            <div className="text-xs text-[var(--ink-muted)]">Akurasi</div>
+            <div className="text-xs text-[var(--ink-muted)]">Skor Sesi &amp; Akurasi</div>
             <div className="mt-1 font-mono text-2xl font-bold text-[var(--accent)] tabular-nums">
               {accuracyPct}%
             </div>
-          </div>
-          <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--canvas)] p-4">
-            <div className="text-xs text-[var(--ink-muted)]">Waktu Tempuh</div>
-            <div className="mt-1 font-mono text-2xl font-bold text-[var(--ink)] tabular-nums">
-              {formatTimer(elapsedSec)}
+            <div className="mt-0.5 text-xs text-[var(--ink-muted)] tabular-nums">
+              {correctCount}/{totalCount} benar · +{bkn.bknScore} poin
             </div>
           </div>
+
           <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--canvas)] p-4">
             <div className="text-xs text-[var(--ink-muted)]">Rata-rata / Soal</div>
+            <div
+              className={`mt-1 font-mono text-2xl font-bold tabular-nums ${
+                speedSummary.avgSecPerQuestion <= sessionTargetSec
+                  ? 'text-[var(--valid)]'
+                  : 'text-[var(--warn)]'
+              }`}
+            >
+              {speedSummary.avgSecPerQuestion} dtk
+            </div>
+            <div className="mt-0.5 text-xs text-[var(--ink-muted)] tabular-nums">
+              Total {formatTimer(elapsedSec)} · Target {sessionTargetSec} dtk
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--canvas)] p-4">
+            <div className="text-xs text-[var(--ink-muted)]">Soal Ragu-ragu</div>
             <div className="mt-1 font-mono text-2xl font-bold text-[var(--ink)] tabular-nums">
-              {avgSec} dtk
+              {speedSummary.flaggedTotal}
+            </div>
+            <div className="mt-0.5 text-xs text-[var(--ink-muted)] tabular-nums">
+              {speedSummary.flaggedTotal > 0
+                ? `${speedSummary.flaggedCorrect} benar (${speedSummary.flaggedAccuracyPct}%)`
+                : 'Tidak ada soal ragu'}
             </div>
           </div>
         </div>
+
+        {/* 4-Quadrant Speed vs Accuracy Diagnostics */}
+        <section className="rounded-xl border border-[var(--border-hairline)] bg-[var(--canvas)] p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Gauge className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+              <h2 className="font-display text-sm font-bold text-[var(--ink)]">
+                Kuadran Kecepatan vs Akurasi (Patokan {sessionTargetSec} dtk/soal)
+              </h2>
+            </div>
+            {speedSummary.avgSecCorrect !== null && speedSummary.avgSecWrong !== null && (
+              <span className="text-xs text-[var(--ink-muted)] tabular-nums">
+                Benar: {speedSummary.avgSecCorrect} dtk · Salah: {speedSummary.avgSecWrong} dtk
+              </span>
+            )}
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="rounded-lg border border-[var(--valid)]/35 bg-[var(--valid-soft)] p-3">
+              <div className="text-xs font-semibold text-[var(--valid)]">Cepat &amp; Tepat</div>
+              <div className="mt-1 font-mono text-xl font-bold text-[var(--ink)] tabular-nums">
+                {speedSummary.quadrants.fast_correct}
+              </div>
+              <div className="text-[11px] text-[var(--ink-muted)]">Ideal ritme CAT</div>
+            </div>
+
+            <div className="rounded-lg border border-[var(--warn)]/35 bg-[var(--warn-soft)] p-3">
+              <div className="text-xs font-semibold text-[var(--warn)]">Tepat tapi Lambat</div>
+              <div className="mt-1 font-mono text-xl font-bold text-[var(--ink)] tabular-nums">
+                {speedSummary.quadrants.slow_correct}
+              </div>
+              <div className="text-[11px] text-[var(--ink-muted)]">Perlu latih refleks</div>
+            </div>
+
+            <div className="rounded-lg border border-[var(--accent)]/35 bg-[var(--accent-soft)] p-3">
+              <div className="text-xs font-semibold text-[var(--accent)]">Cepat tapi Salah</div>
+              <div className="mt-1 font-mono text-xl font-bold text-[var(--ink)] tabular-nums">
+                {speedSummary.quadrants.fast_wrong}
+              </div>
+              <div className="text-[11px] text-[var(--ink-muted)]">Terburu-buru / jebakan</div>
+            </div>
+
+            <div className="rounded-lg border border-[var(--invalid)]/35 bg-[var(--invalid-soft)] p-3">
+              <div className="text-xs font-semibold text-[var(--invalid)]">Lambat &amp; Salah</div>
+              <div className="mt-1 font-mono text-xl font-bold text-[var(--ink)] tabular-nums">
+                {speedSummary.quadrants.slow_wrong}
+              </div>
+              <div className="text-[11px] text-[var(--ink-muted)]">Kebocoran waktu ganda</div>
+            </div>
+          </div>
+
+          {/* Top Time-Sink Questions in This Session */}
+          {speedSummary.slowestItems.length > 0 && (
+            <div className="border-t border-[var(--border-hairline)] pt-3.5">
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-[var(--ink)]">
+                  Soal Penyita Waktu Terlama di Sesi Ini
+                </span>
+                {slowestQuestionsForDrill.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleRetryCustomQuestions(
+                        slowestQuestionsForDrill,
+                        `Latih Kecepatan ${slowestQuestionsForDrill.length} Soal Terlambat`,
+                        'exam'
+                      )
+                    }
+                    className="text-xs font-semibold text-[var(--accent)] hover:underline cursor-pointer"
+                  >
+                    Latih kecepatan {slowestQuestionsForDrill.length} soal ini (54 dtk/soal) →
+                  </button>
+                )}
+              </div>
+              <div className="divide-y divide-[var(--border-hairline)]">
+                {speedSummary.slowestItems.map((item) => (
+                  <div
+                    key={item.questionId}
+                    className="flex flex-wrap items-center justify-between gap-2 py-2 text-xs tabular-nums"
+                  >
+                    <span className="text-[var(--ink)]">
+                      <strong className="font-mono">{item.questionId}</strong> · Batch {item.batch} · {item.scheme}
+                      {item.wasFlagged ? ' · Ragu' : ''}
+                    </span>
+                    <span className="font-mono font-semibold">
+                      <span
+                        className={
+                          item.timeSpentSec > sessionTargetSec
+                            ? 'text-[var(--warn)]'
+                            : 'text-[var(--ink)]'
+                        }
+                      >
+                        {item.timeSpentSec} dtk
+                      </span>{' '}
+                      ·{' '}
+                      <span
+                        className={
+                          item.isCorrect ? 'text-[var(--valid)]' : 'text-[var(--invalid)]'
+                        }
+                      >
+                        {quadrantLabelId(item.quadrant)}
+                      </span>
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
 
         {/* Action Row */}
         <div className="flex flex-wrap items-center gap-2.5">
@@ -1153,11 +1942,17 @@ export function QuizView({
           {wrongItems.length > 0 && (
             <button
               type="button"
-              onClick={() => handleRetryMissed(wrongItems.map((w) => w.q))}
+              onClick={() =>
+                handleRetryCustomQuestions(
+                  wrongItems.map((w) => w.q),
+                  `Ulang ${wrongItems.length} Soal Salah`,
+                  'study'
+                )
+              }
               className="inline-flex items-center gap-2 rounded-lg border border-[var(--accent)]/30 bg-[var(--accent-soft)] px-4 py-2.5 text-sm font-semibold text-[var(--accent)] hover:opacity-90 transition-opacity cursor-pointer"
             >
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
-              <span>Latih Ulang {wrongItems.length} Soal Salah (Acak)</span>
+              <span>Latih Ulang {wrongItems.length} Soal Salah</span>
             </button>
           )}
 
@@ -1167,7 +1962,7 @@ export function QuizView({
             className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--canvas)] px-4 py-2.5 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--surface-subtle)] transition-colors cursor-pointer"
           >
             <History className="h-4 w-4" aria-hidden="true" />
-            <span>Lihat Riwayat &amp; Ekspor Laporan</span>
+            <span>Analisis Kecepatan &amp; Ekspor</span>
           </button>
 
           <button
@@ -1183,17 +1978,18 @@ export function QuizView({
         <div className="border-t border-[var(--border-hairline)] pt-5">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <h2 className="font-display text-base font-bold text-[var(--ink)]">
-              Pembahasan Soal
+              Pembahasan &amp; Durasi per Soal
             </h2>
             <div
               role="group"
               aria-label="Filter pembahasan soal"
-              className="inline-flex rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] p-0.5"
+              className="inline-flex flex-wrap rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] p-0.5"
             >
               {(
                 [
                   { id: 'all', label: `Semua (${totalCount})` },
                   { id: 'wrong', label: `Salah (${wrongItems.length})` },
+                  { id: 'slow', label: `Lambat >${sessionTargetSec}d (${slowItems.length})` },
                   { id: 'correct', label: `Benar (${correctCount})` },
                 ] as { id: ReviewFilter; label: string }[]
               ).map((tab) => (
@@ -1219,73 +2015,87 @@ export function QuizView({
             </div>
           ) : (
             <div className="space-y-4">
-              {filteredReview.map(({ q, chosenOpt, correctOpt, isCorrect }) => {
-                const modTarget = modules[q.moduleIdx] ?? modules[0];
-                return (
-                  <article
-                    key={q.id}
-                    className="rounded-xl border border-[var(--border-hairline)] bg-[var(--canvas)] p-4 sm:p-5 space-y-3 text-sm"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <span className="text-[var(--ink-muted)]">
-                        <strong className="font-mono text-[var(--ink)]">{q.id}</strong> · Batch {q.batch} · {q.scheme}
-                      </span>
-                      <span
-                        className={`inline-flex items-center gap-1 font-semibold ${
-                          isCorrect ? 'text-[var(--valid)]' : 'text-[var(--invalid)]'
-                        }`}
-                      >
-                        {isCorrect ? (
-                          <>
-                            <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                            <span>Benar</span>
-                          </>
-                        ) : (
-                          <>
-                            <XCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                            <span>{chosenOpt ? 'Salah' : 'Tidak Dijawab'}</span>
-                          </>
-                        )}
-                      </span>
-                    </div>
-
-                    <p className="m-0 text-[var(--ink)] leading-relaxed">{q.premise}</p>
-
-                    {!isCorrect && chosenOpt && (
-                      <div className="rounded-lg border border-[var(--invalid)]/25 bg-[var(--invalid-soft)] p-3 text-xs leading-relaxed text-[var(--ink)]">
-                        <strong className="text-[var(--invalid)]">Jawabanmu: </strong>
-                        {chosenOpt.text}
-                        {chosenOpt.reason && (
-                          <div className="mt-1 text-[var(--ink-muted)]">
-                            Alasan gugur: {chosenOpt.reason}
-                          </div>
-                        )}
+              {filteredReview.map(
+                ({ q, chosenOpt, correctOpt, isCorrect, timeSpentSec, wasFlagged, quadrant }) => {
+                  const modTarget = modules[q.moduleIdx] ?? modules[0];
+                  return (
+                    <article
+                      key={q.id}
+                      className="rounded-xl border border-[var(--border-hairline)] bg-[var(--canvas)] p-4 sm:p-5 space-y-3 text-sm"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs tabular-nums">
+                        <span className="text-[var(--ink-muted)]">
+                          <strong className="font-mono text-[var(--ink)]">{q.id}</strong> · Batch{' '}
+                          {q.batch} · {q.scheme} ·{' '}
+                          <span
+                            className={`font-mono font-semibold ${
+                              timeSpentSec > sessionTargetSec
+                                ? 'text-[var(--warn)]'
+                                : 'text-[var(--ink)]'
+                            }`}
+                          >
+                            {timeSpentSec} dtk
+                          </span>{' '}
+                          ({quadrantLabelId(quadrant)})
+                          {wasFlagged ? ' · Ditandai Ragu' : ''}
+                        </span>
+                        <span
+                          className={`inline-flex items-center gap-1 font-semibold ${
+                            isCorrect ? 'text-[var(--valid)]' : 'text-[var(--invalid)]'
+                          }`}
+                        >
+                          {isCorrect ? (
+                            <>
+                              <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                              <span>Benar</span>
+                            </>
+                          ) : (
+                            <>
+                              <XCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                              <span>{chosenOpt ? 'Salah' : 'Tidak Dijawab'}</span>
+                            </>
+                          )}
+                        </span>
                       </div>
-                    )}
 
-                    <div className="rounded-lg border border-[var(--valid)]/25 bg-[var(--valid-soft)] p-3 text-xs leading-relaxed text-[var(--ink)]">
-                      <strong className="text-[var(--valid)]">Jawaban Sah: </strong>
-                      {correctOpt.text}
-                    </div>
+                      <p className="m-0 text-[var(--ink)] leading-relaxed">{q.premise}</p>
 
-                    <p className="m-0 text-xs text-[var(--ink-muted)] leading-relaxed">
-                      <strong className="text-[var(--ink)]">Pembahasan: </strong>
-                      {q.proof}
-                    </p>
+                      {!isCorrect && chosenOpt && (
+                        <div className="rounded-lg border border-[var(--invalid)]/25 bg-[var(--invalid-soft)] p-3 text-xs leading-relaxed text-[var(--ink)]">
+                          <strong className="text-[var(--invalid)]">Jawabanmu: </strong>
+                          {chosenOpt.text}
+                          {chosenOpt.reason && (
+                            <div className="mt-1 text-[var(--ink-muted)]">
+                              Alasan gugur: {chosenOpt.reason}
+                            </div>
+                          )}
+                        </div>
+                      )}
 
-                    <div>
-                      <button
-                        type="button"
-                        onClick={() => onOpenModule(q.moduleIdx)}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)] hover:underline cursor-pointer"
-                      >
-                        <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Buka {modTarget.shortTitle}</span>
-                      </button>
-                    </div>
-                  </article>
-                );
-              })}
+                      <div className="rounded-lg border border-[var(--valid)]/25 bg-[var(--valid-soft)] p-3 text-xs leading-relaxed text-[var(--ink)]">
+                        <strong className="text-[var(--valid)]">Jawaban Sah: </strong>
+                        {correctOpt.text}
+                      </div>
+
+                      <p className="m-0 text-xs text-[var(--ink-muted)] leading-relaxed">
+                        <strong className="text-[var(--ink)]">Pembahasan: </strong>
+                        {q.proof}
+                      </p>
+
+                      <div>
+                        <button
+                          type="button"
+                          onClick={() => onOpenModule(q.moduleIdx)}
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)] hover:underline cursor-pointer"
+                        >
+                          <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Buka {modTarget.shortTitle}</span>
+                        </button>
+                      </div>
+                    </article>
+                  );
+                }
+              )}
             </div>
           )}
         </div>

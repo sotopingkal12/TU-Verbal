@@ -249,6 +249,15 @@ export async function loadCloudSessions(uid: string): Promise<QuizSessionRecord[
         shuffleQuestions: Boolean(d.shuffleQuestions),
         shuffleOptions: Boolean(d.shuffleOptions),
         items: Array.isArray(d.items) ? d.items : [],
+        ...(typeof d.timeLimitSec === 'number' ? { timeLimitSec: Number(d.timeLimitSec) } : {}),
+        ...(typeof d.targetSecPerQuestion === 'number'
+          ? { targetSecPerQuestion: Number(d.targetSecPerQuestion) }
+          : {}),
+        ...(typeof d.timedOut === 'boolean' ? { timedOut: d.timedOut } : {}),
+        ...(typeof d.bknScore === 'number' ? { bknScore: Number(d.bknScore) } : {}),
+        ...(typeof d.projectedTiuScore === 'number'
+          ? { projectedTiuScore: Number(d.projectedTiuScore) }
+          : {}),
       });
     });
     return records.sort((a, b) => b.completedAt.localeCompare(a.completedAt));
@@ -270,9 +279,30 @@ export async function saveCloudSession(uid: string, session: QuizSessionRecord):
     chosenText: sanitizeString(item.chosenText, 360, ''),
     chosenReason: sanitizeString(item.chosenReason, 360, ''),
     correctText: sanitizeString(item.correctText, 360, ''),
+    ...(typeof item.timeSpentSec === 'number'
+      ? { timeSpentSec: clampNumber(item.timeSpentSec, 0, 3600, 0) }
+      : {}),
+    ...(typeof item.wasFlagged === 'boolean' ? { wasFlagged: item.wasFlagged } : {}),
   }));
 
   if (safeItems.length === 0) return;
+
+  const optionalCatFields: Record<string, number | boolean> = {};
+  if (typeof session.timeLimitSec === 'number') {
+    optionalCatFields.timeLimitSec = clampNumber(session.timeLimitSec, 0, 86400, 0);
+  }
+  if (typeof session.targetSecPerQuestion === 'number') {
+    optionalCatFields.targetSecPerQuestion = clampNumber(session.targetSecPerQuestion, 0, 600, 54);
+  }
+  if (typeof session.timedOut === 'boolean') {
+    optionalCatFields.timedOut = session.timedOut;
+  }
+  if (typeof session.bknScore === 'number') {
+    optionalCatFields.bknScore = clampNumber(session.bknScore, 0, 400, 0);
+  }
+  if (typeof session.projectedTiuScore === 'number') {
+    optionalCatFields.projectedTiuScore = clampNumber(session.projectedTiuScore, 0, 175, 0);
+  }
 
   try {
     await setDoc(doc(db, 'users', uid, 'sessions', safeId), {
@@ -291,6 +321,7 @@ export async function saveCloudSession(uid: string, session: QuizSessionRecord):
       shuffleQuestions: Boolean(session.shuffleQuestions),
       shuffleOptions: Boolean(session.shuffleOptions),
       items: safeItems,
+      ...optionalCatFields,
       createdAt: serverTimestamp(),
     });
   } catch (error) {

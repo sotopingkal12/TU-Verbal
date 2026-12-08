@@ -9,15 +9,19 @@ import {
   Download,
   FileSpreadsheet,
   FileText,
+  Flag,
+  Gauge,
   History,
   Printer,
   RotateCcw,
+  Timer,
   Trash2,
   Upload,
   XCircle,
 } from 'lucide-react';
 import type {
   ModuleItem,
+  QuizMode,
   QuizQuestion,
   QuizSessionRecord,
   UserProfile,
@@ -31,6 +35,13 @@ import {
   triggerTextDownload,
   type MasteryLevel,
 } from '../utils/historyAnalytics';
+import {
+  BKN_TARGET_SEC_PER_QUESTION,
+  BKN_TIU_MAX_SCORE,
+  BKN_TIU_PASSING_GRADE,
+  computeBknScores,
+  computeGlobalSpeedAnalytics,
+} from '../utils/catAnalytics';
 
 interface HistoryViewProps {
   profile: UserProfile;
@@ -38,7 +49,7 @@ interface HistoryViewProps {
   bank: readonly QuizQuestion[];
   modules: readonly ModuleItem[];
   doneModules: readonly number[];
-  onRetryQuestions: (questionIds: string[], label: string) => void;
+  onRetryQuestions: (questionIds: string[], label: string, mode?: QuizMode) => void;
   onDeleteSession: (sessionId: string) => void;
   onOpenModule: (moduleIdx: number) => void;
   onJumpToQuiz: () => void;
@@ -46,7 +57,7 @@ interface HistoryViewProps {
   onImportBackup: (rawJson: string) => { ok: boolean; message: string };
 }
 
-type HistoryTab = 'overview' | 'mistakes' | 'sessions';
+type HistoryTab = 'overview' | 'speed' | 'mistakes' | 'sessions';
 type MistakeFilter = 'unresolved' | 'all' | 'resolved';
 
 function masteryTone(level: MasteryLevel): { label: string; textClass: string; barClass: string } {
@@ -100,6 +111,10 @@ export function HistoryView({
   const importInputRef = useRef<HTMLInputElement>(null);
 
   const analytics = useMemo(() => computeMasteryAnalytics(sessions), [sessions]);
+  const speedAnalytics = useMemo(
+    () => computeGlobalSpeedAnalytics(sessions, BKN_TARGET_SEC_PER_QUESTION),
+    [sessions]
+  );
   const bankById = useMemo(() => new Map(bank.map((q) => [q.id, q])), [bank]);
 
   const filteredMistakes = useMemo(() => {
@@ -115,6 +130,11 @@ export function HistoryView({
   const unresolvedIds = useMemo(
     () => analytics.mistakeBank.filter((m) => !m.resolvedLater).map((m) => m.questionId),
     [analytics.mistakeBank]
+  );
+
+  const slowestFiveIds = useMemo(
+    () => speedAnalytics.slowestQuestions.slice(0, 5).map((q) => q.questionId),
+    [speedAnalytics.slowestQuestions]
   );
 
   const showToast = (msg: string) => {
@@ -138,7 +158,7 @@ export function HistoryView({
       md,
       'text/markdown;charset=utf-8'
     );
-    showToast('Laporan Penilaian (.md) berhasil diunduh.');
+    showToast('Laporan Penilaian & Kecepatan CAT (.md) berhasil diunduh.');
   };
 
   const handleExportCsv = () => {
@@ -149,7 +169,7 @@ export function HistoryView({
       csv,
       'text/csv;charset=utf-8'
     );
-    showToast('Tabel Riwayat Excel (.csv) berhasil diunduh.');
+    showToast('Tabel Riwayat & Waktu CAT Excel (.csv) berhasil diunduh.');
   };
 
   const handleImportFile = (e: ChangeEvent<HTMLInputElement>) => {
@@ -169,6 +189,13 @@ export function HistoryView({
     Math.round((analytics.todayAttempts / Math.max(1, profile.dailyGoal)) * 100)
   );
 
+  // Max scale for horizontal speed bar chart (at least 90s so 54s target sits cleanly at ~60%)
+  const maxBatchSec = Math.max(
+    90,
+    ...speedAnalytics.byBatchSpeed.map((b) => b.avgSec)
+  );
+  const targetMarkerPct = Math.round((speedAnalytics.targetSec / maxBatchSec) * 100);
+
   return (
     <div className="mx-auto max-w-[1200px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8 space-y-6">
       {/* Header & Export Bar */}
@@ -181,10 +208,10 @@ export function HistoryView({
               {profile.targetScore}
             </div>
             <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-[var(--ink)]">
-              Riwayat Sesi &amp; Analisis Pola Kesalahan
+              Riwayat Sesi, Kecepatan CAT &amp; Pola Kesalahan
             </h1>
             <p className="mt-1 max-w-2xl text-sm text-[var(--ink-muted)]">
-              Pantau materi yang sudah dikuasai, lacak soal yang sering salah, dan ekspor laporan penilaian lengkap untuk evaluasi mandiri maupun bimbingan.
+              Pantau kesiapan skor TIU BKN, deteksi soal penyita waktu (&gt;54 detik), lacak kesalahan berulang, dan ekspor laporan penilaian lengkap.
             </p>
           </div>
 
@@ -263,17 +290,17 @@ export function HistoryView({
               {analytics.totalSessions}
             </div>
             <div className="mt-0.5 text-xs text-[var(--ink-muted)] tabular-nums">
-              {analytics.totalAttempts} total jawaban · {formatTimer(analytics.totalDurationSec)}
+              {analytics.totalAttempts} jawaban · {speedAnalytics.catSessionCount} CAT
             </div>
           </div>
 
           <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--canvas)] p-4">
-            <div className="text-xs text-[var(--ink-muted)]">Akurasi Keseluruhan</div>
+            <div className="text-xs text-[var(--ink-muted)]">Akurasi &amp; Tempo</div>
             <div className="mt-1 font-mono text-2xl font-bold text-[var(--accent)] tabular-nums">
               {analytics.totalAttempts > 0 ? `${analytics.overallAccuracyPct}%` : '—'}
             </div>
             <div className="mt-0.5 text-xs text-[var(--ink-muted)] tabular-nums">
-              {analytics.totalCorrect} benar · {analytics.totalWrong} salah
+              Rata-rata {speedAnalytics.avgSecOverall ?? analytics.avgSecPerQuestion} dtk/soal
             </div>
           </div>
 
@@ -291,12 +318,21 @@ export function HistoryView({
           </div>
 
           <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--canvas)] p-4">
-            <div className="text-xs text-[var(--ink-muted)]">Soal Belum Tuntas</div>
-            <div className="mt-1 font-mono text-2xl font-bold text-[var(--invalid)] tabular-nums">
-              {analytics.unresolvedMistakeCount}
+            <div className="text-xs text-[var(--ink-muted)]">Proyeksi CAT Terbaik</div>
+            <div
+              className={`mt-1 font-mono text-2xl font-bold tabular-nums ${
+                speedAnalytics.bestProjectedTiu !== null &&
+                speedAnalytics.bestProjectedTiu >= BKN_TIU_PASSING_GRADE
+                  ? 'text-[var(--valid)]'
+                  : 'text-[var(--ink)]'
+              }`}
+            >
+              {speedAnalytics.bestProjectedTiu !== null
+                ? `${speedAnalytics.bestProjectedTiu}/${BKN_TIU_MAX_SCORE}`
+                : '—'}
             </div>
             <div className="mt-0.5 text-xs text-[var(--ink-muted)] tabular-nums">
-              {analytics.masteredQuestionCount}/{bank.length} soal dikuasai
+              {analytics.unresolvedMistakeCount} soal belum tuntas · PG {BKN_TIU_PASSING_GRADE}
             </div>
           </div>
         </div>
@@ -310,7 +346,7 @@ export function HistoryView({
             Belum Ada Riwayat Pengerjaan
           </h2>
           <p className="mx-auto mt-1.5 max-w-md text-sm text-[var(--ink-muted)]">
-            Selesaikan minimal satu sesi di Bank Soal (Mode Belajar atau Simulasi CAT) agar sistem dapat memetakan materi yang dikuasai, pola kesalahan, dan laporan penilaian Anda.
+            Selesaikan minimal satu sesi di Bank Soal (Mode Belajar atau Simulasi CAT BKN) agar sistem dapat memetakan skor TIU, kecepatan per soal, dan pola kesalahan Anda.
           </p>
           <button
             type="button"
@@ -332,6 +368,7 @@ export function HistoryView({
               {(
                 [
                   { id: 'overview', label: 'Pola & Penguasaan' },
+                  { id: 'speed', label: 'Kecepatan & CAT' },
                   { id: 'mistakes', label: `Bank Kesalahan (${analytics.mistakeBank.length})` },
                   { id: 'sessions', label: `Log Sesi (${sessions.length})` },
                 ] as { id: HistoryTab; label: string }[]
@@ -359,7 +396,8 @@ export function HistoryView({
                 onClick={() =>
                   onRetryQuestions(
                     unresolvedIds,
-                    `Perbaikan ${unresolvedIds.length} Soal Belum Tuntas`
+                    `Perbaikan ${unresolvedIds.length} Soal Belum Tuntas`,
+                    'study'
                   )
                 }
                 className="inline-flex items-center gap-2 rounded-lg border border-[var(--accent)]/35 bg-[var(--accent-soft)] px-3.5 py-2 text-xs font-semibold text-[var(--accent)] hover:opacity-90 transition-opacity cursor-pointer sm:text-sm"
@@ -373,7 +411,6 @@ export function HistoryView({
           {/* TAB 1: OVERVIEW & ERROR PATTERNS */}
           {activeTab === 'overview' && (
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-              {/* Batch Mastery */}
               <section className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface)] p-5 sm:p-6">
                 <h2 className="font-display text-base font-bold text-[var(--ink)]">
                   Penguasaan per Batch Kurikulum
@@ -410,9 +447,7 @@ export function HistoryView({
                 </div>
               </section>
 
-              {/* Scheme Error Patterns vs Mastered */}
               <section className="space-y-6">
-                {/* Weak / Priority Patterns */}
                 <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface)] p-5 sm:p-6">
                   <div className="flex items-center gap-2">
                     <AlertTriangle className="h-4 w-4 text-[var(--invalid)]" aria-hidden="true" />
@@ -457,7 +492,6 @@ export function HistoryView({
                   )}
                 </div>
 
-                {/* Mastered Patterns */}
                 <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface)] p-5 sm:p-6">
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 text-[var(--valid)]" aria-hidden="true" />
@@ -490,7 +524,392 @@ export function HistoryView({
             </div>
           )}
 
-          {/* TAB 2: MISTAKE BANK */}
+          {/* TAB 2: SPEED & CAT ANALYTICS */}
+          {activeTab === 'speed' && (
+            <div className="space-y-6">
+              {speedAnalytics.timedItemCount === 0 && speedAnalytics.catSessionCount === 0 ? (
+                <section className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface)] p-8 text-center">
+                  <Timer className="mx-auto h-9 w-9 text-[var(--ink-muted)] opacity-60" aria-hidden="true" />
+                  <h2 className="mt-3 font-display text-lg font-bold text-[var(--ink)]">
+                    Belum Ada Data Waktu per Soal
+                  </h2>
+                  <p className="mx-auto mt-1.5 max-w-md text-sm text-[var(--ink-muted)]">
+                    Mulai satu sesi baru (khususnya Simulasi CAT BKN) untuk merekam detik pengerjaan tiap nomor soal, kuadran kecepatan, dan proyeksi skor TIU 0–175.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={onJumpToQuiz}
+                    className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[var(--accent-btn)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[var(--accent-btn-hover)] transition-colors cursor-pointer"
+                  >
+                    <span>Mulai Simulasi CAT BKN</span>
+                  </button>
+                </section>
+              ) : (
+                <>
+                  {/* CAT Readiness & Speed KPI Strip */}
+                  <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+                    <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface)] p-4">
+                      <div className="text-xs text-[var(--ink-muted)]">Rata-rata Proyeksi TIU</div>
+                      <div
+                        className={`mt-1 font-mono text-2xl font-bold tabular-nums ${
+                          speedAnalytics.avgProjectedTiu !== null &&
+                          speedAnalytics.avgProjectedTiu >= BKN_TIU_PASSING_GRADE
+                            ? 'text-[var(--valid)]'
+                            : 'text-[var(--ink)]'
+                        }`}
+                      >
+                        {speedAnalytics.avgProjectedTiu !== null
+                          ? `${speedAnalytics.avgProjectedTiu}/${BKN_TIU_MAX_SCORE}`
+                          : '—'}
+                      </div>
+                      <div className="mt-0.5 text-xs text-[var(--ink-muted)] tabular-nums">
+                        {speedAnalytics.passedCatCount}/{speedAnalytics.catSessionCount} sesi CAT lulus PG {BKN_TIU_PASSING_GRADE}
+                      </div>
+                    </div>
+
+                    <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface)] p-4">
+                      <div className="text-xs text-[var(--ink-muted)]">Rata-rata Waktu / Soal</div>
+                      <div
+                        className={`mt-1 font-mono text-2xl font-bold tabular-nums ${
+                          speedAnalytics.avgSecOverall !== null &&
+                          speedAnalytics.avgSecOverall <= speedAnalytics.targetSec
+                            ? 'text-[var(--valid)]'
+                            : 'text-[var(--warn)]'
+                        }`}
+                      >
+                        {speedAnalytics.avgSecOverall !== null
+                          ? `${speedAnalytics.avgSecOverall} dtk`
+                          : '—'}
+                      </div>
+                      <div className="mt-0.5 text-xs text-[var(--ink-muted)] tabular-nums">
+                        Patokan BKN: &le;{speedAnalytics.targetSec} dtk/soal
+                      </div>
+                    </div>
+
+                    <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface)] p-4">
+                      <div className="text-xs text-[var(--ink-muted)]">Waktu Benar vs Salah</div>
+                      <div className="mt-1 font-mono text-xl font-bold text-[var(--ink)] tabular-nums">
+                        {speedAnalytics.avgSecCorrect ?? '—'}d / {speedAnalytics.avgSecWrong ?? '—'}d
+                      </div>
+                      <div className="mt-0.5 text-xs text-[var(--ink-muted)]">
+                        Rata-rata saat benar vs salah
+                      </div>
+                    </div>
+
+                    <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface)] p-4">
+                      <div className="text-xs text-[var(--ink-muted)]">Efektivitas Ragu-ragu</div>
+                      <div className="mt-1 font-mono text-2xl font-bold text-[var(--ink)] tabular-nums">
+                        {speedAnalytics.flaggedStats.flaggedAccuracyPct !== null
+                          ? `${speedAnalytics.flaggedStats.flaggedAccuracyPct}%`
+                          : '—'}
+                      </div>
+                      <div className="mt-0.5 text-xs text-[var(--ink-muted)] tabular-nums">
+                        {speedAnalytics.flaggedStats.totalFlagged > 0
+                          ? `${speedAnalytics.flaggedStats.flaggedCorrect}/${speedAnalytics.flaggedStats.totalFlagged} soal ragu benar`
+                          : 'Belum ada soal ditandai ragu'}
+                      </div>
+                    </div>
+                  </section>
+
+                  {/* 4-Quadrant Interactive Drill Matrix */}
+                  <section className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface)] p-5 sm:p-6 space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <Gauge className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+                        <h2 className="font-display text-base font-bold text-[var(--ink)]">
+                          Matriks 4 Kuadran Kecepatan vs Akurasi (Patokan {speedAnalytics.targetSec} dtk)
+                        </h2>
+                      </div>
+                      <span className="text-xs text-[var(--ink-muted)] tabular-nums">
+                        {speedAnalytics.timedItemCount} jawaban terekam waktunya
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                      {(
+                        [
+                          {
+                            id: 'fast_correct',
+                            title: 'Cepat & Tepat',
+                            subtitle: 'Ideal standar CAT BKN',
+                            count: speedAnalytics.quadrants.fast_correct,
+                            ids: speedAnalytics.questionIdsByQuadrant.fast_correct,
+                            tone: 'border-[var(--valid)]/35 bg-[var(--valid-soft)]',
+                            titleColor: 'text-[var(--valid)]',
+                            cta: null,
+                          },
+                          {
+                            id: 'slow_correct',
+                            title: 'Tepat tapi Lambat',
+                            subtitle: 'Paham konsep, latih refleks <54 dtk',
+                            count: speedAnalytics.quadrants.slow_correct,
+                            ids: speedAnalytics.questionIdsByQuadrant.slow_correct,
+                            tone: 'border-[var(--warn)]/35 bg-[var(--warn-soft)]',
+                            titleColor: 'text-[var(--warn)]',
+                            cta: 'Latih Kecepatan',
+                          },
+                          {
+                            id: 'fast_wrong',
+                            title: 'Cepat tapi Salah',
+                            subtitle: 'Terburu-buru / terjebak distraktor',
+                            count: speedAnalytics.quadrants.fast_wrong,
+                            ids: speedAnalytics.questionIdsByQuadrant.fast_wrong,
+                            tone: 'border-[var(--accent)]/35 bg-[var(--accent-soft)]',
+                            titleColor: 'text-[var(--accent)]',
+                            cta: 'Latih Ketelitian',
+                          },
+                          {
+                            id: 'slow_wrong',
+                            title: 'Lambat & Salah',
+                            subtitle: 'Prioritas utama: boros waktu + salah',
+                            count: speedAnalytics.quadrants.slow_wrong,
+                            ids: speedAnalytics.questionIdsByQuadrant.slow_wrong,
+                            tone: 'border-[var(--invalid)]/35 bg-[var(--invalid-soft)]',
+                            titleColor: 'text-[var(--invalid)]',
+                            cta: 'Perbaiki Sekarang',
+                          },
+                        ] as const
+                      ).map((q) => (
+                        <div
+                          key={q.id}
+                          className={`flex flex-col justify-between rounded-xl border p-4 ${q.tone}`}
+                        >
+                          <div>
+                            <div className={`text-xs font-bold ${q.titleColor}`}>{q.title}</div>
+                            <div className="mt-1 font-mono text-2xl font-bold text-[var(--ink)] tabular-nums">
+                              {q.count}
+                            </div>
+                            <p className="mt-1 text-xs text-[var(--ink-muted)]">{q.subtitle}</p>
+                          </div>
+
+                          {q.cta && q.ids.length > 0 && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                onRetryQuestions(
+                                  q.ids.slice(0, 15),
+                                  `${q.title} (${Math.min(15, q.ids.length)} Soal)`,
+                                  q.id === 'slow_correct' ? 'exam' : 'study'
+                                )
+                              }
+                              className="no-print mt-3 inline-flex items-center justify-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface)] px-2.5 py-1.5 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--surface-subtle)] cursor-pointer"
+                            >
+                              <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                              <span>
+                                {q.cta} ({q.ids.length})
+                              </span>
+                            </button>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+
+                  <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                    {/* Per-Batch Speed Chart vs 54s Target Line */}
+                    <section className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface)] p-5 sm:p-6">
+                      <h2 className="font-display text-base font-bold text-[var(--ink)]">
+                        Rata-rata Detik/Soal per Batch vs Target {speedAnalytics.targetSec} dtk
+                      </h2>
+                      <p className="mt-1 text-xs text-[var(--ink-muted)]">
+                        Garis vertikal menandai batas ritme resmi SKD BKN ({speedAnalytics.targetSec} detik/soal).
+                      </p>
+
+                      <div className="mt-5 space-y-4">
+                        {speedAnalytics.byBatchSpeed.map((b) => {
+                          const barPct =
+                            b.timedAttempts > 0
+                              ? Math.min(100, Math.round((b.avgSec / maxBatchSec) * 100))
+                              : 0;
+                          const isOver = b.timedAttempts > 0 && b.avgSec > speedAnalytics.targetSec;
+                          return (
+                            <div key={b.batch} className="space-y-1.5">
+                              <div className="flex items-baseline justify-between gap-2 text-xs sm:text-sm">
+                                <span className="font-semibold text-[var(--ink)]">{b.label}</span>
+                                <span
+                                  className={`font-mono font-semibold shrink-0 tabular-nums ${
+                                    b.timedAttempts === 0
+                                      ? 'text-[var(--ink-muted)]'
+                                      : isOver
+                                        ? 'text-[var(--warn)]'
+                                        : 'text-[var(--valid)]'
+                                  }`}
+                                >
+                                  {b.timedAttempts > 0
+                                    ? `${b.avgSec} dtk · ${isOver ? 'Melewati Target' : 'Sesuai Ritme'}`
+                                    : 'Belum ada data'}
+                                </span>
+                              </div>
+                              <div className="relative h-2.5 w-full overflow-hidden rounded-full bg-[var(--surface-subtle)]">
+                                <div
+                                  className={`h-full rounded-full transition-[width] duration-200 ${
+                                    isOver ? 'bg-[var(--warn)]' : 'bg-[var(--valid)]'
+                                  }`}
+                                  style={{ width: `${barPct}%` }}
+                                />
+                                <div
+                                  aria-hidden="true"
+                                  title={`Target ${speedAnalytics.targetSec} dtk`}
+                                  className="absolute inset-y-0 w-0.5 bg-[var(--ink)]/55"
+                                  style={{ left: `${targetMarkerPct}%` }}
+                                />
+                              </div>
+                              {b.timedAttempts > 0 && (
+                                <div className="text-xs text-[var(--ink-muted)] tabular-nums">
+                                  {b.timedAttempts} percobaan terekam · Akurasi {b.accuracyPct}% ·{' '}
+                                  {b.overTargetCount}x melewati {speedAnalytics.targetSec} dtk
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </section>
+
+                    {/* Top Time-Sink Questions & Schemes */}
+                    <section className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface)] p-5 sm:p-6 space-y-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                          <h2 className="font-display text-base font-bold text-[var(--ink)]">
+                            Soal Penyita Waktu Terlama
+                          </h2>
+                          <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
+                            Urutan soal dengan rata-rata waktu terpanjang lintas sesi.
+                          </p>
+                        </div>
+
+                        {slowestFiveIds.length > 0 && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              onRetryQuestions(
+                                slowestFiveIds,
+                                `Latih Kecepatan ${slowestFiveIds.length} Soal Terlambat`,
+                                'exam'
+                              )
+                            }
+                            className="no-print inline-flex items-center gap-1.5 rounded-lg border border-[var(--accent)]/35 bg-[var(--accent-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--accent)] hover:opacity-90 cursor-pointer"
+                          >
+                            <Timer className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>Latih Kecepatan ({slowestFiveIds.length})</span>
+                          </button>
+                        )}
+                      </div>
+
+                      {speedAnalytics.slowestQuestions.length === 0 ? (
+                        <p className="text-sm text-[var(--ink-muted)]">
+                          Belum ada rekaman waktu per soal.
+                        </p>
+                      ) : (
+                        <div className="divide-y divide-[var(--border-hairline)]">
+                          {speedAnalytics.slowestQuestions.slice(0, 7).map((sq) => (
+                            <div
+                              key={sq.questionId}
+                              className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-xs sm:text-sm"
+                            >
+                              <div className="min-w-0">
+                                <div className="font-semibold text-[var(--ink)]">
+                                  <span className="font-mono">{sq.questionId}</span> · {sq.scheme}
+                                </div>
+                                <div className="text-xs text-[var(--ink-muted)] tabular-nums">
+                                  Batch {sq.batch} · {sq.attempts}x diuji · Akurasi {sq.accuracyPct}% · Maks {sq.maxSec} dtk
+                                </div>
+                              </div>
+                              <div className="flex items-center gap-2 shrink-0">
+                                <span
+                                  className={`font-mono text-xs font-bold tabular-nums ${
+                                    sq.avgSec > speedAnalytics.targetSec
+                                      ? 'text-[var(--warn)]'
+                                      : 'text-[var(--valid)]'
+                                  }`}
+                                >
+                                  {sq.avgSec} dtk
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    onRetryQuestions(
+                                      [sq.questionId],
+                                      `Latih Kecepatan ${sq.questionId}`,
+                                      'exam'
+                                    )
+                                  }
+                                  className="no-print rounded-md border border-[var(--border-hairline)] bg-[var(--canvas)] px-2 py-1 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--surface-subtle)] cursor-pointer"
+                                >
+                                  Uji
+                                </button>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </section>
+                  </div>
+
+                  {/* CAT Simulation Score Trend */}
+                  {speedAnalytics.catTrend.length > 0 && (
+                    <section className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface)] p-5 sm:p-6">
+                      <h2 className="font-display text-base font-bold text-[var(--ink)]">
+                        Tren Skor Proyeksi Simulasi CAT BKN (Skala 0–175)
+                      </h2>
+                      <p className="mt-1 text-xs text-[var(--ink-muted)]">
+                        Ambang batas resmi TIU Umum = {BKN_TIU_PASSING_GRADE}/175 · Target pribadi Anda = {profile.targetScore}/175.
+                      </p>
+
+                      <div className="mt-4 space-y-3">
+                        {speedAnalytics.catTrend.map((pt) => {
+                          const widthPct = Math.min(
+                            100,
+                            Math.round((pt.projectedTiuScore / BKN_TIU_MAX_SCORE) * 100)
+                          );
+                          const pgPct = Math.round(
+                            (BKN_TIU_PASSING_GRADE / BKN_TIU_MAX_SCORE) * 100
+                          );
+                          return (
+                            <div key={pt.id} className="space-y-1">
+                              <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs tabular-nums">
+                                <span className="font-medium text-[var(--ink)]">
+                                  {formatDateId(pt.completedAt)} · {pt.totalQuestions} soal · {pt.avgSec} dtk/soal
+                                  {pt.timedOut ? ' · Waktu Habis' : ''}
+                                </span>
+                                <span
+                                  className={`font-mono font-bold ${
+                                    pt.passedOfficialGrade
+                                      ? 'text-[var(--valid)]'
+                                      : 'text-[var(--invalid)]'
+                                  }`}
+                                >
+                                  {pt.projectedTiuScore}/{BKN_TIU_MAX_SCORE} ({pt.passedOfficialGrade ? 'Lulus PG' : 'Belum PG'})
+                                </span>
+                              </div>
+                              <div className="relative h-2.5 w-full overflow-hidden rounded-full bg-[var(--surface-subtle)]">
+                                <div
+                                  className={`h-full rounded-full ${
+                                    pt.passedOfficialGrade
+                                      ? 'bg-[var(--valid)]'
+                                      : 'bg-[var(--invalid)]'
+                                  }`}
+                                  style={{ width: `${widthPct}%` }}
+                                />
+                                <div
+                                  aria-hidden="true"
+                                  title={`Ambang Batas Resmi ${BKN_TIU_PASSING_GRADE}`}
+                                  className="absolute inset-y-0 w-0.5 bg-[var(--ink)]/55"
+                                  style={{ left: `${pgPct}%` }}
+                                />
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </section>
+                  )}
+                </>
+              )}
+            </div>
+          )}
+
+          {/* TAB 3: MISTAKE BANK */}
           {activeTab === 'mistakes' && (
             <section className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface)] p-5 sm:p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-hairline)] pb-4">
@@ -602,7 +1021,7 @@ export function HistoryView({
                           <button
                             type="button"
                             onClick={() =>
-                              onRetryQuestions([m.questionId], `Latih Ulang Soal ${m.questionId}`)
+                              onRetryQuestions([m.questionId], `Latih Ulang Soal ${m.questionId}`, 'study')
                             }
                             className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--surface-subtle)] cursor-pointer"
                           >
@@ -618,7 +1037,7 @@ export function HistoryView({
             </section>
           )}
 
-          {/* TAB 3: SESSION LOG */}
+          {/* TAB 4: SESSION LOG */}
           {activeTab === 'sessions' && (
             <section className="space-y-3">
               {sessions.map((sess) => {
@@ -627,6 +1046,14 @@ export function HistoryView({
                 const wrongIdsInSession = sess.items
                   .filter((i) => !i.isCorrect)
                   .map((i) => i.questionId);
+                const projTiu =
+                  typeof sess.projectedTiuScore === 'number'
+                    ? sess.projectedTiuScore
+                    : computeBknScores(sess.correctCount, sess.totalQuestions).projectedTiuScore;
+                const avgSec =
+                  sess.totalQuestions > 0
+                    ? Math.round(sess.durationSec / sess.totalQuestions)
+                    : 0;
 
                 return (
                   <article
@@ -645,7 +1072,7 @@ export function HistoryView({
                         <div>
                           <div className="flex flex-wrap items-center gap-2 text-sm font-bold text-[var(--ink)]">
                             <span>
-                              {sess.mode === 'exam' ? 'Simulasi CAT' : 'Mode Belajar'} · {batchLabel}
+                              {sess.mode === 'exam' ? 'Simulasi CAT BKN' : 'Mode Belajar'} · {batchLabel}
                             </span>
                             <span
                               className={`font-mono text-xs font-semibold tabular-nums ${
@@ -658,16 +1085,27 @@ export function HistoryView({
                             >
                               {sess.accuracyPct}% ({sess.correctCount}/{sess.totalQuestions})
                             </span>
+                            {sess.mode === 'exam' && (
+                              <span className="font-mono text-xs font-semibold text-[var(--accent)] tabular-nums">
+                                · TIU {projTiu}/{BKN_TIU_MAX_SCORE}
+                              </span>
+                            )}
                           </div>
                           <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[var(--ink-muted)] tabular-nums">
                             <span>{formatDateId(sess.completedAt)}</span>
                             <span aria-hidden="true">·</span>
                             <span className="inline-flex items-center gap-1">
                               <Clock className="h-3 w-3" aria-hidden="true" />
-                              {formatTimer(sess.durationSec)}
+                              {formatTimer(sess.durationSec)} ({avgSec} dtk/soal)
                             </span>
                             <span aria-hidden="true">·</span>
                             <span>{sess.wrongCount} salah</span>
+                            {sess.timedOut && (
+                              <>
+                                <span aria-hidden="true">·</span>
+                                <span className="font-semibold text-[var(--warn)]">Waktu Habis</span>
+                              </>
+                            )}
                           </div>
                         </div>
 
@@ -700,7 +1138,8 @@ export function HistoryView({
                               onClick={() =>
                                 onRetryQuestions(
                                   wrongIdsInSession,
-                                  `Ulang ${wrongIdsInSession.length} Soal Salah`
+                                  `Ulang ${wrongIdsInSession.length} Soal Salah`,
+                                  'study'
                                 )
                               }
                               className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--accent)]/35 bg-[var(--accent-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--accent)] cursor-pointer"
@@ -717,9 +1156,13 @@ export function HistoryView({
                               key={`${sess.id}-${item.questionId}-${idx}`}
                               className="rounded-lg border border-[var(--border-hairline)] bg-[var(--surface)] p-3.5 text-xs sm:text-sm space-y-1.5"
                             >
-                              <div className="flex flex-wrap items-center justify-between gap-2">
+                              <div className="flex flex-wrap items-center justify-between gap-2 tabular-nums">
                                 <span className="font-mono font-semibold text-[var(--ink)]">
                                   {idx + 1}. {item.questionId} · Batch {item.batch} · {item.scheme}
+                                  {typeof item.timeSpentSec === 'number'
+                                    ? ` · ${item.timeSpentSec} dtk`
+                                    : ''}
+                                  {item.wasFlagged ? ' · Ragu' : ''}
                                 </span>
                                 <span
                                   className={`inline-flex items-center gap-1 font-semibold ${
@@ -728,6 +1171,9 @@ export function HistoryView({
                                       : 'text-[var(--invalid)]'
                                   }`}
                                 >
+                                  {item.wasFlagged && (
+                                    <Flag className="h-3 w-3 text-[var(--warn)]" aria-label="Ditandai ragu" />
+                                  )}
                                   {item.isCorrect ? (
                                     <>
                                       <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />

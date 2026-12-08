@@ -368,9 +368,13 @@ export function App() {
     }
   };
 
-  const handleRetryQuestionsFromHistory = (questionIds: string[], label: string) => {
+  const handleRetryQuestionsFromHistory = (
+    questionIds: string[],
+    label: string,
+    mode?: 'study' | 'exam'
+  ) => {
     if (questionIds.length === 0) return;
-    setRetryRequest({ ids: questionIds, label, nonce: Date.now() });
+    setRetryRequest({ ids: questionIds, label, mode, nonce: Date.now() });
     setActiveView('quiz');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -489,6 +493,7 @@ export function App() {
             bank={BANK_SOAL}
             modules={MODULES}
             seenIds={seenQuestionIds}
+            targetScore={profile.targetScore}
             onRecordSeen={handleRecordSeen}
             onResetSeen={handleResetSeen}
             onOpenModule={handleOpenModuleFromChild}

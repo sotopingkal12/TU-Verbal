@@ -5,6 +5,15 @@ import type {
   UserProfile,
 } from '../types';
 import { BATCH_META, formatTimer } from './logicEngine';
+import {
+  BKN_TARGET_SEC_PER_QUESTION,
+  BKN_TIU_MAX_SCORE,
+  BKN_TIU_PASSING_GRADE,
+  classifySpeedQuadrant,
+  computeBknScores,
+  computeGlobalSpeedAnalytics,
+  quadrantLabelId,
+} from './catAnalytics';
 
 export type MasteryLevel = 'mastered' | 'developing' | 'priority' | 'untested';
 
@@ -431,16 +440,59 @@ export function buildAssessmentMarkdown(
     }
   }
 
-  lines.push('## 6. Log Riwayat Sesi Pengerjaan', '');
+  const speed = computeGlobalSpeedAnalytics(sessions, BKN_TARGET_SEC_PER_QUESTION);
+
+  lines.push('## 6. Analisis Kecepatan CAT BKN & Pola Penyita Waktu', '');
+  if (speed.timedItemCount === 0 && speed.catSessionCount === 0) {
+    lines.push('- Belum ada sesi dengan rekaman waktu per soal.');
+  } else {
+    lines.push(
+      `- **Sesi Simulasi CAT**: ${speed.catSessionCount} sesi (${speed.passedCatCount} lulus ambang batas TIU ${BKN_TIU_PASSING_GRADE}/${BKN_TIU_MAX_SCORE})`
+    );
+    if (speed.avgProjectedTiu !== null) {
+      lines.push(
+        `- **Proyeksi Skor TIU (Skala 175)**: Rata-rata **${speed.avgProjectedTiu}/175** · Terbaik **${speed.bestProjectedTiu}/175**`
+      );
+    }
+    if (speed.avgSecOverall !== null) {
+      lines.push(
+        `- **Kecepatan Pengerjaan**: Rata-rata **${speed.avgSecOverall} dtk/soal** (Patokan BKN: ${speed.targetSec} dtk/soal · Benar: ${speed.avgSecCorrect ?? '-'} dtk · Salah: ${speed.avgSecWrong ?? '-'} dtk)`
+      );
+      lines.push(
+        `- **Kuadran Kecepatan vs Akurasi**: Cepat & Tepat (${speed.quadrants.fast_correct}) · Tepat tapi Lambat (${speed.quadrants.slow_correct}) · Cepat tapi Salah (${speed.quadrants.fast_wrong}) · Lambat & Salah (${speed.quadrants.slow_wrong})`
+      );
+    }
+    if (speed.flaggedStats.totalFlagged > 0) {
+      lines.push(
+        `- **Efektivitas Tanda Ragu-ragu**: ${speed.flaggedStats.flaggedCorrect}/${speed.flaggedStats.totalFlagged} soal ragu berakhir benar (${speed.flaggedStats.flaggedAccuracyPct}%)`
+      );
+    }
+    if (speed.slowestQuestions.length > 0) {
+      lines.push('', '### Daftar Soal Penyita Waktu Terlama', '');
+      lines.push('| ID Soal | Batch | Pola Logika | Rata-rata Detik | Akurasi |');
+      lines.push('| --- | ---: | --- | ---: | ---: |');
+      for (const sq of speed.slowestQuestions.slice(0, 8)) {
+        lines.push(
+          `| ${sq.questionId} | ${sq.batch} | ${sq.scheme} | ${sq.avgSec} dtk | ${sq.accuracyPct}% |`
+        );
+      }
+    }
+  }
+
+  lines.push('', '## 7. Log Riwayat Sesi Pengerjaan', '');
   if (sessions.length === 0) {
     lines.push('- Belum ada riwayat sesi.');
   } else {
-    lines.push('| Tanggal | Mode | Batch | Skor | Akurasi | Durasi |');
-    lines.push('| --- | --- | --- | ---: | ---: | ---: |');
+    lines.push('| Tanggal | Mode | Batch | Skor | Proyeksi TIU | Akurasi | Durasi |');
+    lines.push('| --- | --- | --- | ---: | ---: | ---: | ---: |');
     for (const sess of sessions) {
       const batchLabel = BATCH_META[sess.batch]?.shortLabel ?? sess.batch;
+      const proj =
+        typeof sess.projectedTiuScore === 'number'
+          ? sess.projectedTiuScore
+          : computeBknScores(sess.correctCount, sess.totalQuestions).projectedTiuScore;
       lines.push(
-        `| ${formatDateId(sess.completedAt)} | ${sess.mode === 'exam' ? 'Ujian CAT' : 'Belajar'} | ${batchLabel} | ${sess.correctCount}/${sess.totalQuestions} | ${sess.accuracyPct}% | ${formatTimer(sess.durationSec)} |`
+        `| ${formatDateId(sess.completedAt)} | ${sess.mode === 'exam' ? 'Ujian CAT' : 'Belajar'}${sess.timedOut ? ' (Waktu Habis)' : ''} | ${batchLabel} | ${sess.correctCount}/${sess.totalQuestions} | ${proj}/${BKN_TIU_MAX_SCORE} | ${sess.accuracyPct}% | ${formatTimer(sess.durationSec)} |`
       );
     }
   }
@@ -465,10 +517,15 @@ export function buildAssessmentCsv(sessions: readonly QuizSessionRecord[]): stri
     'Tanggal_Selesai',
     'Mode',
     'Batch_Sesi',
+    'Proyeksi_Skor_TIU',
     'ID_Soal',
     'Batch_Soal',
     'Pola_Logika',
     'Status',
+    'Durasi_Detik',
+    'Target_Detik',
+    'Kuadran_Kecepatan',
+    'Ditandai_Ragu',
     'Jawaban_Peserta',
     'Kunci_Benar',
     'Alasan_Jebakan',
@@ -477,22 +534,41 @@ export function buildAssessmentCsv(sessions: readonly QuizSessionRecord[]): stri
   const rows: string[] = [header.map(escapeCsvCell).join(',')];
 
   for (const sess of sessions) {
+    const sessTarget =
+      sess.targetSecPerQuestion && sess.targetSecPerQuestion > 0
+        ? sess.targetSecPerQuestion
+        : BKN_TARGET_SEC_PER_QUESTION;
+    const projTiu =
+      typeof sess.projectedTiuScore === 'number'
+        ? sess.projectedTiuScore
+        : computeBknScores(sess.correctCount, sess.totalQuestions).projectedTiuScore;
+
     for (const item of sess.items) {
       const status = item.isCorrect
         ? 'Benar'
         : item.unanswered
           ? 'Tidak Dijawab'
           : 'Salah';
+      const hasTime = typeof item.timeSpentSec === 'number' && Number.isFinite(item.timeSpentSec);
+      const quadLabel = hasTime
+        ? quadrantLabelId(classifySpeedQuadrant(item.isCorrect, item.timeSpentSec!, sessTarget))
+        : '';
+
       rows.push(
         [
           sess.id,
           sess.completedAt,
           sess.mode === 'exam' ? 'Ujian CAT' : 'Belajar',
           sess.batch,
+          projTiu,
           item.questionId,
           item.batch,
           item.scheme,
           status,
+          hasTime ? Math.round(item.timeSpentSec!) : '',
+          sessTarget,
+          quadLabel,
+          item.wasFlagged ? 'Ya' : 'Tidak',
           item.unanswered ? '(Kosong)' : item.chosenText,
           item.correctText,
           item.isCorrect ? '' : item.chosenReason,
