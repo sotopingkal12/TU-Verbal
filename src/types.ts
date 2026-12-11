@@ -16,11 +16,12 @@ export interface UserProfile {
   avatarColor: AvatarColor;
 }
 
-export type CurriculumSectionId = 'deduktif' | 'induktif-analitis';
+export type CurriculumSectionId = 'induktif-analitis' | 'deduktif' | 'probabilitas';
 
 export interface ModuleTocItem {
   id: string;
   label: string;
+  level?: 2 | 3;
 }
 
 export interface ModuleItem {
@@ -35,6 +36,7 @@ export interface ModuleItem {
   section?: CurriculumSectionId;
   subGroup?: string;
   unitCode?: string;
+  wordCount?: number;
   toc?: ModuleTocItem[];
 }
 

@@ -395,7 +395,8 @@ export function buildAssessmentMarkdown(
     lines.push('- Belum ada pola logika yang mencapai ambang penguasaan >= 80%.');
   } else {
     for (const s of analytics.masteredSchemes) {
-      const modTitle = modules[s.moduleIdx]?.shortTitle ?? `Modul ${s.moduleIdx + 1}`;
+      const modTitle =
+        modules.find((m) => m.id === s.moduleIdx)?.shortTitle ?? `Modul ${s.moduleIdx + 1}`;
       lines.push(
         `- **${s.scheme}** (${modTitle}): ${s.accuracyPct}% (${s.correct}/${s.attempts} benar)`
       );
@@ -407,7 +408,8 @@ export function buildAssessmentMarkdown(
     lines.push('- Tidak ditemukan pola kesalahan berulang (< 80%). Pertahankan konsistensi latihan acak.');
   } else {
     for (const s of analytics.weakSchemes) {
-      const modTitle = modules[s.moduleIdx]?.shortTitle ?? `Modul ${s.moduleIdx + 1}`;
+      const modTitle =
+        modules.find((m) => m.id === s.moduleIdx)?.shortTitle ?? `Modul ${s.moduleIdx + 1}`;
       lines.push(
         `- **${s.scheme}** (${modTitle}) — Akurasi **${s.accuracyPct}%** (${s.wrong} salah dari ${s.attempts} percobaan) → *${levelLabelId(s.level)}*`
       );

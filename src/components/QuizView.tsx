@@ -35,6 +35,7 @@ import {
   buildQuizSession,
   buildRetrySession,
   filterQuestionsByBatch,
+  findModuleById,
   formatTimer,
 } from '../utils/logicEngine';
 import {
@@ -1111,7 +1112,7 @@ export function QuizView({
     const progressPct = isStudy
       ? Math.round(((currentIdx + (hasAnswered ? 1 : 0)) / total) * 100)
       : Math.round((answeredCount / total) * 100);
-    const modTarget = modules[q.moduleIdx] ?? modules[0];
+    const modTarget = findModuleById(modules, q.moduleIdx);
 
     const countdown = computeCountdownState(
       isStudy ? 0 : config.timeLimitSec,
@@ -2017,7 +2018,7 @@ export function QuizView({
             <div className="space-y-4">
               {filteredReview.map(
                 ({ q, chosenOpt, correctOpt, isCorrect, timeSpentSec, wasFlagged, quadrant }) => {
-                  const modTarget = modules[q.moduleIdx] ?? modules[0];
+                  const modTarget = findModuleById(modules, q.moduleIdx);
                   return (
                     <article
                       key={q.id}

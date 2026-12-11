@@ -15,7 +15,7 @@ import type {
   ThemeMode,
   UserProfile,
 } from './types';
-import { countTotalCoreProgress, stripHtmlToSearchText } from './utils/logicEngine';
+import { countTotalCoreProgress, findModuleById, stripHtmlToSearchText } from './utils/logicEngine';
 import {
   DEFAULT_USER_PROFILE,
   buildBackupJson,
@@ -44,9 +44,9 @@ import { QuizView, type RetryRequest } from './components/QuizView';
 import { HistoryView } from './components/HistoryView';
 import { ProfileModal } from './components/ProfileModal';
 
-const DEDUKTIF_MODULES: ModuleItem[] = (modulesData as unknown as ModuleItem[]).map((m) => ({
+const BASE_MODULES: ModuleItem[] = (modulesData as unknown as ModuleItem[]).map((m) => ({
   ...m,
-  section: 'deduktif',
+  section: m.section ?? (m.id >= 6 ? 'probabilitas' : 'deduktif'),
 }));
 
 const INDUKTIF_ANALITIS_MODULES: ModuleItem[] = [
@@ -58,14 +58,15 @@ const INDUKTIF_ANALITIS_MODULES: ModuleItem[] = [
   searchText: `${m.plainTitle} ${stripHtmlToSearchText(m.html)}`,
 }));
 
-const MODULES: ModuleItem[] = [...DEDUKTIF_MODULES, ...INDUKTIF_ANALITIS_MODULES];
+const MODULES: ModuleItem[] = [...INDUKTIF_ANALITIS_MODULES, ...BASE_MODULES];
 const BANK_SOAL = bankSoalData as unknown as QuizQuestion[];
 
 export function App() {
   const [activeView, setActiveView] = useState<AppView>('modules');
   const [activeModuleIdx, setActiveModuleIdx] = useState<number>(() => {
-    const saved = loadStore<number>('cpns_mod_idx', 0);
-    return Math.max(0, Math.min(MODULES.length - 1, saved));
+    const saved = loadStore<number | null>('cpns_mod_idx', null);
+    if (saved === null) return INDUKTIF_ANALITIS_MODULES[0]?.id ?? 8;
+    return findModuleById(MODULES, saved).id;
   });
   const [doneModules, setDoneModules] = useState<number[]>(() =>
     loadStore<number[]>('cpns_done_mods', [])
@@ -318,9 +319,9 @@ export function App() {
   };
 
   const handleSelectModule = (idx: number) => {
-    const clamped = Math.max(0, Math.min(MODULES.length - 1, idx));
-    setActiveModuleIdx(clamped);
-    saveStore('cpns_mod_idx', clamped);
+    const resolved = findModuleById(MODULES, idx);
+    setActiveModuleIdx(resolved.id);
+    saveStore('cpns_mod_idx', resolved.id);
   };
 
   const handleToggleDone = (idx: number) => {
@@ -568,7 +569,7 @@ export function App() {
             Portal Belajar Logika, Induktif &amp; Analitis — Persiapan TIU CPNS 2026
           </span>
           <span>
-            2 Sub-Bagian Kurikulum (13 Modul + Glosarium) · 5 Lab Interaktif · Bank 80 Soal &amp; Simulasi CAT BKN
+            3 Kategori Kurikulum (6 Unit Induktif &amp; Analitis · 5 Modul Deduktif · Bayes &amp; Glosarium) · 5 Lab Interaktif · Bank 80 Soal CAT BKN
           </span>
         </div>
       </footer>

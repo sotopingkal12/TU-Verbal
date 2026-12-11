@@ -6,7 +6,7 @@ import type {
   QuizQuestion,
 } from '../types';
 
-export const CORE_MODULE_COUNT = 7;
+export const CORE_MODULE_COUNT = 12;
 
 export interface CurriculumSectionMeta {
   id: CurriculumSectionId;
@@ -19,27 +19,39 @@ export interface CurriculumSectionMeta {
 
 export const CURRICULUM_SECTIONS: readonly CurriculumSectionMeta[] = [
   {
-    id: 'deduktif',
-    code: 'Sub-Bagian 1',
-    shortLabel: 'Logika Formal & Bayes',
-    title: 'Logika Formal, Silogisme & Bayes',
+    id: 'induktif-analitis',
+    code: 'Kategori 1',
+    shortLabel: 'Induktif & Analitis',
+    title: 'Penalaran Induktif & Analitis (6 Unit)',
     description:
-      '7 modul inti silogisme kategorikal, kuantor, hukum inferensi, probabilitas Bayes, ditambah Glosarium.',
-    referenceNote: '7 Modul Inti · Glosarium · 5 Lab Interaktif',
+      'Kurikulum lengkap 35 ribu kata terbagi menjadi 6 unit terpisah: Fondasi, Induktif 1A–1B, Analitis 2A–2B, dan Sintesis CAT.',
+    referenceNote: '6 Unit Terpisah · ~35,5 rb kata',
   },
   {
-    id: 'induktif-analitis',
-    code: 'Sub-Bagian 2',
-    shortLabel: 'Induktif & Analitis (Unit 1–6)',
-    title: 'Penalaran Induktif & Analitis (Master Unit 1–6)',
+    id: 'deduktif',
+    code: 'Kategori 2',
+    shortLabel: 'Logika Deduktif',
+    title: 'Logika Deduktif & Silogisme (5 Modul)',
     description:
-      'Acuan KepmenPANRB 674/2026: epistemologi dua dunia, generalisasi, kausalitas, CSP, matriks, DAG & sintesis CAT.',
-    referenceNote: '6 Unit Master · Modul 0, 1A–1B, 2A–2B & 3',
+      'Fondasi deduksi, logika proposisional, proposisi kategorikal, silogisme Venn, dan translasi bahasa Indonesia.',
+    referenceNote: '5 Modul Inti · Lab Venn & Tabel Kebenaran',
+  },
+  {
+    id: 'probabilitas',
+    code: 'Kategori 3',
+    shortLabel: 'Bayes & Referensi',
+    title: 'Probabilitas, Bayes & Glosarium',
+    description:
+      'Kalibrasi probabilitas, Teorema Bayes, Expected Value, serta glosarium istilah logika TIU CPNS 2026.',
+    referenceNote: '1 Modul + Glosarium · Lab Bayes, Monty & EV',
   },
 ];
 
 export function getModuleSection(mod: ModuleItem): CurriculumSectionId {
-  return mod.section ?? 'deduktif';
+  if (mod.section) return mod.section;
+  if (mod.id >= 8) return 'induktif-analitis';
+  if (mod.id >= 6) return 'probabilitas';
+  return 'deduktif';
 }
 
 export function getSectionModules(
@@ -47,6 +59,18 @@ export function getSectionModules(
   section: CurriculumSectionId
 ): ModuleItem[] {
   return modules.filter((m) => getModuleSection(m) === section);
+}
+
+/**
+ * Safely resolve a module by its stable ID.
+ * Remaps legacy id 5 (old merged Induktif stub) to id 8 (Unit 1: Fondasi Epistemologi).
+ */
+export function findModuleById(
+  modules: readonly ModuleItem[],
+  moduleId: number
+): ModuleItem {
+  const targetId = moduleId === 5 ? 8 : moduleId;
+  return modules.find((m) => m.id === targetId) ?? modules[0];
 }
 
 export function countSectionProgress(
@@ -72,6 +96,18 @@ export function countTotalCoreProgress(
   const total = core.length;
   const pct = total > 0 ? Math.round((done / total) * 100) : 0;
   return { done, total, pct };
+}
+
+export function countModuleWords(mod: ModuleItem): number {
+  if (typeof mod.wordCount === 'number' && mod.wordCount > 0) return mod.wordCount;
+  return mod.searchText.trim().split(/\s+/).filter(Boolean).length;
+}
+
+export function formatWordCountCompact(words: number): string {
+  if (words >= 1000) {
+    return `${(words / 1000).toFixed(1).replace('.', ',')} rb kata`;
+  }
+  return `${words.toLocaleString('id-ID')} kata`;
 }
 
 export function stripHtmlToSearchText(html: string): string {

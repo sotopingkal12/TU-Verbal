@@ -1,16 +1,17 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUp,
   BookMarked,
   Check,
   CheckCircle2,
   ChevronDown,
-  ChevronRight,
   Circle,
   FlaskConical,
-  Layers,
   ListTree,
+  Maximize2,
+  Minimize2,
   Search,
   Shuffle,
   X,
@@ -18,12 +19,17 @@ import {
 import type { CurriculumSectionId, LabId, ModuleItem } from '../types';
 import {
   CURRICULUM_SECTIONS,
+  countModuleWords,
   countSectionProgress,
+  countTotalCoreProgress,
   estimateReadMinutes,
+  formatWordCountCompact,
   getModuleSection,
   getSectionModules,
   searchModules,
 } from '../utils/logicEngine';
+
+type CategoryFilter = 'all' | CurriculumSectionId;
 
 interface ModulesViewProps {
   modules: readonly ModuleItem[];
@@ -48,11 +54,17 @@ export function ModulesView({
   onOpenLab,
   onJumpToQuiz,
 }: ModulesViewProps) {
+  const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('all');
+  const [collapsedCategories, setCollapsedCategories] = useState<
+    Partial<Record<CurriculumSectionId, boolean>>
+  >({});
   const [searchQuery, setSearchQuery] = useState('');
-  const [tocOpen, setTocOpen] = useState(true);
-  const [lastBySection, setLastBySection] = useState<Partial<Record<CurriculumSectionId, number>>>(
-    {}
-  );
+  const [mobileTocOpen, setMobileTocOpen] = useState(false);
+  const [focusMode, setFocusMode] = useState(false);
+  const [activeTocId, setActiveTocId] = useState<string>('');
+  const [scrollPct, setScrollPct] = useState<number>(0);
+
+  const articleRef = useRef<HTMLElement | null>(null);
 
   const activeModule = useMemo(
     () => modules.find((m) => m.id === activeModuleIdx) ?? modules[0],
@@ -70,16 +82,22 @@ export function ModulesView({
     [modules, activeSection]
   );
 
-  const sectionProgressMap = useMemo(() => {
-    return {
-      deduktif: countSectionProgress(modules, doneModules, 'deduktif'),
+  const sectionProgressMap = useMemo(
+    () => ({
       'induktif-analitis': countSectionProgress(modules, doneModules, 'induktif-analitis'),
-    };
-  }, [modules, doneModules]);
+      deduktif: countSectionProgress(modules, doneModules, 'deduktif'),
+      probabilitas: countSectionProgress(modules, doneModules, 'probabilitas'),
+    }),
+    [modules, doneModules]
+  );
 
-  const activeProgress = sectionProgressMap[activeSection];
+  const totalProgress = useMemo(
+    () => countTotalCoreProgress(modules, doneModules),
+    [modules, doneModules]
+  );
+
   const isDone = doneModules.includes(activeModule.id);
-
+  const wordCount = useMemo(() => countModuleWords(activeModule), [activeModule]);
   const readMinutes = useMemo(
     () => estimateReadMinutes(activeModule.searchText),
     [activeModule.searchText]
@@ -103,6 +121,11 @@ export function ModulesView({
       ? sectionModules[activePosInSectionList + 1]
       : null;
 
+  const nextCategoryMeta = useMemo(() => {
+    const curIdx = CURRICULUM_SECTIONS.findIndex((s) => s.id === activeSection);
+    return CURRICULUM_SECTIONS[(curIdx + 1) % CURRICULUM_SECTIONS.length];
+  }, [activeSection]);
+
   const isSearching = searchQuery.trim().length > 0;
 
   const searchHits = useMemo(
@@ -110,75 +133,105 @@ export function ModulesView({
     [modules, searchQuery, isSearching]
   );
 
-  const searchHitsBySection = useMemo(() => {
-    return {
-      deduktif: searchHits.filter((h) => getModuleSection(h.module) === 'deduktif'),
-      'induktif-analitis': searchHits.filter(
-        (h) => getModuleSection(h.module) === 'induktif-analitis'
-      ),
+  const visibleSections = useMemo(() => {
+    if (categoryFilter === 'all') return CURRICULUM_SECTIONS;
+    return CURRICULUM_SECTIONS.filter((s) => s.id === categoryFilter);
+  }, [categoryFilter]);
+
+  const tocItems = activeModule.toc ?? [];
+
+  // Track reading scroll progress and active heading inside long-form units
+  useEffect(() => {
+    setActiveTocId(tocItems[0]?.id ?? '');
+    setScrollPct(0);
+
+    const handleScroll = () => {
+      const el = articleRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const totalScrollable = Math.max(1, el.offsetHeight - window.innerHeight * 0.7);
+      const passed = Math.max(0, -rect.top + 80);
+      setScrollPct(Math.min(100, Math.round((passed / totalScrollable) * 100)));
     };
-  }, [searchHits]);
 
-  // Group active sub-section's core modules by subGroup (for Sub-Bagian 2) or flat list (Sub-Bagian 1)
-  const groupedSectionCore = useMemo(() => {
-    const core = sectionModules.filter((m) => !m.isReference);
-    const groups: { label: string; items: ModuleItem[] }[] = [];
-    for (const mod of core) {
-      const grp = mod.subGroup ?? '7 Modul Pembelajaran';
-      const existing = groups.find((g) => g.label === grp);
-      if (existing) existing.items.push(mod);
-      else groups.push({ label: grp, items: [mod] });
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+
+    if (tocItems.length === 0 || typeof IntersectionObserver === 'undefined') {
+      return () => window.removeEventListener('scroll', handleScroll);
     }
-    return groups;
-  }, [sectionModules]);
 
-  const sectionRefs = useMemo(
-    () => sectionModules.filter((m) => m.isReference),
-    [sectionModules]
-  );
+    const headingEls = tocItems
+      .map((item) => document.getElementById(item.id))
+      .filter((node): node is HTMLElement => Boolean(node));
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length > 0) {
+          setActiveTocId(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-96px 0px -70% 0px', threshold: 0 }
+    );
+
+    headingEls.forEach((node) => observer.observe(node));
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, [activeModule.id, tocItems]);
 
   const handleSelect = (modId: number) => {
-    const targetMod = modules.find((m) => m.id === modId);
-    if (targetMod) {
-      const sec = getModuleSection(targetMod);
-      setLastBySection((prev) => ({ ...prev, [sec]: modId }));
-    }
     onSelectModule(modId);
+    setMobileTocOpen(false);
     onCloseMobileDrawer();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleSwitchSection = (targetSection: CurriculumSectionId) => {
-    if (targetSection === activeSection) return;
-    setLastBySection((prev) => ({ ...prev, [activeSection]: activeModule.id }));
-    const targetList = getSectionModules(modules, targetSection);
-    if (targetList.length === 0) return;
-    const remembered = lastBySection[targetSection];
-    const targetMod =
-      (remembered !== undefined ? targetList.find((m) => m.id === remembered) : undefined) ??
-      targetList[0];
-    onSelectModule(targetMod.id);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const handleCategoryTabClick = (target: CategoryFilter) => {
+    setCategoryFilter(target);
+    if (target !== 'all') {
+      setCollapsedCategories((prev) => ({ ...prev, [target]: false }));
+      if (activeSection !== target) {
+        const list = getSectionModules(modules, target);
+        if (list.length > 0) {
+          onSelectModule(list[0].id);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+    }
+  };
+
+  const toggleCategoryCollapse = (secId: CurriculumSectionId) => {
+    setCollapsedCategories((prev) => ({ ...prev, [secId]: !prev[secId] }));
   };
 
   const renderModuleRow = (mod: ModuleItem, snippet: string | null = null) => {
     const isActive = mod.id === activeModule.id;
     const modDone = doneModules.includes(mod.id);
+    const words = countModuleWords(mod);
+
     if (mod.isReference) {
       return (
         <button
           key={mod.id}
           type="button"
           onClick={() => handleSelect(mod.id)}
-          className={`flex w-full items-start gap-2.5 rounded-lg px-2 py-2 text-left transition-colors cursor-pointer ${
+          className={`flex w-full items-start gap-2.5 rounded-lg px-2.5 py-2 text-left transition-colors cursor-pointer ${
             isActive
               ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
               : 'text-[var(--ink)] hover:bg-[var(--surface-subtle)]'
           }`}
         >
-          <BookMarked className="mt-0.5 h-4 w-4 shrink-0 opacity-80" aria-hidden="true" />
+          <BookMarked className="mt-0.5 h-4 w-4 shrink-0 opacity-75" aria-hidden="true" />
           <div className="min-w-0 flex-1">
-            <div className="text-sm font-medium leading-snug">{mod.shortTitle}</div>
+            <div className="text-[13px] font-medium leading-snug">{mod.shortTitle}</div>
+            <div className="mt-0.5 text-[11px] text-[var(--ink-muted)] tabular-nums">
+              Referensi · {formatWordCountCompact(words)}
+            </div>
             {snippet && (
               <p className="mt-1 line-clamp-2 text-xs text-[var(--ink-muted)]">{snippet}</p>
             )}
@@ -190,7 +243,7 @@ export function ModulesView({
     return (
       <div
         key={mod.id}
-        className={`group flex items-start gap-2 rounded-lg px-2 py-2 transition-colors ${
+        className={`group flex items-start gap-2 rounded-lg px-2.5 py-2 transition-colors ${
           isActive
             ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
             : 'text-[var(--ink-muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]'
@@ -210,26 +263,36 @@ export function ModulesView({
           {modDone ? (
             <CheckCircle2 className="h-4 w-4 text-[var(--valid)]" aria-hidden="true" />
           ) : (
-            <Circle className="h-4 w-4 opacity-60" aria-hidden="true" />
+            <Circle className="h-4 w-4 opacity-50" aria-hidden="true" />
           )}
         </button>
         <button
           type="button"
           onClick={() => handleSelect(mod.id)}
-          className="flex-1 min-w-0 text-left cursor-pointer"
+          aria-current={isActive ? 'page' : undefined}
+          className="min-w-0 flex-1 text-left cursor-pointer"
         >
           {mod.unitCode && (
-            <div className="text-[11px] font-medium text-[var(--ink-muted)] tabular-nums">
-              {mod.unitCode}
+            <div className="flex items-center gap-1.5 text-[11px] text-[var(--ink-muted)] tabular-nums">
+              <span className={isActive ? 'font-semibold text-[var(--accent)]' : 'font-medium'}>
+                {mod.unitCode}
+              </span>
+              <span aria-hidden="true">·</span>
+              <span>{formatWordCountCompact(words)}</span>
             </div>
           )}
           <div
-            className={`text-sm leading-snug ${
+            className={`text-[13px] leading-snug ${
               isActive ? 'font-semibold text-[var(--accent)]' : 'font-medium text-[var(--ink)]'
             }`}
           >
-            {mod.unitCode ? mod.shortTitle.replace(/^Unit \d+\s*·\s*/, '') : mod.shortTitle}
+            {mod.shortTitle}
           </div>
+          {!mod.unitCode && (
+            <div className="mt-0.5 text-[11px] text-[var(--ink-muted)] tabular-nums">
+              {formatWordCountCompact(words)}
+            </div>
+          )}
           {snippet && (
             <p className="mt-1 line-clamp-2 text-xs text-[var(--ink-muted)] leading-relaxed">
               {snippet}
@@ -242,40 +305,14 @@ export function ModulesView({
 
   const sidebarContent = (
     <div className="flex flex-col gap-4">
-      {/* Active Sub-Section Progress Summary */}
-      <div className="pb-4 border-b border-[var(--border-hairline)]">
-        <div className="text-[11px] font-semibold text-[var(--accent)] mb-0.5">
-          {activeSectionMeta.code}
-        </div>
-        <div className="flex items-baseline justify-between gap-2 text-xs font-medium text-[var(--ink-muted)] mb-2">
-          <span className="truncate">{activeSectionMeta.shortLabel}</span>
-          <span className="font-mono font-semibold text-[var(--ink)] tabular-nums shrink-0">
-            {activeProgress.done}/{activeProgress.total} ({activeProgress.pct}%)
-          </span>
-        </div>
-        <div
-          className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--surface-subtle)]"
-          role="progressbar"
-          aria-valuenow={activeProgress.pct}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-label={`Progres penyelesaian ${activeSectionMeta.title}`}
-        >
-          <div
-            className="h-full rounded-full bg-[var(--valid)] transition-[width] duration-200"
-            style={{ width: `${activeProgress.pct}%` }}
-          />
-        </div>
-      </div>
-
-      {/* Global Search Input Across Both Sub-Sections */}
+      {/* Compact Global Search */}
       <div>
         <label htmlFor="module-search" className="sr-only">
-          Cari istilah di seluruh sub-bagian kurikulum
+          Cari istilah di seluruh materi kurikulum
         </label>
         <div className="relative">
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--ink-muted)]"
+            className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--ink-muted)]"
             aria-hidden="true"
           />
           <input
@@ -284,43 +321,43 @@ export function ModulesView({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari istilah materi..."
-            className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--canvas)] py-2 pl-9 pr-8 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:outline-none"
+            className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--canvas)] py-1.5 pl-8 pr-7 text-[13px] text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:outline-none"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
               aria-label="Hapus pencarian"
-              className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer"
+              className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-1 text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           )}
         </div>
         {isSearching && (
-          <p className="mt-2 text-xs text-[var(--ink-muted)] tabular-nums">
+          <p className="mt-1.5 text-xs text-[var(--ink-muted)] tabular-nums">
             {searchHits.length > 0
-              ? `Ditemukan di ${searchHits.length} materi lintas sub-bagian`
+              ? `Ditemukan di ${searchHits.length} materi`
               : 'Tidak ada istilah yang cocok.'}
           </p>
         )}
       </div>
 
-      {/* Sidebar Navigation Tree: Strictly Isolated to Active Sub-Section (or Grouped Search Hits) */}
-      <nav aria-label="Daftar Modul Kurikulum" className="flex flex-col gap-3">
+      {/* Categorized Curriculum Navigation Tree */}
+      <nav aria-label="Daftar Materi per Kategori" className="flex flex-col gap-3">
         {isSearching ? (
           searchHits.length === 0 ? (
             <p className="px-2 py-2 text-xs text-[var(--ink-muted)]">
-              Coba kata kunci lain seperti silogisme, generalisasi, analogi, atau kontraposisi.
+              Coba kata kunci lain seperti variabel perancu, kontraposisi, analogi, atau silogisme.
             </p>
           ) : (
             CURRICULUM_SECTIONS.map((sec) => {
-              const hits = searchHitsBySection[sec.id];
+              const hits = searchHits.filter((h) => getModuleSection(h.module) === sec.id);
               if (hits.length === 0) return null;
               return (
                 <div key={sec.id} className="flex flex-col gap-1">
                   <div className="px-2 pb-1 text-xs font-semibold text-[var(--ink-muted)]">
-                    {sec.code} · {sec.shortLabel} ({hits.length})
+                    {sec.shortLabel} ({hits.length})
                   </div>
                   {hits.map(({ module: mod, snippet }) => renderModuleRow(mod, snippet))}
                 </div>
@@ -328,362 +365,455 @@ export function ModulesView({
             })
           )
         ) : (
-          <>
-            {groupedSectionCore.map((group, grpIdx) => (
-              <div
-                key={group.label}
-                className={`flex flex-col gap-1 ${
-                  grpIdx > 0 ? 'pt-3 border-t border-[var(--border-hairline)]' : ''
-                }`}
-              >
-                <div className="px-2 pb-1 text-xs font-semibold text-[var(--ink-muted)]">
-                  {group.label}
-                </div>
-                {group.items.map((mod) => renderModuleRow(mod))}
-              </div>
-            ))}
+          visibleSections.map((sec, secIndex) => {
+            const list = getSectionModules(modules, sec.id);
+            const prog = sectionProgressMap[sec.id];
+            const isCollapsed = categoryFilter === 'all' && Boolean(collapsedCategories[sec.id]);
+            const secTotalWords = list.reduce((sum, m) => sum + countModuleWords(m), 0);
 
-            {sectionRefs.length > 0 && (
-              <div className="pt-3 border-t border-[var(--border-hairline)] flex flex-col gap-1">
-                <div className="px-2 pb-1 text-xs font-semibold text-[var(--ink-muted)]">
-                  Referensi Cepat
-                </div>
-                {sectionRefs.map((mod) => renderModuleRow(mod))}
+            return (
+              <div
+                key={sec.id}
+                className={
+                  secIndex > 0 ? 'border-t border-[var(--border-hairline)] pt-3.5' : ''
+                }
+              >
+                <button
+                  type="button"
+                  onClick={() =>
+                    categoryFilter === 'all' ? toggleCategoryCollapse(sec.id) : undefined
+                  }
+                  aria-expanded={!isCollapsed}
+                  className={`mb-1.5 flex w-full items-start justify-between gap-2 rounded-md px-2 py-1 text-left ${
+                    categoryFilter === 'all'
+                      ? 'hover:bg-[var(--surface-subtle)] cursor-pointer'
+                      : 'cursor-default'
+                  }`}
+                >
+                  <div className="min-w-0">
+                    <div className="font-display text-xs font-bold text-[var(--ink)]">
+                      {sec.title}
+                    </div>
+                    <div className="mt-0.5 text-[11px] text-[var(--ink-muted)] tabular-nums">
+                      {formatWordCountCompact(secTotalWords)} · {prog.done}/{prog.total} selesai
+                    </div>
+                  </div>
+                  {categoryFilter === 'all' && (
+                    <ChevronDown
+                      className={`mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)] transition-transform duration-150 ${
+                        isCollapsed ? '-rotate-90' : ''
+                      }`}
+                      aria-hidden="true"
+                    />
+                  )}
+                </button>
+
+                {!isCollapsed && (
+                  <div className="flex flex-col gap-0.5">
+                    {list.map((mod) => renderModuleRow(mod))}
+                  </div>
+                )}
               </div>
-            )}
-          </>
+            );
+          })
         )}
       </nav>
     </div>
   );
 
-  const otherSection =
-    activeSection === 'deduktif' ? CURRICULUM_SECTIONS[1] : CURRICULUM_SECTIONS[0];
-
   return (
-    <div className="mx-auto max-w-[1360px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-      {/* Mobile Slide-Over Drawer */}
-      {mobileDrawerOpen && (
+    <div className="relative">
+      {/* Subtle 2px Reading Progress Indicator for Long-Form Units */}
+      <div
+        aria-hidden="true"
+        className="sticky top-14 z-30 h-[2px] w-full bg-transparent pointer-events-none"
+      >
         <div
-          className="fixed inset-0 z-50 flex lg:hidden"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Navigasi Modul"
-        >
-          <div
-            className="fixed inset-0 bg-slate-950/50 backdrop-blur-[1px]"
-            onClick={onCloseMobileDrawer}
-          />
-          <div className="relative z-10 flex h-full w-80 max-w-[85vw] flex-col overflow-y-auto border-r border-[var(--border-hairline)] bg-[var(--surface)] p-5">
-            <div className="mb-4 flex items-center justify-between">
-              <span className="font-display text-sm font-bold text-[var(--ink)]">
-                Daftar Materi
-              </span>
-              <button
-                type="button"
-                onClick={onCloseMobileDrawer}
-                aria-label="Tutup daftar modul"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-hairline)] text-[var(--ink)] hover:bg-[var(--surface-subtle)]"
-              >
-                <X className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
+          className="h-full bg-[var(--accent)] transition-[width] duration-150"
+          style={{ width: `${scrollPct}%` }}
+        />
+      </div>
 
-            {/* Mobile Sub-Section Switcher Inside Drawer */}
+      <div className="mx-auto max-w-[1400px] px-4 py-5 sm:px-6 lg:px-8 lg:py-6">
+        {/* Mobile Slide-Over Curriculum Drawer */}
+        {mobileDrawerOpen && (
+          <div
+            className="fixed inset-0 z-50 flex lg:hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Daftar Materi Kurikulum"
+          >
             <div
-              role="tablist"
-              aria-label="Pilih Sub-Bagian Kurikulum"
-              className="mb-4 grid grid-cols-2 gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--canvas)] p-1"
-            >
-              {CURRICULUM_SECTIONS.map((sec) => {
-                const selected = sec.id === activeSection;
-                return (
-                  <button
-                    key={sec.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={selected}
-                    onClick={() => handleSwitchSection(sec.id)}
-                    className={`rounded-md px-2 py-2 text-xs font-semibold transition-colors cursor-pointer ${
-                      selected
-                        ? 'bg-[var(--surface)] text-[var(--accent)] border border-[var(--border-hairline)]'
-                        : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
-                    }`}
-                  >
-                    {sec.code}
-                  </button>
-                );
-              })}
-            </div>
-
-            {sidebarContent}
-          </div>
-        </div>
-      )}
-
-      {/* Curriculum Sub-Section Switcher Hub (Strictly Separated Tracks — Never Merged) */}
-      <section aria-label="Pilih Sub-Bagian Kurikulum" className="mb-6">
-        <div className="mb-2.5 flex flex-wrap items-baseline justify-between gap-2">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[var(--ink-muted)]">
-            <Layers className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
-            <span>Kurikulum Terpisah per Sub-Bagian</span>
-          </div>
-          <span className="text-xs text-[var(--ink-muted)] tabular-nums">
-            2 Sub-Bagian · 13 Modul Inti &amp; Glosarium
-          </span>
-        </div>
-
-        <div
-          role="tablist"
-          aria-label="Sub-Bagian Kurikulum TIU CPNS 2026"
-          className="grid grid-cols-1 gap-3.5 md:grid-cols-2"
-        >
-          {CURRICULUM_SECTIONS.map((sec) => {
-            const selected = sec.id === activeSection;
-            const prog = sectionProgressMap[sec.id];
-            return (
-              <button
-                key={sec.id}
-                type="button"
-                role="tab"
-                aria-selected={selected}
-                onClick={() => handleSwitchSection(sec.id)}
-                className={`group flex flex-col justify-between rounded-xl border p-4 sm:p-5 text-left transition-colors cursor-pointer ${
-                  selected
-                    ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
-                    : 'border-[var(--border-hairline)] bg-[var(--surface)] hover:bg-[var(--surface-subtle)]'
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 text-xs font-semibold tabular-nums">
-                    <span className={selected ? 'text-[var(--accent)]' : 'text-[var(--ink-muted)]'}>
-                      {sec.code}
-                    </span>
-                    <span
-                      className={`inline-flex items-center gap-1 whitespace-nowrap shrink-0 ${
-                        selected
-                          ? 'text-[var(--accent)]'
-                          : 'text-[var(--ink-muted)] group-hover:text-[var(--ink)]'
-                      }`}
-                    >
-                      {selected ? (
-                        <>
-                          <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>Sedang Dibuka</span>
-                        </>
-                      ) : (
-                        <>
-                          <span>Buka Sub-Bagian</span>
-                          <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        </>
-                      )}
-                    </span>
-                  </div>
-
-                  <h2 className="mt-1.5 font-display text-base sm:text-lg font-bold leading-snug text-[var(--ink)]">
-                    {sec.title}
-                  </h2>
-                  <p className="mt-1 text-xs sm:text-sm text-[var(--ink-muted)] leading-relaxed">
-                    {sec.description}
-                  </p>
-                </div>
-
-                <div className="mt-4 pt-3 border-t border-[var(--border-hairline)]/80">
-                  <div className="flex items-center justify-between gap-2 text-xs text-[var(--ink-muted)] tabular-nums mb-1.5">
-                    <span>{sec.referenceNote}</span>
-                    <span className="font-mono font-semibold text-[var(--ink)]">
-                      {prog.done}/{prog.total} selesai
-                    </span>
-                  </div>
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--surface-subtle)]">
-                    <div
-                      className="h-full rounded-full bg-[var(--valid)] transition-[width] duration-200"
-                      style={{ width: `${prog.pct}%` }}
-                    />
-                  </div>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      </section>
-
-      <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[308px_minmax(0,1fr)]">
-        {/* Desktop Sticky Sidebar */}
-        <aside className="hidden lg:sticky lg:top-20 lg:block max-h-[calc(100vh-6rem)] overflow-y-auto rounded-xl border border-[var(--border-hairline)] bg-[var(--surface)] p-5">
-          {sidebarContent}
-        </aside>
-
-        {/* Main Editorial Article Reader */}
-        <article className="min-w-0 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface)] p-5 sm:p-8 lg:p-10">
-          <header className="border-b border-[var(--border-hairline)] pb-6 mb-7">
-            {/* Quiet Unboxed Kicker Metadata */}
-            <div className="mb-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-[var(--ink-muted)] tabular-nums">
-              <span className="font-semibold text-[var(--accent)]">{activeSectionMeta.code}</span>
-              <span aria-hidden="true">·</span>
-              <span>
-                {activeModule.isReference
-                  ? 'Referensi Istilah'
-                  : activeModule.unitCode
-                    ? `${activeModule.unitCode} (${positionInSection.index + 1} dari ${positionInSection.total})`
-                    : `Modul ${positionInSection.index + 1} dari ${positionInSection.total}`}
-              </span>
-              {activeModule.subGroup && (
-                <>
-                  <span aria-hidden="true">·</span>
-                  <span>{activeModule.subGroup}</span>
-                </>
-              )}
-              <span aria-hidden="true">·</span>
-              <span>Estimasi baca {readMinutes} menit</span>
-              {!activeModule.isReference && (
-                <>
-                  <span aria-hidden="true">·</span>
-                  <span className={isDone ? 'text-[var(--valid)] font-semibold' : ''}>
-                    {isDone ? 'Selesai dipelajari' : 'Belum ditandai selesai'}
-                  </span>
-                </>
-              )}
-            </div>
-
-            <h1 className="font-display text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-[1.75rem] leading-tight">
-              {activeModule.plainTitle}
-            </h1>
-
-            {/* Focused Action Row */}
-            <div className="mt-5 flex flex-wrap items-center gap-2">
-              {!activeModule.isReference && (
-                <button
-                  type="button"
-                  onClick={() => onToggleDone(activeModule.id)}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
-                    isDone
-                      ? 'bg-[var(--valid)] text-white hover:opacity-90'
-                      : 'border border-[var(--border-hairline)] bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--surface-subtle)]'
-                  }`}
-                >
-                  {isDone ? (
-                    <>
-                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Sudah Selesai</span>
-                    </>
-                  ) : (
-                    <>
-                      <Circle className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Tandai Selesai</span>
-                    </>
-                  )}
-                </button>
-              )}
-
-              {activeModule.lab && (
-                <button
-                  type="button"
-                  onClick={() => onOpenLab(activeModule.lab![0])}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--accent)]/30 bg-[var(--accent-soft)] px-3.5 py-2 text-xs sm:text-sm font-semibold text-[var(--accent)] hover:opacity-90 transition-opacity cursor-pointer"
-                >
-                  <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{activeModule.lab[1]}</span>
-                </button>
-              )}
-
-              <button
-                type="button"
-                onClick={onJumpToQuiz}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface)] px-3.5 py-2 text-xs sm:text-sm font-semibold text-[var(--ink)] hover:bg-[var(--surface-subtle)] transition-colors whitespace-nowrap cursor-pointer"
-              >
-                <Shuffle className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Latihan Soal Acak</span>
-              </button>
-            </div>
-          </header>
-
-          {/* In-Unit Sub-Section Jump Index (for structured Master Units) */}
-          {activeModule.toc && activeModule.toc.length > 0 && (
-            <nav
-              aria-label="Daftar Bagian di Dalam Unit"
-              className="mb-7 rounded-xl border border-[var(--border-hairline)] bg-[var(--canvas)] p-4"
-            >
-              <button
-                type="button"
-                onClick={() => setTocOpen((prev) => !prev)}
-                aria-expanded={tocOpen}
-                className="flex w-full items-center justify-between gap-2 text-left text-xs font-semibold text-[var(--ink)] cursor-pointer"
-              >
-                <span className="inline-flex items-center gap-2">
-                  <ListTree className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-                  <span>Peta Bagian Unit ({activeModule.toc.length} tahapan belajar)</span>
+              className="fixed inset-0 bg-slate-950/50 backdrop-blur-[1px]"
+              onClick={onCloseMobileDrawer}
+            />
+            <div className="relative z-10 flex h-full w-80 max-w-[88vw] flex-col overflow-y-auto border-r border-[var(--border-hairline)] bg-[var(--surface)] p-5">
+              <div className="mb-4 flex items-center justify-between">
+                <span className="font-display text-sm font-bold text-[var(--ink)]">
+                  Daftar Materi
                 </span>
-                <ChevronDown
-                  className={`h-4 w-4 text-[var(--ink-muted)] transition-transform duration-150 ${
-                    tocOpen ? 'rotate-180' : ''
-                  }`}
-                  aria-hidden="true"
-                />
-              </button>
+                <button
+                  type="button"
+                  onClick={onCloseMobileDrawer}
+                  aria-label="Tutup daftar materi"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-hairline)] text-[var(--ink)] hover:bg-[var(--surface-subtle)] cursor-pointer"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+              {sidebarContent}
+            </div>
+          </div>
+        )}
 
-              {tocOpen && (
-                <ol className="mt-3 grid grid-cols-1 gap-1.5 sm:grid-cols-2 border-t border-[var(--border-hairline)] pt-3">
-                  {activeModule.toc.map((item) => (
-                    <li key={item.id}>
-                      <a
-                        href={`#${item.id}`}
-                        className="block rounded-md px-2 py-1.5 text-xs sm:text-[13px] font-medium text-[var(--ink-muted)] hover:bg-[var(--surface)] hover:text-[var(--accent)] transition-colors"
-                      >
-                        {item.label}
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-              )}
-            </nav>
-          )}
-
-          {/* Module HTML Prose (Trusted bundled curriculum) */}
+        {/* Minimalist Single-Row Category Strip (Zero Bloated Hero Cards) */}
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-hairline)] pb-3">
           <div
-            className="mod-body"
-            dangerouslySetInnerHTML={{ __html: activeModule.html }}
-          />
-
-          {/* Section-Scoped Sequential Footer Navigation */}
-          <footer className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-hairline)] pt-6">
+            role="tablist"
+            aria-label="Filter Kategori Materi"
+            className="flex flex-wrap items-center gap-1 rounded-lg bg-[var(--surface-subtle)] p-1"
+          >
             <button
               type="button"
-              disabled={!prevInSection}
-              onClick={() => prevInSection && handleSelect(prevInSection.id)}
-              className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--surface-subtle)] disabled:cursor-not-allowed disabled:opacity-40 transition-colors cursor-pointer"
+              role="tab"
+              aria-selected={categoryFilter === 'all'}
+              onClick={() => handleCategoryTabClick('all')}
+              className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                categoryFilter === 'all'
+                  ? 'bg-[var(--surface)] text-[var(--ink)] shadow-xs'
+                  : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
+              }`}
             >
-              <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span className="truncate max-w-[220px] sm:max-w-xs">
-                {prevInSection ? prevInSection.shortTitle : 'Awal Sub-Bagian'}
-              </span>
+              Semua ({modules.length})
             </button>
+            {CURRICULUM_SECTIONS.map((sec) => {
+              const selected = categoryFilter === sec.id;
+              const count = getSectionModules(modules, sec.id).length;
+              return (
+                <button
+                  key={sec.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => handleCategoryTabClick(sec.id)}
+                  className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    selected
+                      ? 'bg-[var(--surface)] text-[var(--accent)] shadow-xs'
+                      : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
+                  }`}
+                >
+                  {sec.shortLabel} ({count})
+                </button>
+              );
+            })}
+          </div>
 
-            {nextInSection ? (
-              <button
-                type="button"
-                onClick={() => handleSelect(nextInSection.id)}
-                className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent-btn)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--accent-btn-hover)] transition-colors cursor-pointer"
-              >
-                <span className="truncate max-w-[220px] sm:max-w-xs">
-                  {nextInSection.shortTitle}
+          <div className="flex items-center gap-3 text-xs text-[var(--ink-muted)] tabular-nums">
+            <span>
+              Progres:{' '}
+              <strong className="font-semibold text-[var(--ink)]">
+                {totalProgress.done}/{totalProgress.total}
+              </strong>{' '}
+              materi
+            </span>
+            <button
+              type="button"
+              onClick={() => setFocusMode((prev) => !prev)}
+              aria-pressed={focusMode}
+              className={`hidden lg:inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                focusMode
+                  ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
+                  : 'border-[var(--border-hairline)] bg-[var(--surface)] text-[var(--ink-muted)] hover:text-[var(--ink)]'
+              }`}
+            >
+              {focusMode ? (
+                <>
+                  <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Tampilkan Panel</span>
+                </>
+              ) : (
+                <>
+                  <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Fokus Baca</span>
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+
+        {/* Clean 3-Column Documentation & Long-Form Reader Layout */}
+        <div
+          className={
+            focusMode
+              ? 'mx-auto max-w-[820px]'
+              : 'grid grid-cols-1 items-start gap-6 lg:grid-cols-[276px_minmax(0,1fr)] xl:grid-cols-[276px_minmax(0,1fr)_232px]'
+          }
+        >
+          {/* Left Rail: Sticky Categorized Curriculum Tree */}
+          {!focusMode && (
+            <aside
+              aria-label="Navigasi Kurikulum"
+              className="hidden lg:sticky lg:top-20 lg:block max-h-[calc(100vh-6rem)] overflow-y-auto pr-2"
+            >
+              {sidebarContent}
+            </aside>
+          )}
+
+          {/* Center Column: Calm Minimalist Reading Surface */}
+          <article
+            ref={articleRef}
+            className="min-w-0 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface)] px-5 py-6 sm:px-8 sm:py-8 lg:px-10 lg:py-9"
+          >
+            <header className="mb-7 border-b border-[var(--border-hairline)] pb-6">
+              {/* Quiet Unboxed Breadcrumb Metadata (Zero Pills) */}
+              <div className="mb-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-[var(--ink-muted)] tabular-nums">
+                <span className="font-semibold text-[var(--accent)]">
+                  {activeSectionMeta.shortLabel}
                 </span>
-                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => handleSwitchSection(otherSection.id)}
-                className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent-btn)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--accent-btn-hover)] transition-colors cursor-pointer"
-              >
-                <span className="truncate max-w-[240px] sm:max-w-sm">
-                  Lanjut ke {otherSection.code}: {otherSection.shortLabel}
+                <span aria-hidden="true">·</span>
+                <span>
+                  {activeModule.isReference
+                    ? 'Referensi Istilah'
+                    : activeModule.unitCode
+                      ? `${activeModule.unitCode} (${positionInSection.index + 1} dari ${positionInSection.total})`
+                      : `Modul ${positionInSection.index + 1} dari ${positionInSection.total}`}
                 </span>
-                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-              </button>
+                {activeModule.subGroup && activeModule.unitCode && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span>{activeModule.subGroup}</span>
+                  </>
+                )}
+                <span aria-hidden="true">·</span>
+                <span>{wordCount.toLocaleString('id-ID')} kata</span>
+                <span aria-hidden="true">·</span>
+                <span>~{readMinutes} mnt baca</span>
+                {!activeModule.isReference && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span className={isDone ? 'font-semibold text-[var(--valid)]' : ''}>
+                      {isDone ? 'Selesai' : 'Belum selesai'}
+                    </span>
+                  </>
+                )}
+              </div>
+
+              <h1 className="font-display text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-[1.72rem] leading-tight">
+                {activeModule.plainTitle}
+              </h1>
+
+              {/* Minimalist Utility Action Row */}
+              <div className="mt-5 flex flex-wrap items-center gap-2">
+                {!activeModule.isReference && (
+                  <button
+                    type="button"
+                    onClick={() => onToggleDone(activeModule.id)}
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      isDone
+                        ? 'bg-[var(--valid)] text-white hover:opacity-90'
+                        : 'border border-[var(--border-hairline)] bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--surface-subtle)]'
+                    }`}
+                  >
+                    {isDone ? (
+                      <>
+                        <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Sudah Selesai</span>
+                      </>
+                    ) : (
+                      <>
+                        <Circle className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Tandai Selesai</span>
+                      </>
+                    )}
+                  </button>
+                )}
+
+                {activeModule.lab && (
+                  <button
+                    type="button"
+                    onClick={() => onOpenLab(activeModule.lab![0])}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--accent)]/30 bg-[var(--accent-soft)] px-3.5 py-2 text-xs sm:text-sm font-semibold text-[var(--accent)] hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{activeModule.lab[1]}</span>
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  onClick={onJumpToQuiz}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface)] px-3.5 py-2 text-xs sm:text-sm font-semibold text-[var(--ink)] hover:bg-[var(--surface-subtle)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <Shuffle className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Latihan Soal</span>
+                </button>
+              </div>
+            </header>
+
+            {/* Inline Collapsible Sub-Bab TOC (visible below xl or in Focus Mode) */}
+            {tocItems.length > 0 && (
+              <nav
+                aria-label="Daftar Sub-Bab Unit"
+                className={`${focusMode ? 'block' : 'xl:hidden'} mb-7 rounded-lg border border-[var(--border-hairline)] bg-[var(--canvas)] p-3.5`}
+              >
+                <button
+                  type="button"
+                  onClick={() => setMobileTocOpen((prev) => !prev)}
+                  aria-expanded={mobileTocOpen}
+                  className="flex w-full items-center justify-between gap-2 text-left text-xs font-semibold text-[var(--ink)] cursor-pointer"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <ListTree className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+                    <span>Daftar Sub-Bab ({tocItems.length} bagian)</span>
+                  </span>
+                  <ChevronDown
+                    className={`h-4 w-4 text-[var(--ink-muted)] transition-transform duration-150 ${
+                      mobileTocOpen ? 'rotate-180' : ''
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
+
+                {mobileTocOpen && (
+                  <ul className="mt-3 space-y-1 border-t border-[var(--border-hairline)] pt-2.5">
+                    {tocItems.map((item) => (
+                      <li key={item.id}>
+                        <a
+                          href={`#${item.id}`}
+                          onClick={() => setMobileTocOpen(false)}
+                          className={`block rounded px-2 py-1 text-xs leading-snug transition-colors hover:bg-[var(--surface)] hover:text-[var(--accent)] ${
+                            item.level === 3
+                              ? 'pl-5 text-[var(--ink-muted)]'
+                              : 'font-medium text-[var(--ink)]'
+                          }`}
+                        >
+                          {item.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </nav>
             )}
-          </footer>
-        </article>
+
+            {/* Full Verbatim Module Prose (Zero Truncation) */}
+            <div
+              className="mod-body"
+              dangerouslySetInnerHTML={{ __html: activeModule.html }}
+            />
+
+            {/* Clean Sequential Unit Footer Navigation */}
+            <footer className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-hairline)] pt-6">
+              <button
+                type="button"
+                disabled={!prevInSection}
+                onClick={() => prevInSection && handleSelect(prevInSection.id)}
+                className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--surface-subtle)] disabled:cursor-not-allowed disabled:opacity-40 transition-colors cursor-pointer"
+              >
+                <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span className="truncate max-w-[200px] sm:max-w-xs">
+                  {prevInSection
+                    ? prevInSection.unitCode
+                      ? `${prevInSection.unitCode}: ${prevInSection.shortTitle}`
+                      : prevInSection.shortTitle
+                    : 'Awal Kategori'}
+                </span>
+              </button>
+
+              {nextInSection ? (
+                <button
+                  type="button"
+                  onClick={() => handleSelect(nextInSection.id)}
+                  className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent-btn)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--accent-btn-hover)] transition-colors cursor-pointer"
+                >
+                  <span className="truncate max-w-[200px] sm:max-w-xs">
+                    {nextInSection.unitCode
+                      ? `${nextInSection.unitCode}: ${nextInSection.shortTitle}`
+                      : nextInSection.shortTitle}
+                  </span>
+                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const nextList = getSectionModules(modules, nextCategoryMeta.id);
+                    if (nextList.length > 0) {
+                      setCategoryFilter('all');
+                      setCollapsedCategories((prev) => ({
+                        ...prev,
+                        [nextCategoryMeta.id]: false,
+                      }));
+                      handleSelect(nextList[0].id);
+                    }
+                  }}
+                  className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent-btn)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--accent-btn-hover)] transition-colors cursor-pointer"
+                >
+                  <span className="truncate max-w-[220px] sm:max-w-sm">
+                    Lanjut ke {nextCategoryMeta.shortLabel}
+                  </span>
+                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </button>
+              )}
+            </footer>
+          </article>
+
+          {/* Right Rail: Sticky Untruncated On-This-Page Sub-Bab Outline (xl+) */}
+          {!focusMode && (
+            <aside
+              aria-label="Daftar Isi Unit Aktif"
+              className="hidden xl:sticky xl:top-20 xl:block max-h-[calc(100vh-6rem)] overflow-y-auto border-l border-[var(--border-hairline)] pl-4"
+            >
+              <div className="mb-3 flex items-center justify-between gap-2 text-xs text-[var(--ink-muted)] tabular-nums">
+                <span className="font-display font-semibold text-[var(--ink)]">
+                  Daftar Sub-Bab
+                </span>
+                <span>{scrollPct}%</span>
+              </div>
+
+              {tocItems.length > 0 ? (
+                <nav aria-label="Navigasi Sub-Bab">
+                  <ul className="space-y-1">
+                    {tocItems.map((item) => {
+                      const isCurrent = item.id === activeTocId;
+                      return (
+                        <li key={item.id}>
+                          <a
+                            href={`#${item.id}`}
+                            className={`block rounded py-1 text-xs leading-snug transition-colors ${
+                              item.level === 3 ? 'pl-3' : 'pl-0'
+                            } ${
+                              isCurrent
+                                ? 'font-semibold text-[var(--accent)]'
+                                : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
+                            }`}
+                          >
+                            {item.label}
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </nav>
+              ) : (
+                <p className="text-xs text-[var(--ink-muted)]">
+                  Tidak ada sub-bab terpisah pada materi ini.
+                </p>
+              )}
+
+              {scrollPct > 12 && (
+                <button
+                  type="button"
+                  onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                  className="mt-5 inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+                >
+                  <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Kembali ke atas</span>
+                </button>
+              )}
+            </aside>
+          )}
+        </div>
       </div>
     </div>
   );

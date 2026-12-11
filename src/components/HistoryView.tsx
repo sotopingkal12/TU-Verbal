@@ -26,7 +26,7 @@ import type {
   QuizSessionRecord,
   UserProfile,
 } from '../types';
-import { BATCH_META, formatTimer } from '../utils/logicEngine';
+import { BATCH_META, findModuleById, formatTimer } from '../utils/logicEngine';
 import {
   buildAssessmentCsv,
   buildAssessmentMarkdown,
@@ -463,7 +463,7 @@ export function HistoryView({
                   ) : (
                     <div className="mt-4 space-y-3">
                       {analytics.weakSchemes.slice(0, 8).map((s) => {
-                        const mod = modules[s.moduleIdx] ?? modules[0];
+                        const mod = findModuleById(modules, s.moduleIdx);
                         return (
                           <div
                             key={s.scheme}
@@ -966,7 +966,7 @@ export function HistoryView({
                 <div className="space-y-4">
                   {filteredMistakes.map((m) => {
                     const q = bankById.get(m.questionId);
-                    const mod = modules[m.moduleIdx] ?? modules[0];
+                    const mod = findModuleById(modules, m.moduleIdx);
                     return (
                       <article
                         key={m.questionId}

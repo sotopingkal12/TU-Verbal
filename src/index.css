@@ -247,39 +247,62 @@ summary:focus-visible {
   margin: 1.15rem 0;
 }
 
-.mod-body h2,
-.mod-body h3 {
-  margin: 2rem 0 0.75rem;
-  font-size: 1.24rem;
+.mod-body h2 {
+  margin: 2.5rem 0 0.85rem;
+  font-size: 1.32rem;
   font-weight: 700;
   line-height: 1.35;
   color: var(--ink);
-  padding-bottom: 0.45rem;
+  padding-bottom: 0.5rem;
   border-bottom: 1px solid var(--border-hairline);
-  scroll-margin-top: 5.25rem;
+  scroll-margin-top: 5.5rem;
+}
+
+.mod-body h2:first-child {
+  margin-top: 0.25rem;
+}
+
+.mod-body h3 {
+  margin: 1.85rem 0 0.65rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+  scroll-margin-top: 5.5rem;
 }
 
 .mod-body h4 {
-  margin: 1.5rem 0 0.55rem;
-  font-size: 1.04rem;
-  font-weight: 700;
+  margin: 1.45rem 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
   color: var(--ink);
+  scroll-margin-top: 5.5rem;
 }
 
 .mod-body h5 {
   margin: 1.15rem 0 0.4rem;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   font-weight: 600;
   color: var(--ink-muted);
 }
 
 .mod-body p {
-  margin: 0.75rem 0;
+  margin: 0.8rem 0;
+}
+
+.mod-body .li-cont {
+  margin: 0.45rem 0 0.25rem;
+}
+
+.mod-body hr.mod-divider {
+  border: 0;
+  border-top: 1px solid var(--border-hairline);
+  margin: 2rem 0;
 }
 
 .mod-body ul,
 .mod-body ol {
-  margin: 0.65rem 0 1rem;
+  margin: 0.7rem 0 1.05rem;
   padding-left: 1.45rem;
 }
 
@@ -292,13 +315,13 @@ summary:focus-visible {
 }
 
 .mod-body li {
-  margin: 0.42rem 0;
+  margin: 0.45rem 0;
 }
 
 .mod-body li > ul,
 .mod-body li > ol {
-  margin-top: 0.35rem;
-  margin-bottom: 0.35rem;
+  margin-top: 0.38rem;
+  margin-bottom: 0.38rem;
 }
 
 .mod-body strong {
@@ -335,11 +358,11 @@ summary:focus-visible {
   font-size: inherit;
 }
 
-/* Refined Callouts */
+/* Refined Callouts (all-around subtle hairline border, no thick left bar) */
 .mod-body .callout {
   border-radius: 10px;
-  padding: 1rem 1.2rem;
-  margin: 1.2rem 0;
+  padding: 1.05rem 1.25rem;
+  margin: 1.3rem 0;
   border: 1px solid var(--border-hairline);
   background-color: var(--surface-subtle);
 }
@@ -348,13 +371,48 @@ summary:focus-visible {
   margin-top: 0;
 }
 
-.mod-body .callout p:last-child {
+.mod-body .callout p:last-child,
+.mod-body .callout ul:last-child,
+.mod-body .callout ol:last-child {
   margin-bottom: 0;
 }
 
 .mod-body .callout-asumsi {
   background-color: var(--accent-soft);
   border-color: color-mix(in srgb, var(--accent) 26%, var(--border-hairline));
+}
+
+.mod-body .callout-soal {
+  background-color: var(--canvas);
+  border-color: var(--border-hairline);
+  padding: 1.15rem 1.35rem;
+}
+
+.mod-body .callout-soal ul.soal-opts {
+  list-style: none;
+  padding-left: 0;
+  margin: 0.75rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.mod-body .callout-soal li.soal-opt-item {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr);
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0.38rem 0.55rem;
+  border-radius: 6px;
+  background-color: var(--surface);
+  border: 1px solid var(--border-hairline);
+  line-height: 1.55;
+}
+
+.mod-body .callout-soal .soal-opt-key {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--accent);
 }
 
 .mod-body .callout-warn {
@@ -365,6 +423,8 @@ summary:focus-visible {
 .mod-body .callout-note {
   background-color: var(--surface-subtle);
   border-color: var(--border-hairline);
+  font-size: 0.9rem;
+  color: var(--ink-muted);
 }
 
 /* Tables inside modules */
@@ -460,6 +520,7 @@ summary:focus-visible {
 .math-inline {
   font-family: "STIX Two Math", "Cambria Math", Georgia, serif;
   font-size: 1.04em;
+  padding: 0 0.08em;
   overflow-wrap: break-word;
 }
 
