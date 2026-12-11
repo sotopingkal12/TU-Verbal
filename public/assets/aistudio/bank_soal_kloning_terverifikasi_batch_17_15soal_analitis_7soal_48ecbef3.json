@@ -1,0 +1,252 @@
+{
+  "source_batch": "bank_soal_kloning_terverifikasi_batch_17_15soal",
+  "subtest": "Penalaran Analitis",
+  "total": 7,
+  "questions": [
+    {
+      "id": "ANL-40",
+      "batch": 17,
+      "scheme": "Kloning Terverifikasi (Standar CPNS) — Posisi Duduk Meja Melingkar 6 Orang",
+      "premise": "Enam peserta rapat—P, Q, R, S, T, dan U—duduk mengelilingi meja bundar dengan enam kursi berjarak sama:\n- P duduk berhadapan langsung dengan S.\n- Jika dilihat searah jarum jam, T duduk tepat setelah P.\n- Q duduk berhadapan langsung dengan U.\n- R duduk tepat di antara S dan Q.",
+      "stem": "Peserta rapat yang duduk berhadapan langsung dengan T adalah ....",
+      "proof": "Langkah 1: Tempatkan P pada kursi 1, sehingga S berada di hadapannya pada kursi 4.\nLangkah 2: Searah jarum jam, T berada tepat setelah P, sehingga T menempati kursi 2.\nLangkah 3: Kursi yang tersisa adalah kursi 3, kursi 5, dan kursi 6. Karena Q berhadapan langsung dengan U, pasangan Q dan U wajib menempati dua kursi yang saling berhadapan, yaitu kursi 3 dan kursi 6. Akibatnya, R pasti menempati kursi 5.\nLangkah 4: Karena R pada kursi 5 berada tepat di antara S (kursi 4) dan Q, Q wajib menempati kursi 6 dan U wajib menempati kursi 3.\nLangkah 5: Satu-satunya urutan searah jarum jam adalah P (kursi 1), T (kursi 2), U (kursi 3), S (kursi 4), R (kursi 5), dan Q (kursi 6). Jadi, peserta yang berhadapan langsung dengan T (kursi 2) adalah R (kursi 5).",
+      "options": [
+        {
+          "text": "S",
+          "isCorrect": false,
+          "reason": "Salah. S berhadapan langsung dengan P, bukan dengan T."
+        },
+        {
+          "text": "P",
+          "isCorrect": false,
+          "reason": "Salah. P duduk bersebelahan dengan T dan berhadapan dengan S."
+        },
+        {
+          "text": "Q",
+          "isCorrect": false,
+          "reason": "Salah. Q berhadapan langsung dengan U, bukan dengan T."
+        },
+        {
+          "text": "U",
+          "isCorrect": false,
+          "reason": "Salah. U duduk bersebelahan dengan T dan berhadapan dengan Q."
+        },
+        {
+          "text": "R",
+          "isCorrect": true,
+          "reason": "Benar. Pada satu-satunya susunan melingkar yang memenuhi seluruh aturan, T pada kursi 2 berhadapan langsung dengan R pada kursi 5."
+        }
+      ]
+    },
+    {
+      "id": "ANL-41",
+      "batch": 17,
+      "scheme": "Kloning Sepola (SRC-ANL-14) — Rute Berarah: Menghitung Total Jalur Sah",
+      "premise": "Seorang petugas lapangan berjalan satu kali dari Pos K menuju Pos P tanpa melewati pos yang sama lebih dari satu kali. Jalur satu arah antarpos adalah sebagai berikut:\n- Dari Pos K terdapat jalur menuju Pos L dan Pos M.\n- Dari Pos L terdapat jalur menuju Pos M dan Pos N.\n- Dari Pos M terdapat jalur menuju Pos N dan Pos P.\n- Dari Pos N terdapat jalur langsung menuju Pos P.",
+      "stem": "Berapa banyak pilihan jalur berbeda yang dapat ditempuh petugas lapangan dari Pos K menuju Pos P?",
+      "proof": "Langkah 1: Hitung seluruh jalur yang melewati Pos L terlebih dahulu: (1) Pos K, Pos L, Pos M, Pos N, Pos P; (2) Pos K, Pos L, Pos M, Pos P; dan (3) Pos K, Pos L, Pos N, Pos P. Total ada 3 jalur.\nLangkah 2: Hitung seluruh jalur yang langsung dari Pos K ke Pos M: (4) Pos K, Pos M, Pos N, Pos P; dan (5) Pos K, Pos M, Pos P. Total ada 2 jalur.\nLangkah 3: Gabungkan kedua kelompok sehingga diperoleh tepat 3 + 2 = 5 pilihan jalur berbeda.",
+      "options": [
+        {
+          "text": "3 jalur",
+          "isCorrect": false,
+          "reason": "Salah. Hanya menghitung jalur yang melewati Pos L dan mengabaikan jalur langsung ke Pos M."
+        },
+        {
+          "text": "6 jalur",
+          "isCorrect": false,
+          "reason": "Salah. Tidak ada jalur langsung dari Pos L menuju Pos P."
+        },
+        {
+          "text": "7 jalur",
+          "isCorrect": false,
+          "reason": "Salah. Jumlah kombinasi jalur satu arah tanpa pengulangan hanya 5 jalur."
+        },
+        {
+          "text": "5 jalur",
+          "isCorrect": true,
+          "reason": "Benar. Terdapat tepat 5 jalur satu arah yang sah dari Pos K menuju Pos P."
+        },
+        {
+          "text": "4 jalur",
+          "isCorrect": false,
+          "reason": "Salah. Terlewat satu jalur percabangan dari Pos M menuju Pos N atau langsung ke Pos P."
+        }
+      ]
+    },
+    {
+      "id": "ANL-42",
+      "batch": 17,
+      "scheme": "Kloning Sepola (SRC-ANL-15) — Matriks Pemasangan Kebutuhan Modul",
+      "premise": "Lembaga pelatihan menawarkan lima paket kursus—Paket A, Paket B, Paket C, Paket D, dan Paket E—dengan rincian modul persis sebagai berikut:\n- Modul Dasar tersedia pada semua paket.\n- Modul Praktik tidak tersedia pada Paket A dan Paket C (tersedia pada Paket B, Paket D, dan Paket E).\n- Modul Simulasi hanya tersedia pada Paket B dan Paket C.\n- Modul Sertifikasi hanya tersedia pada Paket D dan Paket E.\nSeorang peserta membutuhkan tepat Modul Dasar, Modul Praktik, dan Modul Simulasi (tanpa Modul Sertifikasi).",
+      "stem": "Paket kursus manakah yang memenuhi kebutuhan peserta tersebut secara persis?",
+      "proof": "Langkah 1: Karena peserta tidak membutuhkan Modul Sertifikasi, Paket D dan Paket E gugur, menyisakan Paket A, Paket B, dan Paket C.\nLangkah 2: Karena peserta membutuhkan Modul Praktik, Paket A dan Paket C gugur (keduanya tidak memiliki Modul Praktik).\nLangkah 3: Periksa paket tersisa, yaitu Paket B, yang memiliki tepat Modul Dasar, Modul Praktik, dan Modul Simulasi tanpa Modul Sertifikasi.",
+      "options": [
+        {
+          "text": "Paket E",
+          "isCorrect": false,
+          "reason": "Salah. Paket E memuat Modul Sertifikasi dan tidak memuat Modul Simulasi."
+        },
+        {
+          "text": "Paket B",
+          "isCorrect": true,
+          "reason": "Benar. Paket B memuat tepat Modul Dasar, Modul Praktik, dan Modul Simulasi tanpa Modul Sertifikasi."
+        },
+        {
+          "text": "Paket D",
+          "isCorrect": false,
+          "reason": "Salah. Paket D memuat Modul Sertifikasi dan tidak memuat Modul Simulasi."
+        },
+        {
+          "text": "Paket A",
+          "isCorrect": false,
+          "reason": "Salah. Paket A hanya memuat Modul Dasar dan tidak memuat Modul Praktik maupun Modul Simulasi."
+        },
+        {
+          "text": "Paket C",
+          "isCorrect": false,
+          "reason": "Salah. Paket C tidak memuat Modul Praktik."
+        }
+      ]
+    },
+    {
+      "id": "ANL-43",
+      "batch": 17,
+      "scheme": "Kloning Terverifikasi (Kisi-Kisi 2026) — Evaluasi Kombinasi Keputusan Anggaran",
+      "premise": "Sebuah dinas harus memilih tepat 3 dari 5 usulan kegiatan dengan total biaya tidak melebihi Rp10 miliar. Biaya tiap kegiatan adalah Kegiatan P1 (Rp3 miliar), Kegiatan P2 (Rp4 miliar), Kegiatan P3 (Rp5 miliar), Kegiatan P4 (Rp2 miliar), dan Kegiatan P5 (Rp6 miliar). Batasan pemilihannya:\n- Jika Kegiatan P5 dipilih, maka Kegiatan P3 tidak boleh dipilih.\n- Jika Kegiatan P2 dipilih, maka Kegiatan P4 wajib dipilih.\n- Paling sedikit satu di antara Kegiatan P1 atau Kegiatan P3 harus dipilih.",
+      "stem": "Pasangan kegiatan manakah yang pasti terpilih dalam setiap kombinasi keputusan yang sah?",
+      "proof": "Langkah 1: Uji seluruh kombinasi 3 kegiatan dengan total biaya paling banyak Rp10 miliar:\n- Kegiatan P1, P2, dan P4 berbiaya 3 + 4 + 2 = Rp9 miliar dan memenuhi seluruh aturan (sah).\n- Kegiatan P1, P3, dan P4 berbiaya 3 + 5 + 2 = Rp10 miliar dan memenuhi seluruh aturan (sah).\n- Kombinasi 3 kegiatan lain yang menyertakan P5 paling murah adalah P1, P4, dan P5 dengan biaya 3 + 2 + 6 = Rp11 miliar (melebihi batas Rp10 miliar).\n- Kombinasi P2, P3, dan P4 berbiaya 4 + 5 + 2 = Rp11 miliar (melebihi batas Rp10 miliar).\nLangkah 2: Dari seluruh (2 dari 2) kombinasi yang sah, kegiatan yang selalu muncul adalah Kegiatan P1 dan Kegiatan P4.",
+      "options": [
+        {
+          "text": "Kegiatan P1 dan Kegiatan P5",
+          "isCorrect": false,
+          "reason": "Salah. Kegiatan P5 tidak dapat masuk kombinasi sah mana pun karena total biaya minimalnya Rp11 miliar."
+        },
+        {
+          "text": "Kegiatan P3 dan Kegiatan P4",
+          "isCorrect": false,
+          "reason": "Salah. Kegiatan P3 tidak terpilih pada kombinasi sah P1-P2-P4."
+        },
+        {
+          "text": "Kegiatan P1 dan Kegiatan P2",
+          "isCorrect": false,
+          "reason": "Salah. Kegiatan P2 tidak terpilih pada kombinasi sah P1-P3-P4."
+        },
+        {
+          "text": "Kegiatan P1 dan Kegiatan P4",
+          "isCorrect": true,
+          "reason": "Benar. Pada kedua kombinasi yang sah (P1-P2-P4 dan P1-P3-P4), Kegiatan P1 dan Kegiatan P4 selalu terpilih."
+        },
+        {
+          "text": "Kegiatan P2 dan Kegiatan P3",
+          "isCorrect": false,
+          "reason": "Salah. P2 mewajibkan P4 sehingga gabungan P2, P3, dan P4 berbiaya Rp11 miliar (melebihi batas)."
+        }
+      ]
+    },
+    {
+      "id": "ANL-44",
+      "batch": 17,
+      "scheme": "Kloning Sepola (ANL-03) — Posisi Duduk Dua Baris Ruang Rapat",
+      "premise": "Di ruang rapat terdapat dua baris kursi, yaitu baris kiri dan baris kanan. Masing-masing baris terdiri atas 4 kursi berurutan dari depan ke belakang. Delapan peserta—J, K, L, M, N, O, P, dan Q—menempati seluruh kursi dengan ketentuan:\n- J duduk bersebelahan (nomor kursi sama, baris berbeda) dengan L.\n- M duduk tepat di belakang J pada baris yang sama.\n- N duduk di depan J pada baris yang sama, dan tepat di belakang K.\n- P duduk di depan L pada baris yang sama, dan tepat di belakang Q.\n- O duduk di baris kiri, tepat di belakang L, serta bersebelahan dengan M.",
+      "stem": "Urutan tempat duduk pada baris kiri dari depan ke belakang adalah ....",
+      "proof": "Langkah 1: O duduk di baris kiri tepat di belakang L dan bersebelahan dengan M, sehingga L dan O berada pada baris kiri, sedangkan J dan M berada pada baris kanan.\nLangkah 2: Pada baris kiri, Q duduk tepat di depan P, P duduk di depan L, dan O duduk tepat di belakang L. Karena hanya ada 4 kursi per baris, satu-satunya urutan baris kiri dari depan ke belakang adalah Q, P, L, O.\nLangkah 3: Sebagai verifikasi, baris kanan terisi K, N, J, M yang memenuhi seluruh syarat lainnya.",
+      "options": [
+        {
+          "text": "Q – P – L – O",
+          "isCorrect": true,
+          "reason": "Benar. Urutan tunggal pada baris kiri dari depan ke belakang adalah Q, P, L, O."
+        },
+        {
+          "text": "P – Q – L – O",
+          "isCorrect": false,
+          "reason": "Salah. Melanggar syarat bahwa P duduk tepat di belakang Q."
+        },
+        {
+          "text": "K – N – J – M",
+          "isCorrect": false,
+          "reason": "Salah. Ini merupakan urutan baris kanan, bukan baris kiri."
+        },
+        {
+          "text": "Q – P – O – L",
+          "isCorrect": false,
+          "reason": "Salah. Melanggar syarat bahwa O duduk tepat di belakang L."
+        },
+        {
+          "text": "Q – L – P – O",
+          "isCorrect": false,
+          "reason": "Salah. Melanggar syarat bahwa P duduk di depan L."
+        }
+      ]
+    },
+    {
+      "id": "ANL-45",
+      "batch": 17,
+      "scheme": "Kloning Sepola (ANL-04) — Jadwal Presentasi 5 Pegawai Bersyarat",
+      "premise": "Lima pegawai—Rama, Sinta, Tari, Umar, dan Vina—dijadwalkan menyampaikan presentasi secara bergiliran pada urutan ke-1 hingga ke-5, satu orang pada setiap urutan:\n- Sinta tampil tepat setelah Tari tanpa diselingi pegawai lain.\n- Umar tidak tampil pada urutan ke-1 maupun urutan ke-5.\n- Rama tampil lebih awal daripada Vina, tetapi tidak harus berurutan.\n- Urutan Rama dan Umar tidak bersebelahan.",
+      "stem": "Pernyataan yang pasti benar adalah ....",
+      "proof": "Langkah 1: Pasangan Tari diikuti Sinta harus selalu berurutan. Umar hanya dapat berada pada urutan ke-2, ke-3, atau ke-4.\nLangkah 2: Dengan memeriksa seluruh kemungkinan yang memenuhi syarat Rama lebih awal daripada Vina dan Rama tidak bersebelahan dengan Umar, hanya terdapat 2 susunan sah:\n(1) Rama, Tari, Sinta, Umar, Vina.\n(2) Rama, Vina, Umar, Tari, Sinta.\nLangkah 3: Pada kedua susunan sah tersebut, Rama selalu tampil pada urutan pertama.",
+      "options": [
+        {
+          "text": "Tari tampil pada urutan kedua.",
+          "isCorrect": false,
+          "reason": "Salah. Pada susunan sah (2) (Rama, Vina, Umar, Tari, Sinta), Tari berada pada urutan ke-4."
+        },
+        {
+          "text": "Sinta tampil sebelum Umar.",
+          "isCorrect": false,
+          "reason": "Salah. Pada susunan sah (2), Sinta tampil pada urutan ke-5 sesudah Umar."
+        },
+        {
+          "text": "Rama tampil pada urutan pertama.",
+          "isCorrect": true,
+          "reason": "Benar. Pada seluruh (2 dari 2) susunan sah, Rama selalu berada pada urutan ke-1."
+        },
+        {
+          "text": "Vina tampil pada urutan kelima.",
+          "isCorrect": false,
+          "reason": "Salah. Pada susunan sah (2), Vina berada pada urutan ke-2."
+        },
+        {
+          "text": "Umar tampil pada urutan ketiga.",
+          "isCorrect": false,
+          "reason": "Salah. Pada susunan sah (1) (Rama, Tari, Sinta, Umar, Vina), Umar berada pada urutan ke-4."
+        }
+      ]
+    },
+    {
+      "id": "ANL-46",
+      "batch": 17,
+      "scheme": "Kloning Terverifikasi (Standar CPNS) — Peringkat Linear 6 Peserta Bercabang",
+      "premise": "Enam pelari—A, B, C, D, E, dan F—mencapai garis finis pada waktu yang berbeda-beda:\n- A finis lebih cepat daripada B dan C.\n- B finis lebih cepat daripada D.\n- C finis lebih cepat daripada E.\n- D dan E keduanya finis lebih cepat daripada F.",
+      "stem": "Pernyataan yang pasti benar mengenai urutan finis keenam pelari tersebut adalah ....",
+      "proof": "Langkah 1: Bentuk dua rantai urutan dari tercepat ke paling lambat: rantai pertama adalah A, B, D, F; rantai kedua adalah A, C, E, F.\nLangkah 2: Karena A lebih cepat daripada B dan C, sedangkan D, E, dan F berada di belakang B atau C, A pasti finis pada urutan pertama.\nLangkah 3: Karena F berada di belakang D dan E, sedangkan A, B, dan C berada di depan D atau E, F pasti finis pada urutan terakhir (ke-6).\nLangkah 4: Sementara itu, posisi relatif antara cabang (B, D) dan cabang (C, E) tidak ditentukan, sehingga B, C, D, dan E dapat saling mendahului pada posisi tengah.",
+      "options": [
+        {
+          "text": "A finis pertama dan F finis paling akhir.",
+          "isCorrect": true,
+          "reason": "Benar. Pada seluruh urutan sah yang memenuhi syarat, A selalu berada pada posisi pertama dan F selalu berada pada posisi keenam."
+        },
+        {
+          "text": "D finis lebih cepat daripada E.",
+          "isCorrect": false,
+          "reason": "Salah. Posisi relatif antara D dan E tidak ditetapkan oleh syarat mana pun."
+        },
+        {
+          "text": "B finis lebih cepat daripada C.",
+          "isCorrect": false,
+          "reason": "Salah. Tidak ada aturan yang membandingkan B dan C secara langsung; C boleh finis lebih cepat daripada B."
+        },
+        {
+          "text": "E finis pada urutan kelima.",
+          "isCorrect": false,
+          "reason": "Salah. Pelari D dapat menempati urutan kelima sementara E pada urutan ketiga atau keempat."
+        },
+        {
+          "text": "B finis pada urutan kedua.",
+          "isCorrect": false,
+          "reason": "Salah. Pelari C dapat menempati urutan kedua sebelum B."
+        }
+      ]
+    }
+  ]
+}

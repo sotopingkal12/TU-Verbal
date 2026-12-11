@@ -4,6 +4,7 @@ import type {
   ModuleItem,
   QuizConfig,
   QuizQuestion,
+  QuizSubtestId,
 } from '../types';
 
 export const CORE_MODULE_COUNT = 12;
@@ -121,15 +122,129 @@ export function stripHtmlToSearchText(html: string): string {
     .trim();
 }
 
-export const BATCH_META: Record<string, { label: string; shortLabel: string }> = {
-  all: { label: 'Semua Batch (80 Soal)', shortLabel: 'Semua Batch' },
-  '1': { label: 'Batch 1 — Fondasi Kategorikal & Kondisional', shortLabel: 'Batch 1' },
-  '2': { label: 'Batch 2 — Kontraposisi & Jebakan Bahasa', shortLabel: 'Batch 2' },
-  '3': { label: 'Batch 3 — Silogisme 3 Premis & Sorites', shortLabel: 'Batch 3' },
-  '4': { label: 'Batch 4 — Variasi Figur 2–4 & Negasi', shortLabel: 'Batch 4' },
-  '5': { label: 'Batch 5 — Anti-Jebakan & Kontra-Contoh', shortLabel: 'Batch 5' },
-  '6': { label: 'Batch 6 — Campuran Tingkat Lanjut', shortLabel: 'Batch 6' },
+export const DEDUKTIF_BATCH_KEYS = ['1', '2', '3', '4', '5', '6'] as const;
+export const ANALITIS_BATCH_KEYS = ['11', '12', '14', '15', '16', '17'] as const;
+export const ALL_BATCH_KEYS = [...DEDUKTIF_BATCH_KEYS, ...ANALITIS_BATCH_KEYS] as const;
+
+export interface QuizSubtestMeta {
+  id: QuizSubtestId;
+  label: string;
+  shortLabel: string;
+  description: string;
+}
+
+export const QUIZ_SUBTESTS: readonly QuizSubtestMeta[] = [
+  {
+    id: 'all',
+    label: 'Semua TIU',
+    shortLabel: 'Semua TIU',
+    description: 'Campuran Logika Deduktif & Penalaran Analitis (12 Batch)',
+  },
+  {
+    id: 'deduktif',
+    label: 'Logika Deduktif',
+    shortLabel: 'Deduktif',
+    description: 'Silogisme kategorikal, kondisional, sorites & anti-jebakan (Batch 1–6)',
+  },
+  {
+    id: 'analitis',
+    label: 'Penalaran Analitis',
+    shortLabel: 'Analitis',
+    description: 'Urutan linear/melingkar, jadwal, matriks, penugasan & rute berarah (Batch 11–17)',
+  },
+];
+
+export const BATCH_META: Record<
+  string,
+  { label: string; shortLabel: string; subtest?: 'deduktif' | 'analitis' }
+> = {
+  all: { label: 'Semua Batch TIU (141 Soal)', shortLabel: 'Semua TIU' },
+  'all:deduktif': {
+    label: 'Semua Batch Deduktif (80 Soal)',
+    shortLabel: 'Semua Deduktif',
+    subtest: 'deduktif',
+  },
+  'all:analitis': {
+    label: 'Semua Batch Analitis (61 Soal)',
+    shortLabel: 'Semua Analitis',
+    subtest: 'analitis',
+  },
+  '1': {
+    label: 'Batch 1 — Fondasi Kategorikal & Kondisional',
+    shortLabel: 'Batch 1',
+    subtest: 'deduktif',
+  },
+  '2': {
+    label: 'Batch 2 — Kontraposisi & Jebakan Bahasa',
+    shortLabel: 'Batch 2',
+    subtest: 'deduktif',
+  },
+  '3': {
+    label: 'Batch 3 — Silogisme 3 Premis & Sorites',
+    shortLabel: 'Batch 3',
+    subtest: 'deduktif',
+  },
+  '4': {
+    label: 'Batch 4 — Variasi Figur 2–4 & Negasi',
+    shortLabel: 'Batch 4',
+    subtest: 'deduktif',
+  },
+  '5': {
+    label: 'Batch 5 — Anti-Jebakan & Kontra-Contoh',
+    shortLabel: 'Batch 5',
+    subtest: 'deduktif',
+  },
+  '6': {
+    label: 'Batch 6 — Campuran Tingkat Lanjut',
+    shortLabel: 'Batch 6',
+    subtest: 'deduktif',
+  },
+  '11': {
+    label: 'Batch 11 — Analitis Inti: Urutan, Jadwal & Penugasan',
+    shortLabel: 'Batch 11',
+    subtest: 'analitis',
+  },
+  '12': {
+    label: 'Batch 12 — Sumber Terverifikasi Penalaran Analitis',
+    shortLabel: 'Batch 12',
+    subtest: 'analitis',
+  },
+  '14': {
+    label: 'Batch 14 — Pola Baru SKD: Rute & Matriks',
+    shortLabel: 'Batch 14',
+    subtest: 'analitis',
+  },
+  '15': {
+    label: 'Batch 15 — Kloning Rute, Matriks & Jadwal',
+    shortLabel: 'Batch 15',
+    subtest: 'analitis',
+  },
+  '16': {
+    label: 'Batch 16 — Kloning Evaluasi Daftar & Jadwal 4 Hari',
+    shortLabel: 'Batch 16',
+    subtest: 'analitis',
+  },
+  '17': {
+    label: 'Batch 17 — Kloning Melingkar, Rute & Anggaran',
+    shortLabel: 'Batch 17',
+    subtest: 'analitis',
+  },
+  perbaikan: {
+    label: 'Latihan Perbaikan Khusus',
+    shortLabel: 'Perbaikan',
+  },
 };
+
+export function getQuestionSubtest(
+  q: Pick<QuizQuestion, 'batch' | 'subtest'>
+): 'deduktif' | 'analitis' {
+  if (q.subtest === 'analitis' || q.subtest === 'deduktif') return q.subtest;
+  return q.batch >= 11 ? 'analitis' : 'deduktif';
+}
+
+export function getSubtestLabel(subtest: 'deduktif' | 'analitis'): string {
+  return subtest === 'analitis' ? 'Penalaran Analitis' : 'Logika Deduktif';
+}
 
 /**
  * Pure Fisher-Yates shuffle returning a new array without mutating input.
@@ -146,7 +261,18 @@ export function shuffleArray<T>(items: readonly T[], rng: () => number = Math.ra
 }
 
 /**
- * Filter question bank by batch ('all' or '1'..'6').
+ * Filter question bank by TIU subtest ('all', 'deduktif', or 'analitis').
+ */
+export function filterQuestionsBySubtest(
+  bank: readonly QuizQuestion[],
+  subtest: QuizSubtestId = 'all'
+): QuizQuestion[] {
+  if (subtest === 'all') return bank.slice();
+  return bank.filter((q) => getQuestionSubtest(q) === subtest);
+}
+
+/**
+ * Filter question bank by batch ('all' or numeric batch string).
  */
 export function filterQuestionsByBatch(
   bank: readonly QuizQuestion[],
@@ -157,8 +283,20 @@ export function filterQuestionsByBatch(
 }
 
 /**
+ * Filter question bank by both TIU subtest and batch.
+ */
+export function filterQuestionsBySubtestAndBatch(
+  bank: readonly QuizQuestion[],
+  subtest: QuizSubtestId = 'all',
+  batch = 'all'
+): QuizQuestion[] {
+  const bySubtest = filterQuestionsBySubtest(bank, subtest);
+  return filterQuestionsByBatch(bySubtest, batch);
+}
+
+/**
  * Build a quiz session with full support for:
- * - Batch filtering & safe count clamping
+ * - Subtest & batch filtering + safe count clamping
  * - Prioritizing unseen questions before recycling seen ones
  * - Independent randomization of question order and A–E option positions
  */
@@ -168,7 +306,11 @@ export function buildQuizSession(
   seenIds: readonly string[] = [],
   rng: () => number = Math.random
 ): ActiveQuizQuestion[] {
-  const pool = filterQuestionsByBatch(bank, config.batch);
+  const pool = filterQuestionsBySubtestAndBatch(
+    bank,
+    config.subtest ?? 'all',
+    config.batch
+  );
   if (pool.length === 0) return [];
 
   const targetCount = Math.max(1, Math.min(pool.length, Math.floor(config.count) || 1));

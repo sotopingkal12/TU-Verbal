@@ -4,7 +4,7 @@ import type {
   QuizSessionItem,
   QuizSessionRecord,
 } from '../types';
-import { BATCH_META } from './logicEngine';
+import { ALL_BATCH_KEYS, BATCH_META } from './logicEngine';
 
 export const BKN_TIU_STANDARD_QUESTIONS = 35;
 export const BKN_TIU_POINTS_PER_CORRECT = 5;
@@ -41,7 +41,7 @@ export const CAT_PRESETS: readonly CatPresetSpec[] = [
   {
     id: 'marathon80',
     title: 'Maraton Penuh 80 Soal',
-    subtitle: '72 menit · Uji ketahanan seluruh bank soal',
+    subtitle: '72 menit · Uji ketahanan 80 soal acak',
     count: 80,
     targetSecPerQuestion: BKN_TARGET_SEC_PER_QUESTION,
     timeLimitSec: 80 * BKN_TARGET_SEC_PER_QUESTION, // 4320s = 72:00
@@ -388,7 +388,7 @@ export function computeGlobalSpeedAnalytics(
     string,
     { attempts: number; correct: number; secSum: number; overTarget: number }
   >();
-  for (const b of ['1', '2', '3', '4', '5', '6']) {
+  for (const b of ALL_BATCH_KEYS) {
     batchMap.set(b, { attempts: 0, correct: 0, secSum: 0, overTarget: 0 });
   }
 
@@ -532,7 +532,7 @@ export function computeGlobalSpeedAnalytics(
     questionIdsByQuadrant[quad].push(qId);
   }
 
-  const byBatchSpeed: BatchSpeedStat[] = ['1', '2', '3', '4', '5', '6'].map((b) => {
+  const byBatchSpeed: BatchSpeedStat[] = ALL_BATCH_KEYS.map((b) => {
     const stat = batchMap.get(b)!;
     const meta = BATCH_META[b] ?? { label: `Batch ${b}`, shortLabel: `Batch ${b}` };
     return {

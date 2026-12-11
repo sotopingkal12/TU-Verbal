@@ -1,0 +1,112 @@
+{
+  "source_batch": "sampel_sumber_pola_baru_batch_14_10soal",
+  "subtest": "Penalaran Analitis",
+  "total": 3,
+  "questions": [
+    {
+      "id": "SRC-ANL-13",
+      "batch": 14,
+      "scheme": "Sumber Terverifikasi (SKD CPNS 2023) — Rute Berarah: Panjang Maksimal Jalur",
+      "premise": "Pada sebuah taman bermain, Wisnu berjalan satu kali dari pintu masuk (Pos A) menuju pintu keluar (Pos G) tanpa mengunjungi pos yang sama dua kali. Jalur antarpintu mengikuti arah berikut:\n- Dari Pos A terdapat jalur menuju Pos B dan Pos C.\n- Dari Pos B terdapat jalur menuju Pos C.\n- Dari Pos C terdapat jalur menuju Pos D dan Pos E.\n- Dari Pos D terdapat jalur langsung menuju Pos G.\n- Dari Pos E terdapat jalur menuju Pos F, lalu dari Pos F menuju Pos G.",
+      "stem": "Berapa jumlah maksimal pos (termasuk Pos A dan Pos G) yang dapat dilewati Wisnu dalam sekali perjalanan?",
+      "proof": "Langkah 1: Daftar seluruh jalur sah dari A ke G tanpa mengulang pos:\n- A -> C -> D -> G (4 pos)\n- A -> B -> C -> D -> G (5 pos)\n- A -> C -> E -> F -> G (5 pos)\n- A -> B -> C -> E -> F -> G (6 pos)\nLangkah 2: Jalur terpanjang melewati tepat 6 pos.",
+      "options": [
+        {
+          "text": "7 pos",
+          "isCorrect": false,
+          "reason": "Salah. Tidak ada jalur tanpa pengulangan yang melewati seluruh 7 pos sekaligus (D dan E-F bercabang paralel)."
+        },
+        {
+          "text": "6 pos",
+          "isCorrect": true,
+          "reason": "Benar. Jalur terpanjang adalah A -> B -> C -> E -> F -> G yang melewati 6 pos."
+        },
+        {
+          "text": "3 pos",
+          "isCorrect": false,
+          "reason": "Salah. Jalur terpendek saja minimal melewati 4 pos (A -> C -> D -> G)."
+        },
+        {
+          "text": "5 pos",
+          "isCorrect": false,
+          "reason": "Salah. Masih ada jalur lebih panjang melewati B dan E-F (6 pos)."
+        },
+        {
+          "text": "4 pos",
+          "isCorrect": false,
+          "reason": "Salah. 4 pos adalah jumlah minimal pos, bukan maksimal."
+        }
+      ]
+    },
+    {
+      "id": "SRC-ANL-14",
+      "batch": 14,
+      "scheme": "Sumber Terverifikasi (SKD CPNS 2023) — Rute Berarah: Menghitung Total Jalur Sah",
+      "premise": "Pada sebuah taman bermain, Wisnu berjalan satu kali dari pintu masuk (Pos A) menuju pintu keluar (Pos G) tanpa mengunjungi pos yang sama dua kali. Jalur antarpintu mengikuti arah berikut:\n- Dari Pos A terdapat jalur menuju Pos B dan Pos C.\n- Dari Pos B terdapat jalur menuju Pos C.\n- Dari Pos C terdapat jalur menuju Pos D dan Pos E.\n- Dari Pos D terdapat jalur langsung menuju Pos G.\n- Dari Pos E terdapat jalur menuju Pos F, lalu dari Pos F menuju Pos G.",
+      "stem": "Berapa banyak pilihan jalur berbeda yang dapat ditempuh Wisnu dari Pos A menuju Pos G?",
+      "proof": "Langkah 1: Dari Pos A ke Pos C ada 2 cara: langsung (A -> C) atau lewat B (A -> B -> C).\nLangkah 2: Dari Pos C ke Pos G ada 2 cara: lewat D (C -> D -> G) atau lewat E dan F (C -> E -> F -> G).\nLangkah 3: Total kombinasi jalur = 2 x 2 = 4 jalur berbeda.",
+      "options": [
+        {
+          "text": "6 jalur",
+          "isCorrect": false,
+          "reason": "Salah. 6 adalah jumlah pos maksimal, bukan jumlah pilihan jalur."
+        },
+        {
+          "text": "5 jalur",
+          "isCorrect": false,
+          "reason": "Salah. Tidak ada rute ke-5 karena B hanya terhubung ke C dan D langsung ke G."
+        },
+        {
+          "text": "2 jalur",
+          "isCorrect": false,
+          "reason": "Salah. Mengabaikan percabangan lewat Pos B maupun lewat Pos D/E."
+        },
+        {
+          "text": "4 jalur",
+          "isCorrect": true,
+          "reason": "Benar. Terdapat tepat 4 jalur berbeda: A-C-D-G, A-B-C-D-G, A-C-E-F-G, dan A-B-C-E-F-G."
+        },
+        {
+          "text": "3 jalur",
+          "isCorrect": false,
+          "reason": "Salah. Kurang satu kombinasi dari perkalian 2 rute awal x 2 rute akhir."
+        }
+      ]
+    },
+    {
+      "id": "SRC-ANL-15",
+      "batch": 14,
+      "scheme": "Sumber Terverifikasi (SKD CPNS 2023) — Matriks Pemasangan Kebutuhan Atribut",
+      "premise": "Bu Irma membuat lima jenis kerajinan tangan—K, L, M, O, dan P—dengan kebutuhan bahan persis sebagai berikut:\n- Kain Flanel dibutuhkan pada semua jenis kerajinan tangan.\n- Kain Rajut tidak dibutuhkan pada kerajinan L dan K (dibutuhkan pada M, O, dan P).\n- Kain Spandeks hanya dibutuhkan pada kerajinan M dan L.\nSaat ini, Bu Irma hanya menyiapkan Kain Flanel dan Kain Spandeks (tanpa Kain Rajut), dan bahan yang disiapkan harus tepat memenuhi seluruh kebutuhan satu jenis kerajinan.",
+      "stem": "Kerajinan tangan manakah yang akan dibuat oleh Bu Irma?",
+      "proof": "Langkah 1: Karena tanpa Kain Rajut, kandidat yang membutuhkan Rajut (M, O, P) gugur, menyisakan L dan K.\nLangkah 2: Karena Bu Irma menyiapkan Kain Spandeks untuk memenuhi kebutuhan tepat satu kerajinan, cek kebutuhan L = {Flanel, Spandeks} sedangkan K = {Flanel} saja.\nLangkah 3: Jadi satu-satunya kerajinan yang cocok persis adalah Kerajinan L.",
+      "options": [
+        {
+          "text": "Kerajinan M",
+          "isCorrect": false,
+          "reason": "Salah. Kerajinan M membutuhkan Kain Rajut yang tidak disiapkan Bu Irma."
+        },
+        {
+          "text": "Kerajinan K",
+          "isCorrect": false,
+          "reason": "Salah. Kerajinan K hanya membutuhkan Kain Flanel dan tidak membutuhkan Kain Spandeks."
+        },
+        {
+          "text": "Kerajinan L",
+          "isCorrect": true,
+          "reason": "Benar. Kerajinan L membutuhkan tepat Kain Flanel dan Kain Spandeks (tanpa Kain Rajut)."
+        },
+        {
+          "text": "Kerajinan O",
+          "isCorrect": false,
+          "reason": "Salah. Kerajinan O membutuhkan Kain Rajut dan tidak membutuhkan Kain Spandeks."
+        },
+        {
+          "text": "Kerajinan P",
+          "isCorrect": false,
+          "reason": "Salah. Kerajinan P membutuhkan Kain Rajut dan tidak membutuhkan Kain Spandeks."
+        }
+      ]
+    }
+  ]
+}

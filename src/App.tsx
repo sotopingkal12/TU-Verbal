@@ -4,6 +4,7 @@ import modulesData from './data/modules.json';
 import modulesInduktifData from './data/modulesInduktif.json';
 import modulesAnalitisData from './data/modulesAnalitis.json';
 import bankSoalData from './data/bankSoal.json';
+import bankSoalAnalitisData from './data/bankSoalAnalitis.json';
 import type {
   AppView,
   FontScale,
@@ -59,7 +60,15 @@ const INDUKTIF_ANALITIS_MODULES: ModuleItem[] = [
 }));
 
 const MODULES: ModuleItem[] = [...INDUKTIF_ANALITIS_MODULES, ...BASE_MODULES];
-const BANK_SOAL = bankSoalData as unknown as QuizQuestion[];
+const BANK_SOAL_DEDUKTIF: QuizQuestion[] = (
+  bankSoalData as unknown as QuizQuestion[]
+).map((q) => ({ ...q, subtest: 'deduktif' }));
+
+const BANK_SOAL_ANALITIS: QuizQuestion[] = (
+  bankSoalAnalitisData as unknown as QuizQuestion[]
+).map((q) => ({ ...q, subtest: 'analitis' }));
+
+const BANK_SOAL: QuizQuestion[] = [...BANK_SOAL_DEDUKTIF, ...BANK_SOAL_ANALITIS];
 
 export function App() {
   const [activeView, setActiveView] = useState<AppView>('modules');
@@ -569,7 +578,7 @@ export function App() {
             Portal Belajar Logika, Induktif &amp; Analitis — Persiapan TIU CPNS 2026
           </span>
           <span>
-            3 Kategori Kurikulum (6 Unit Induktif &amp; Analitis · 5 Modul Deduktif · Bayes &amp; Glosarium) · 5 Lab Interaktif · Bank 80 Soal CAT BKN
+            3 Kategori Kurikulum (6 Unit Induktif &amp; Analitis · 5 Modul Deduktif · Bayes &amp; Glosarium) · 5 Lab Interaktif · Bank {BANK_SOAL.length} Soal CAT BKN
           </span>
         </div>
       </footer>

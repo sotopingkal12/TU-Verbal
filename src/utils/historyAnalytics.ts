@@ -4,7 +4,7 @@ import type {
   QuizSessionRecord,
   UserProfile,
 } from '../types';
-import { BATCH_META, formatTimer } from './logicEngine';
+import { ALL_BATCH_KEYS, BATCH_META, formatTimer } from './logicEngine';
 import {
   BKN_TARGET_SEC_PER_QUESTION,
   BKN_TIU_MAX_SCORE,
@@ -123,7 +123,7 @@ export function computeMasteryAnalytics(
   let todayAttempts = 0;
 
   const batchMap = new Map<string, { attempts: number; correct: number; wrong: number }>();
-  for (const b of ['1', '2', '3', '4', '5', '6']) {
+  for (const b of ALL_BATCH_KEYS) {
     batchMap.set(b, { attempts: 0, correct: 0, wrong: 0 });
   }
 
@@ -217,7 +217,7 @@ export function computeMasteryAnalytics(
     }
   }
 
-  const byBatch: BatchMasteryStat[] = ['1', '2', '3', '4', '5', '6'].map((b) => {
+  const byBatch: BatchMasteryStat[] = ALL_BATCH_KEYS.map((b) => {
     const stat = batchMap.get(b)!;
     const acc = stat.attempts > 0 ? Math.round((stat.correct / stat.attempts) * 100) : 0;
     const meta = BATCH_META[b] ?? { label: `Batch ${b}`, shortLabel: `Batch ${b}` };
@@ -642,7 +642,7 @@ export function parseBackupJson(rawText: string): PortableBackupData | null {
             : DEFAULT_USER_PROFILE.targetScore,
         dailyGoal:
           typeof p.dailyGoal === 'number' && Number.isFinite(p.dailyGoal)
-            ? Math.max(1, Math.min(80, Math.round(p.dailyGoal)))
+            ? Math.max(1, Math.min(141, Math.round(p.dailyGoal)))
             : DEFAULT_USER_PROFILE.dailyGoal,
         avatarColor: p.avatarColor ?? 'indigo',
       },

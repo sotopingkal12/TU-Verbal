@@ -1,0 +1,287 @@
+{
+  "source_batch": "bank_soal_kloning_terverifikasi_batch_16_15soal",
+  "subtest": "Penalaran Analitis",
+  "total": 8,
+  "questions": [
+    {
+      "id": "ANL-32",
+      "batch": 16,
+      "scheme": "Kloning Sepola (SRC-ANL-01) — Evaluasi Daftar Penugasan Lengkap",
+      "premise": "Lima pegawai—Bima, Dita, Feri, Gina, dan Hendra—masing-masing dijadwalkan mengikuti tepat satu dari tiga gelombang pelatihan pada bulan April, Mei, atau Juni. Paling banyak tiga pegawai dapat mengikuti gelombang yang sama, dan boleh ada gelombang tanpa peserta. Aturannya:\n- Gina tidak dijadwalkan pada bulan yang lebih lambat daripada bulan Hendra.\n- Feri dijadwalkan pada bulan yang sama dengan Bima, atau sama dengan Hendra, atau sama dengan keduanya.\n- Dita dijadwalkan tepat satu bulan sebelum bulan Bima.",
+      "stem": "Manakah di antara daftar jadwal pelatihan berikut yang memenuhi seluruh aturan?",
+      "proof": "Langkah 1: Periksa setiap daftar terhadap ketiga aturan serta batas maksimal tiga pegawai per gelombang.\nLangkah 2: Daftar (April: Dita, Gina; Mei: Bima; Juni: Feri, Hendra) memenuhi seluruh syarat: Gina pada bulan April tidak lebih lambat daripada Hendra pada bulan Juni, Feri berada pada bulan yang sama dengan Hendra di bulan Juni, Dita pada bulan April tepat satu bulan sebelum Bima pada bulan Mei, dan tidak ada bulan yang melebihi tiga pegawai.",
+      "options": [
+        {
+          "text": "April: Gina, Hendra; Mei: Bima, Dita, Feri; Juni: kosong",
+          "isCorrect": false,
+          "reason": "Salah. Dita dan Bima dijadwalkan pada bulan yang sama (Mei), padahal Dita harus satu bulan sebelum Bima."
+        },
+        {
+          "text": "April: Dita, Gina; Mei: Bima; Juni: Feri, Hendra",
+          "isCorrect": true,
+          "reason": "Benar. Memenuhi ketiga aturan dan batas maksimal tiga pegawai pada setiap bulan."
+        },
+        {
+          "text": "April: Dita; Mei: Bima, Feri, Hendra; Juni: Gina",
+          "isCorrect": false,
+          "reason": "Salah. Gina pada bulan Juni lebih lambat daripada Hendra pada bulan Mei."
+        },
+        {
+          "text": "April: Dita, Gina; Mei: Feri, Hendra; Juni: Bima",
+          "isCorrect": false,
+          "reason": "Salah. Dita pada bulan April dan Bima pada bulan Juni berselisih dua bulan, bukan satu bulan."
+        },
+        {
+          "text": "April: Gina, Hendra; Mei: Dita, Feri; Juni: Bima",
+          "isCorrect": false,
+          "reason": "Salah. Feri pada bulan Mei tidak berada pada bulan yang sama dengan Bima (Juni) maupun Hendra (April)."
+        }
+      ]
+    },
+    {
+      "id": "ANL-33",
+      "batch": 16,
+      "scheme": "Kloning Sepola (SRC-ANL-04) — Evaluasi Daftar Urutan Lengkap",
+      "premise": "Panitia seminar menjadwalkan enam materi—K, L, M, N, P, dan R—untuk disajikan satu per satu dari urutan ke-1 hingga ke-6:\n- Materi L harus disajikan lebih awal daripada materi P.\n- Materi M harus disajikan tepat sebelum materi N tanpa diselingi materi lain.\n- Urutan ke-4 harus diisi oleh materi K atau materi L.\n- Materi R harus disajikan pada urutan ke-1 atau urutan ke-6.",
+      "stem": "Manakah di antara daftar berikut yang mungkin menjadi urutan penyajian materi dari ke-1 hingga ke-6?",
+      "proof": "Langkah 1: Periksa setiap pilihan terhadap keempat aturan: L lebih awal daripada P, M tepat sebelum N, urutan ke-4 diisi K atau L, dan R pada urutan ke-1 atau ke-6.\nLangkah 2: Hanya urutan K, M, N, L, P, R yang memenuhi keempat aturan secara bersamaan.",
+      "options": [
+        {
+          "text": "L, P, M, K, N, R",
+          "isCorrect": false,
+          "reason": "Salah. Materi M dan N diselingi oleh materi K."
+        },
+        {
+          "text": "R, M, N, K, P, L",
+          "isCorrect": false,
+          "reason": "Salah. Materi P disajikan lebih awal daripada materi L, melanggar syarat L lebih awal daripada P."
+        },
+        {
+          "text": "L, M, N, K, R, P",
+          "isCorrect": false,
+          "reason": "Salah. Materi R berada pada urutan ke-5, padahal R wajib pada urutan ke-1 atau ke-6."
+        },
+        {
+          "text": "K, M, N, L, P, R",
+          "isCorrect": true,
+          "reason": "Benar. L (ke-4) lebih awal daripada P (ke-5), M tepat sebelum N (ke-2 dan ke-3), urutan ke-4 diisi L, dan R pada urutan ke-6."
+        },
+        {
+          "text": "L, P, M, N, K, R",
+          "isCorrect": false,
+          "reason": "Salah. Urutan ke-4 diisi oleh materi N, padahal wajib diisi K atau L."
+        }
+      ]
+    },
+    {
+      "id": "ANL-34",
+      "batch": 16,
+      "scheme": "Kloning Sepola (SRC-ANL-05) — Evaluasi Daftar Pembagian 2 Ruang Lengkap",
+      "premise": "Tujuh kotak arsip—A, B, C, D, E, F, dan G—disimpan di tepat satu dari dua ruang penyimpanan, yaitu Ruang Timur atau Ruang Barat, dengan aturan:\n- Jika G di Ruang Timur, maka A dan C keduanya harus di Ruang Barat.\n- Jika A di Ruang Timur, maka B dan C keduanya harus di Ruang Barat.\n- Jika D di Ruang Barat, maka C dan E keduanya harus di Ruang Timur.\n- Paling sedikit satu di antara E atau F harus berada di Ruang Barat.",
+      "stem": "Manakah di antara pembagian kotak arsip ke dalam dua ruang berikut yang memenuhi seluruh aturan?",
+      "proof": "Langkah 1: Uji setiap daftar terhadap keempat aturan penyimpanan.\nLangkah 2: Daftar (Ruang Timur: D, E, G; Ruang Barat: A, B, C, F) memenuhi seluruh aturan: G di Ruang Timur diikuti A dan C di Ruang Barat, A tidak di Ruang Timur, D tidak di Ruang Barat, dan F berada di Ruang Barat sehingga syarat paling sedikit satu di antara E atau F di Ruang Barat terpenuhi.",
+      "options": [
+        {
+          "text": "Ruang Timur: A, D, E, F; Ruang Barat: B, C, G",
+          "isCorrect": false,
+          "reason": "Salah. E dan F keduanya berada di Ruang Timur, melanggar syarat minimal satu di Ruang Barat."
+        },
+        {
+          "text": "Ruang Timur: B, C; Ruang Barat: A, D, E, F, G",
+          "isCorrect": false,
+          "reason": "Salah. D di Ruang Barat mewajibkan E di Ruang Timur, tetapi E berada di Ruang Barat."
+        },
+        {
+          "text": "Ruang Timur: D, E, G; Ruang Barat: A, B, C, F",
+          "isCorrect": true,
+          "reason": "Benar. Seluruh keempat aturan terpenuhi tanpa ada pelanggaran."
+        },
+        {
+          "text": "Ruang Timur: A, D, G; Ruang Barat: B, C, E, F",
+          "isCorrect": false,
+          "reason": "Salah. G di Ruang Timur mewajibkan A di Ruang Barat, tetapi A berada di Ruang Timur."
+        },
+        {
+          "text": "Ruang Timur: A, B, D; Ruang Barat: C, E, F, G",
+          "isCorrect": false,
+          "reason": "Salah. A di Ruang Timur mewajibkan B di Ruang Barat, tetapi B berada di Ruang Timur."
+        }
+      ]
+    },
+    {
+      "id": "ANL-35",
+      "batch": 16,
+      "scheme": "Kloning Sepola (SRC-ANL-07) — Jadwal 4 Hari dengan Ketimpangan Jumlah",
+      "premise": "Sebuah pekan pelayanan publik berlangsung selama empat hari, yaitu Hari ke-1 hingga Hari ke-4. Enam unit layanan—A, B, C, D, E, dan G—masing-masing tampil pada tepat satu hari, dan boleh ada hari tanpa unit layanan. Jadwalnya mengikuti aturan:\n- Jumlah unit layanan pada Hari ke-3 lebih banyak daripada jumlah unit layanan pada Hari ke-4.\n- Unit A tampil lebih awal daripada unit E, dan unit E tampil lebih awal daripada unit B.\n- Unit B dan unit D tampil pada hari yang berbeda.\n- Tepat satu di antara unit D atau unit G (tidak keduanya) tampil pada Hari ke-2.\n- Unit C tidak tampil pada Hari ke-3.",
+      "stem": "Jika unit B dan unit G tampil pada hari yang sama, pernyataan manakah yang mungkin benar?",
+      "proof": "Langkah 1: Karena unit A tampil lebih awal daripada unit E, dan unit E lebih awal daripada unit B, maka unit B hanya dapat tampil pada Hari ke-3 atau Hari ke-4.\nLangkah 2: Uji kemungkinan unit B dan unit G tampil bersama pada Hari ke-4 (2 unit). Agar Hari ke-3 lebih banyak daripada Hari ke-4, Hari ke-3 harus berisi paling sedikit 3 unit. Namun, unit C dilarang pada Hari ke-3, unit A tidak mungkin pada Hari ke-3 (harus diikuti E dan B), dan unit D wajib pada Hari ke-2 karena G sudah pada Hari ke-4. Akibatnya hanya tersisa unit E untuk Hari ke-3 (tidak mungkin mencapai 3 unit).\nLangkah 3: Maka unit B dan unit G wajib tampil bersama pada Hari ke-3.\nLangkah 4: Karena G pada Hari ke-3, unit D wajib tampil pada Hari ke-2. Karena B pada Hari ke-3, unit E wajib pada Hari ke-2 dan unit A wajib pada Hari ke-1. Unit C boleh tampil pada Hari ke-1, Hari ke-2, atau Hari ke-4. Jadi, unit C mungkin tampil pada Hari ke-1.",
+      "options": [
+        {
+          "text": "Unit C tampil pada Hari ke-1.",
+          "isCorrect": true,
+          "reason": "Benar. Jadwal (Hari ke-1: A, C; Hari ke-2: D, E; Hari ke-3: B, G; Hari ke-4: kosong) memenuhi seluruh aturan."
+        },
+        {
+          "text": "Unit E tampil pada Hari ke-3.",
+          "isCorrect": false,
+          "reason": "Salah. E harus lebih awal daripada B yang berada pada Hari ke-3, sehingga E wajib pada Hari ke-2."
+        },
+        {
+          "text": "Unit B tampil pada Hari ke-4.",
+          "isCorrect": false,
+          "reason": "Salah. Jika B dan G pada Hari ke-4 (2 unit), Hari ke-3 tidak mungkin memiliki lebih dari 2 unit."
+        },
+        {
+          "text": "Unit D tampil pada Hari ke-3.",
+          "isCorrect": false,
+          "reason": "Salah. B berada pada Hari ke-3, sedangkan B dan D wajib tampil pada hari berbeda."
+        },
+        {
+          "text": "Unit A tampil pada Hari ke-2.",
+          "isCorrect": false,
+          "reason": "Salah. Karena B pada Hari ke-3, maka E wajib pada Hari ke-2 dan A wajib pada Hari ke-1."
+        }
+      ]
+    },
+    {
+      "id": "ANL-36",
+      "batch": 16,
+      "scheme": "Kloning Sepola (SRC-ANL-08) — Optimasi Batas Maksimal Slot Hari",
+      "premise": "Sebuah pekan pelayanan publik berlangsung selama empat hari, yaitu Hari ke-1 hingga Hari ke-4. Enam unit layanan—A, B, C, D, E, dan G—masing-masing tampil pada tepat satu hari, dan boleh ada hari tanpa unit layanan. Jadwalnya mengikuti aturan:\n- Jumlah unit layanan pada Hari ke-3 lebih banyak daripada jumlah unit layanan pada Hari ke-4.\n- Unit A tampil lebih awal daripada unit E, dan unit E tampil lebih awal daripada unit B.\n- Unit B dan unit D tampil pada hari yang berbeda.\n- Tepat satu di antara unit D atau unit G (tidak keduanya) tampil pada Hari ke-2.\n- Unit C tidak tampil pada Hari ke-3.",
+      "stem": "Dari keenam unit layanan tersebut, paling banyak berapa unit yang dapat tampil pada Hari ke-3?",
+      "proof": "Langkah 1: Unit C dilarang tampil pada Hari ke-3. Unit A juga tidak dapat tampil pada Hari ke-3 karena masih harus diikuti oleh unit E dan unit B pada hari-hari berikutnya.\nLangkah 2: Dari empat unit tersisa (E, B, D, G), unit E dan unit B tidak dapat tampil pada hari yang sama karena E harus lebih awal daripada B (jadi paling banyak 1 dari pasangan E atau B). Selain itu, tepat satu dari pasangan D atau G wajib tampil pada Hari ke-2 (jadi paling banyak 1 dari pasangan D atau G yang bisa berada pada Hari ke-3).\nLangkah 3: Jadi batas maksimalnya adalah 1 + 1 = 2 unit, dan jumlah 2 unit terbukti dapat dicapai pada jadwal sah (Hari ke-1: A, C; Hari ke-2: D, E; Hari ke-3: B, G; Hari ke-4: kosong).",
+      "options": [
+        {
+          "text": "5 unit",
+          "isCorrect": false,
+          "reason": "Salah. Maksimal hanya 2 unit yang memenuhi seluruh aturan pada Hari ke-3."
+        },
+        {
+          "text": "4 unit",
+          "isCorrect": false,
+          "reason": "Salah. Secara logis tidak mungkin melebihi 2 unit pada Hari ke-3."
+        },
+        {
+          "text": "2 unit",
+          "isCorrect": true,
+          "reason": "Benar. Paling banyak 1 dari pasangan (E, B) dan paling banyak 1 dari pasangan (D, G) yang dapat mengisi Hari ke-3, sehingga maksimal 2 unit."
+        },
+        {
+          "text": "3 unit",
+          "isCorrect": false,
+          "reason": "Salah. C dan A tidak bisa pada Hari ke-3, E tidak bisa bersama B, dan salah satu dari D atau G wajib pada Hari ke-2."
+        },
+        {
+          "text": "1 unit",
+          "isCorrect": false,
+          "reason": "Salah. Dua unit masih dapat tampil bersama pada Hari ke-3, misalnya unit B dan unit G."
+        }
+      ]
+    },
+    {
+      "id": "ANL-37",
+      "batch": 16,
+      "scheme": "Kloning Sepola (SRC-ANL-09) — Identifikasi Pasangan Mustahil Bersamaan",
+      "premise": "Sebuah pekan pelayanan publik berlangsung selama empat hari, yaitu Hari ke-1 hingga Hari ke-4. Enam unit layanan—A, B, C, D, E, dan G—masing-masing tampil pada tepat satu hari, dan boleh ada hari tanpa unit layanan. Jadwalnya mengikuti aturan:\n- Jumlah unit layanan pada Hari ke-3 lebih banyak daripada jumlah unit layanan pada Hari ke-4.\n- Unit A tampil lebih awal daripada unit E, dan unit E tampil lebih awal daripada unit B.\n- Unit B dan unit D tampil pada hari yang berbeda.\n- Tepat satu di antara unit D atau unit G (tidak keduanya) tampil pada Hari ke-2.\n- Unit C tidak tampil pada Hari ke-3.",
+      "stem": "Unit C tidak mungkin tampil pada hari yang sama dengan ....",
+      "proof": "Langkah 1: Karena unit A tampil lebih awal daripada unit E dan unit E lebih awal daripada unit B, maka unit B hanya dapat tampil pada Hari ke-3 atau Hari ke-4.\nLangkah 2: Unit C dilarang tampil pada Hari ke-3, sehingga satu-satunya hari ketika unit C dan unit B mungkin tampil bersama hanyalah Hari ke-4.\nLangkah 3: Namun, jika unit C dan unit B keduanya tampil pada Hari ke-4 (2 unit), maka Hari ke-3 harus berisi paling sedikit 3 unit. Padahal Hari ke-3 paling banyak hanya dapat memuat 2 unit (karena C dan A tidak bisa pada Hari ke-3, E tidak bisa bersama B, dan salah satu dari D atau G wajib pada Hari ke-2).\nLangkah 4: Oleh karena itu, unit C tidak mungkin tampil pada hari yang sama dengan unit B.",
+      "options": [
+        {
+          "text": "unit A",
+          "isCorrect": false,
+          "reason": "Salah. Unit C dapat tampil bersama unit A pada Hari ke-1."
+        },
+        {
+          "text": "unit D",
+          "isCorrect": false,
+          "reason": "Salah. Unit C dapat tampil bersama unit D pada Hari ke-1 atau Hari ke-2."
+        },
+        {
+          "text": "unit E",
+          "isCorrect": false,
+          "reason": "Salah. Unit C dapat tampil bersama unit E pada Hari ke-2."
+        },
+        {
+          "text": "unit G",
+          "isCorrect": false,
+          "reason": "Salah. Unit C dapat tampil bersama unit G pada Hari ke-1 atau Hari ke-2."
+        },
+        {
+          "text": "unit B",
+          "isCorrect": true,
+          "reason": "Benar. C dilarang pada Hari ke-3, dan jika C bersama B pada Hari ke-4 (2 unit), Hari ke-3 tidak mungkin melampaui 2 unit."
+        }
+      ]
+    },
+    {
+      "id": "ANL-38",
+      "batch": 16,
+      "scheme": "Kloning Sepola (SRC-ANL-10) — Identifikasi Kandidat Slot Hari ke-4",
+      "premise": "Sebuah pekan pelayanan publik berlangsung selama empat hari, yaitu Hari ke-1 hingga Hari ke-4. Enam unit layanan—A, B, C, D, E, dan G—masing-masing tampil pada tepat satu hari, dan boleh ada hari tanpa unit layanan. Jadwalnya mengikuti aturan:\n- Jumlah unit layanan pada Hari ke-3 lebih banyak daripada jumlah unit layanan pada Hari ke-4.\n- Unit A tampil lebih awal daripada unit E, dan unit E tampil lebih awal daripada unit B.\n- Unit B dan unit D tampil pada hari yang berbeda.\n- Tepat satu di antara unit D atau unit G (tidak keduanya) tampil pada Hari ke-2.\n- Unit C tidak tampil pada Hari ke-3.",
+      "stem": "Manakah di antara unit layanan berikut yang mungkin tampil pada Hari ke-4?",
+      "proof": "Langkah 1: Unit A dan unit E tidak mungkin tampil pada Hari ke-4 karena harus tampil lebih awal daripada unit B.\nLangkah 2: Jika unit D atau unit G tampil pada Hari ke-4, maka pasangan satunya wajib tampil pada Hari ke-2, sehingga pada Hari ke-3 tidak ada unit D maupun unit G. Akibatnya Hari ke-3 paling banyak hanya diisi 1 unit (salah satu dari unit E atau unit B), padahal jumlah unit pada Hari ke-3 harus lebih banyak daripada jumlah unit pada Hari ke-4 (paling sedikit 1 unit).\nLangkah 3: Jadi di antara lima pilihan, hanya unit C yang mungkin tampil pada Hari ke-4 (contoh jadwal sah: Hari ke-1: A; Hari ke-2: D, E; Hari ke-3: B, G; Hari ke-4: C).",
+      "options": [
+        {
+          "text": "Unit C",
+          "isCorrect": true,
+          "reason": "Benar. Jadwal (Hari ke-1: A; Hari ke-2: D, E; Hari ke-3: B, G; Hari ke-4: C) memenuhi seluruh aturan dengan Hari ke-3 (2 unit) lebih banyak daripada Hari ke-4 (1 unit)."
+        },
+        {
+          "text": "Unit E",
+          "isCorrect": false,
+          "reason": "Salah. Unit E harus lebih awal daripada B sehingga tidak mungkin pada Hari ke-4."
+        },
+        {
+          "text": "Unit G",
+          "isCorrect": false,
+          "reason": "Salah. Jika G pada Hari ke-4, maka D wajib pada Hari ke-2 sehingga Hari ke-3 paling banyak hanya berisi 1 unit."
+        },
+        {
+          "text": "Unit A",
+          "isCorrect": false,
+          "reason": "Salah. Unit A harus lebih awal daripada E dan B sehingga tidak mungkin pada Hari ke-4."
+        },
+        {
+          "text": "Unit D",
+          "isCorrect": false,
+          "reason": "Salah. Jika D pada Hari ke-4, maka G wajib pada Hari ke-2 sehingga Hari ke-3 paling banyak hanya berisi 1 unit."
+        }
+      ]
+    },
+    {
+      "id": "ANL-39",
+      "batch": 16,
+      "scheme": "Kloning Sepola (SRC-ANL-12) — Substitusi Aturan Ekuivalen",
+      "premise": "Sebuah pekan pelayanan publik berlangsung selama empat hari, yaitu Hari ke-1 hingga Hari ke-4. Enam unit layanan—A, B, C, D, E, dan G—masing-masing tampil pada tepat satu hari, dan boleh ada hari tanpa unit layanan. Jadwalnya mengikuti aturan:\n- Jumlah unit layanan pada Hari ke-3 lebih banyak daripada jumlah unit layanan pada Hari ke-4.\n- Unit A tampil lebih awal daripada unit E, dan unit E tampil lebih awal daripada unit B.\n- Unit B dan unit D tampil pada hari yang berbeda.\n- Tepat satu di antara unit D atau unit G (tidak keduanya) tampil pada Hari ke-2.\n- Unit C tidak tampil pada Hari ke-3.",
+      "stem": "Aturan manakah berikut ini yang, jika menggantikan aturan 'Unit B dan unit D tampil pada hari yang berbeda', akan menghasilkan himpunan jadwal sah yang persis sama?",
+      "proof": "Langkah 1: Tanpa aturan 'Unit B dan unit D tampil pada hari yang berbeda', periksa hari-hari ketika unit B dan unit D mungkin tampil bersama. Unit B hanya dapat tampil pada Hari ke-3 atau Hari ke-4. Sementara itu, unit D tidak pernah dapat tampil pada Hari ke-4: jika D pada Hari ke-4, maka G wajib pada Hari ke-2 sehingga Hari ke-3 paling banyak hanya berisi 1 unit (salah satu dari E atau B) dan melanggar syarat jumlah unit pada Hari ke-3 lebih banyak daripada Hari ke-4.\nLangkah 2: Oleh karena itu, satu-satunya hari ketika unit B dan unit D berpotensi tampil pada hari yang sama hanyalah Hari ke-3.\nLangkah 3: Aturan 'Jika unit D tampil pada Hari ke-3, maka unit B tampil pada Hari ke-4' secara persis melarang unit B dan unit D tampil bersama pada Hari ke-3 tanpa menghilangkan satu pun jadwal sah lainnya.",
+      "options": [
+        {
+          "text": "Jika unit D tampil pada Hari ke-2, maka unit G tampil pada Hari ke-3.",
+          "isCorrect": false,
+          "reason": "Salah. Melarang G pada Hari ke-1 saat D pada Hari ke-2 dan tetap membiarkan B bertemu D pada Hari ke-3."
+        },
+        {
+          "text": "Jika unit E tampil pada Hari ke-3, maka unit B tampil pada Hari ke-4.",
+          "isCorrect": false,
+          "reason": "Salah. Aturan ini sudah otomatis berlaku dari syarat E lebih awal daripada B sehingga tidak menggantikan larangan B berbeda hari dengan D."
+        },
+        {
+          "text": "Jika unit B tampil pada Hari ke-4, maka unit G tampil pada Hari ke-3.",
+          "isCorrect": false,
+          "reason": "Salah. Tidak mencegah B dan D bertemu pada Hari ke-3 dan membuang jadwal sah tertentu."
+        },
+        {
+          "text": "Jika unit G tampil pada Hari ke-3, maka unit B tampil pada Hari ke-3.",
+          "isCorrect": false,
+          "reason": "Salah. Membuang jadwal sah saat G pada Hari ke-3 dan B pada Hari ke-4, serta gagal mencegah B dan D bersama pada Hari ke-3."
+        },
+        {
+          "text": "Jika unit D tampil pada Hari ke-3, maka unit B tampil pada Hari ke-4.",
+          "isCorrect": true,
+          "reason": "Benar. Menghasilkan tepat 15 jadwal sah yang persis sama dengan himpunan jadwal asli."
+        }
+      ]
+    }
+  ]
+}

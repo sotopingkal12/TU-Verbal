@@ -1,0 +1,847 @@
+{
+  "source_batch": "bank_soal_analitis_cpns_2026_batch_11_24soal",
+  "subtest": "Penalaran Analitis",
+  "total": 24,
+  "questions": [
+    {
+      "id": "ANL-01",
+      "batch": 11,
+      "scheme": "Sumber Terverifikasi (LMS-SPADA Kemdiktisaintek) — Urutan Linear Waktu Kedatangan",
+      "premise": "Lima peserta bimbingan belajar—Hilman, Marni, Kaka, Udin, dan Ririn—datang satu per satu dengan urutan berbeda:\n- Hilman datang sebelum Marni.\n- Marni datang sesudah Kaka, tetapi sebelum Udin.\n- Kaka datang sesudah Hilman.\n- Ririn datang sesudah Udin.",
+      "stem": "Peserta yang pertama kali datang adalah ....",
+      "proof": "Langkah 1: Dari syarat 'Kaka sesudah Hilman' dan 'Marni sesudah Kaka', diperoleh urutan: Hilman -> Kaka -> Marni.\nLangkah 2: Dari syarat 'Marni sebelum Udin' dan 'Ririn sesudah Udin', diperoleh lanjutan: Marni -> Udin -> Ririn.\nLangkah 3: Urutan lengkap dari paling awal hingga paling akhir hanya ada 1 kemungkinan sah: Hilman, Kaka, Marni, Udin, Ririn. Jadi, peserta yang pertama kali datang adalah Hilman.",
+      "options": [
+        {
+          "text": "Kaka",
+          "isCorrect": false,
+          "reason": "Salah. Kaka datang sesudah Hilman sehingga Kaka berada di posisi kedua."
+        },
+        {
+          "text": "Hilman",
+          "isCorrect": true,
+          "reason": "Benar. Pada satu-satunya urutan sah (Hilman, Kaka, Marni, Udin, Ririn), Hilman berada di posisi pertama."
+        },
+        {
+          "text": "Ririn",
+          "isCorrect": false,
+          "reason": "Salah. Ririn datang sesudah Udin sehingga berada di posisi paling akhir."
+        },
+        {
+          "text": "Udin",
+          "isCorrect": false,
+          "reason": "Salah. Udin datang sesudah Marni sehingga berada di posisi keempat."
+        },
+        {
+          "text": "Marni",
+          "isCorrect": false,
+          "reason": "Salah. Marni datang sesudah Hilman dan Kaka sehingga berada di posisi ketiga."
+        }
+      ]
+    },
+    {
+      "id": "ANL-02",
+      "batch": 11,
+      "scheme": "Sumber Terverifikasi (LMS-SPADA Kemdiktisaintek) — Peringkat Linear 5 Peserta",
+      "premise": "Pada sebuah olimpiade kimia, lima peserta—Amar, Yoga, Oskar, Bahar, dan Rio—memperoleh nilai akhir yang berbeda-beda:\n- Nilai Amar lebih tinggi daripada nilai Yoga, tetapi lebih rendah daripada nilai Oskar.\n- Nilai Bahar lebih rendah daripada nilai Rio, tetapi lebih tinggi daripada nilai Oskar.",
+      "stem": "Peserta yang menempati peringkat ketiga dari nilai tertinggi adalah ....",
+      "proof": "Langkah 1: Urutkan kelompok pertama dari tertinggi ke terendah: Oskar > Amar > Yoga.\nLangkah 2: Urutkan kelompok kedua: Rio > Bahar > Oskar.\nLangkah 3: Gabungkan keduanya menjadi satu-satunya urutan sah dari tertinggi ke terendah: Rio (1), Bahar (2), Oskar (3), Amar (4), Yoga (5). Jadi, peringkat ketiga adalah Oskar.",
+      "options": [
+        {
+          "text": "Amar",
+          "isCorrect": false,
+          "reason": "Salah. Amar berada di bawah Oskar dan di atas Yoga, yaitu peringkat keempat."
+        },
+        {
+          "text": "Bahar",
+          "isCorrect": false,
+          "reason": "Salah. Bahar berada di bawah Rio dan di atas Oskar, yaitu peringkat kedua."
+        },
+        {
+          "text": "Yoga",
+          "isCorrect": false,
+          "reason": "Salah. Yoga memiliki nilai terendah dan berada di peringkat kelima."
+        },
+        {
+          "text": "Rio",
+          "isCorrect": false,
+          "reason": "Salah. Rio memiliki nilai tertinggi dan berada di peringkat pertama."
+        },
+        {
+          "text": "Oskar",
+          "isCorrect": true,
+          "reason": "Benar. Pada satu-satunya urutan sah (Rio, Bahar, Oskar, Amar, Yoga), Oskar berada di peringkat ketiga."
+        }
+      ]
+    },
+    {
+      "id": "ANL-03",
+      "batch": 11,
+      "scheme": "Sumber Terverifikasi (Analitica TIU CPNS 2026) — Posisi Duduk Dua Baris",
+      "premise": "Dalam sebuah bus terdapat dua baris kursi, yaitu baris kiri dan baris kanan. Masing-masing baris terdiri atas 4 kursi berurutan dari depan ke belakang. Delapan penumpang—A, B, C, D, E, F, G, dan H—menempati seluruh kursi dengan ketentuan:\n- A duduk bersebelahan (nomor kursi sama, beda baris) dengan C.\n- D duduk tepat di belakang A pada baris yang sama.\n- E duduk di depan A pada baris yang sama, dan tepat di belakang B.\n- G duduk di depan C pada baris yang sama, dan tepat di belakang H.\n- F duduk di baris kiri, tepat di belakang C, serta bersebelahan dengan D.",
+      "stem": "Urutan tempat duduk pada baris kanan dari depan ke belakang adalah ....",
+      "proof": "Langkah 1: F duduk di baris kiri tepat di belakang C dan bersebelahan dengan D. Maka C di baris kiri, sedangkan A dan D di baris kanan.\nLangkah 2: Pada baris kanan, E di depan A dan tepat di belakang B, sedangkan D tepat di belakang A. Karena hanya ada 4 kursi per baris, satu-satunya urutan baris kanan dari depan ke belakang adalah B - E - A - D.\nLangkah 3: Baris kiri otomatis terisi H - G - C - F (H tepat di depan G, keduanya di depan C, dan F tepat di belakang C).",
+      "options": [
+        {
+          "text": "B – E – A – D",
+          "isCorrect": true,
+          "reason": "Benar. Urutan baris kanan dari depan ke belakang adalah B (1), E (2), A (3), D (4)."
+        },
+        {
+          "text": "B – A – E – D",
+          "isCorrect": false,
+          "reason": "Salah. Melanggar syarat bahwa E duduk di depan A dan D tepat di belakang A."
+        },
+        {
+          "text": "E – B – A – D",
+          "isCorrect": false,
+          "reason": "Salah. Melanggar syarat bahwa E duduk tepat di belakang B."
+        },
+        {
+          "text": "H – G – A – D",
+          "isCorrect": false,
+          "reason": "Salah. H dan G berada di depan C pada baris kiri, bukan baris kanan."
+        },
+        {
+          "text": "B – E – D – A",
+          "isCorrect": false,
+          "reason": "Salah. Melanggar syarat bahwa D duduk tepat di belakang A."
+        }
+      ]
+    },
+    {
+      "id": "ANL-04",
+      "batch": 11,
+      "scheme": "Sumber Terverifikasi (Analitica TIU CPNS 2026) — Jadwal Urutan Bersyarat (Pasti Benar)",
+      "premise": "Bappeda sebuah kabupaten menjadwalkan lima pegawai—Fauzan, Intan, Munawar, Safira, dan Zulfikar—memaparkan laporan secara bergiliran pada urutan ke-1 sampai ke-5, satu orang pada setiap urutan:\n- Intan tampil tepat setelah Munawar tanpa ada orang lain di antara keduanya.\n- Safira tidak tampil pada urutan ke-1 maupun ke-5.\n- Fauzan tampil lebih awal daripada Zulfikar, tetapi tidak harus berurutan.\n- Urutan Fauzan dan Safira tidak bersebelahan.",
+      "stem": "Pernyataan yang pasti benar adalah ....",
+      "proof": "Langkah 1: Blok (Munawar, Intan) harus bersebelahan. Safira hanya boleh di urutan 2, 3, atau 4.\nLangkah 2: Dengan enumerasi seluruh kemungkinan yang memenuhi syarat Fauzan < Zulfikar dan |Fauzan - Safira| > 1, hanya ada 2 urutan sah:\n(1) Fauzan, Munawar, Intan, Safira, Zulfikar\n(2) Fauzan, Zulfikar, Safira, Munawar, Intan\nLangkah 3: Pada kedua urutan sah tersebut, Fauzan selalu tampil pada urutan ke-1.",
+      "options": [
+        {
+          "text": "Munawar tampil pada urutan kedua.",
+          "isCorrect": false,
+          "reason": "Salah. Terdapat urutan sah lain di mana Munawar di urutan ke-4 (Fauzan, Zulfikar, Safira, Munawar, Intan)."
+        },
+        {
+          "text": "Safira tampil pada urutan ketiga.",
+          "isCorrect": false,
+          "reason": "Salah. Safira bisa berada di urutan ke-4 pada urutan (Fauzan, Munawar, Intan, Safira, Zulfikar)."
+        },
+        {
+          "text": "Zulfikar tampil tepat sebelum Safira.",
+          "isCorrect": false,
+          "reason": "Salah. Pada urutan (Fauzan, Munawar, Intan, Safira, Zulfikar), Zulfikar tampil setelah Safira."
+        },
+        {
+          "text": "Zulfikar tampil pada urutan terakhir.",
+          "isCorrect": false,
+          "reason": "Salah. Zulfikar bisa berada di urutan ke-2 pada urutan (Fauzan, Zulfikar, Safira, Munawar, Intan)."
+        },
+        {
+          "text": "Fauzan tampil pada urutan pertama.",
+          "isCorrect": true,
+          "reason": "Benar. Pada seluruh (2 dari 2) urutan sah, Fauzan selalu berada di urutan ke-1."
+        }
+      ]
+    },
+    {
+      "id": "ANL-05",
+      "batch": 11,
+      "scheme": "Sumber Terverifikasi (LSAT 2024 AR Q2) — Evaluasi Kombinasi Penugasan (Pasti Benar)",
+      "premise": "Lima peserta magang desain—Raka, Tika, Vino, Yuni, dan Zaki—masing-masing ditugaskan pada tepat satu dari tiga proyek yang jatuh tempo pada bulan September, Oktober, atau November. Paling banyak tiga peserta magang dapat ditugaskan pada satu proyek yang sama, dan boleh ada proyek tanpa peserta magang. Aturan penugasannya:\n- Yuni tidak ditugaskan pada proyek yang jatuh tempo lebih lambat daripada proyek Zaki.\n- Vino ditugaskan pada proyek yang sama dengan Raka, atau sama dengan Zaki, atau sama dengan keduanya.\n- Tika ditugaskan pada proyek yang jatuh tempo tepat satu bulan sebelum proyek Raka.",
+      "stem": "Jika Yuni ditugaskan pada proyek bulan November, pernyataan manakah yang pasti benar?",
+      "proof": "Langkah 1: Karena Yuni tidak lebih lambat daripada Zaki dan Yuni di November, maka Zaki wajib di November.\nLangkah 2: Karena Tika tepat satu bulan sebelum Raka, pasangan (Tika, Raka) hanya bisa (Sep, Okt) atau (Okt, Nov).\nLangkah 3: Jika (Tika, Raka) = (Okt, Nov), maka Yuni, Zaki, dan Raka sudah 3 orang di November; akibatnya Vino (yang wajib bersama Raka atau Zaki) akan menjadi orang ke-4 di November—melanggar batas maksimal 3 orang.\nLangkah 4: Maka (Tika, Raka) wajib (September, Oktober), sehingga Raka pasti di proyek bulan Oktober.",
+      "options": [
+        {
+          "text": "Raka ditugaskan pada proyek bulan Oktober.",
+          "isCorrect": true,
+          "reason": "Benar. Pada semua (2 dari 2) penugasan sah saat Yuni di November, Raka pasti di Oktober."
+        },
+        {
+          "text": "Raka ditugaskan pada proyek bulan November.",
+          "isCorrect": false,
+          "reason": "Salah. Jika Raka di November bersama Yuni dan Zaki, Vino melanggar batas maksimal 3 orang."
+        },
+        {
+          "text": "Vino ditugaskan pada proyek bulan Oktober.",
+          "isCorrect": false,
+          "reason": "Salah. Vino masih bisa di November bersama Yuni dan Zaki (Total Nov = 3)."
+        },
+        {
+          "text": "Vino ditugaskan pada proyek bulan November.",
+          "isCorrect": false,
+          "reason": "Salah. Vino juga bisa di Oktober bersama Raka (Sep: Tika; Okt: Raka, Vino; Nov: Yuni, Zaki)."
+        },
+        {
+          "text": "Zaki ditugaskan pada proyek bulan Oktober.",
+          "isCorrect": false,
+          "reason": "Salah. Karena Yuni di November dan Yuni tidak lebih lambat daripada Zaki, Zaki wajib di November."
+        }
+      ]
+    },
+    {
+      "id": "ANL-06",
+      "batch": 11,
+      "scheme": "Sumber Terverifikasi (LSAT 2024 AR Q5) — Evaluasi Kombinasi Penugasan (Syarat Tunggal)",
+      "premise": "Lima peserta magang desain—Raka, Tika, Vino, Yuni, dan Zaki—masing-masing ditugaskan pada tepat satu dari tiga proyek yang jatuh tempo pada bulan September, Oktober, atau November. Paling banyak tiga peserta magang dapat ditugaskan pada satu proyek yang sama, dan boleh ada proyek tanpa peserta magang. Aturan penugasannya:\n- Yuni tidak ditugaskan pada proyek yang jatuh tempo lebih lambat daripada proyek Zaki.\n- Vino ditugaskan pada proyek yang sama dengan Raka, atau sama dengan Zaki, atau sama dengan keduanya.\n- Tika ditugaskan pada proyek yang jatuh tempo tepat satu bulan sebelum proyek Raka.",
+      "stem": "Jika Raka adalah satu-satunya peserta yang ditugaskan pada proyek bulan November, pernyataan manakah yang pasti benar?",
+      "proof": "Langkah 1: Raka sendiri di November, maka Tika (1 bulan sebelum Raka) pasti di Oktober, dan Vino tidak boleh di November sehingga Vino wajib satu proyek dengan Zaki.\nLangkah 2: Tidak ada orang lain di November, sehingga Tika, Vino, Yuni, dan Zaki (4 orang) harus dibagi ke September dan Oktober dengan batas maks 3 orang/bulan.\nLangkah 3: Jika Yuni di Oktober, maka Zaki wajib di Oktober (karena Yuni tidak lebih lambat daripada Zaki), dan Vino ikut Zaki di Oktober. Akibatnya Tika, Yuni, Zaki, Vino (4 orang) menumpuk di Oktober—melanggar batas maks 3 orang.\nLangkah 4: Jadi Yuni pasti ditugaskan pada proyek bulan September.",
+      "options": [
+        {
+          "text": "Vino ditugaskan pada proyek bulan Oktober.",
+          "isCorrect": false,
+          "reason": "Salah. Vino dan Zaki bisa bersama-sama di September bersama Yuni."
+        },
+        {
+          "text": "Yuni ditugaskan pada proyek bulan September.",
+          "isCorrect": true,
+          "reason": "Benar. Pada semua (2 dari 2) penugasan sah, Yuni pasti di September agar Oktober tidak melebihi 3 orang."
+        },
+        {
+          "text": "Zaki ditugaskan pada proyek bulan Oktober.",
+          "isCorrect": false,
+          "reason": "Salah. Zaki bisa di September bersama Yuni dan Vino (Sep: Y, Z, V; Okt: T; Nov: R)."
+        },
+        {
+          "text": "Yuni ditugaskan pada proyek bulan Oktober.",
+          "isCorrect": false,
+          "reason": "Salah. Jika Yuni di Oktober, maka Zaki dan Vino ikut di Oktober bersama Tika (4 orang, melanggar batas)."
+        },
+        {
+          "text": "Tika ditugaskan pada proyek bulan September.",
+          "isCorrect": false,
+          "reason": "Salah. Karena Raka di November, Tika wajib di Oktober."
+        }
+      ]
+    },
+    {
+      "id": "ANL-07",
+      "batch": 11,
+      "scheme": "Sumber Terverifikasi (LSAT 2024 AR Q6) — Evaluasi Kombinasi Penugasan (Mungkin Benar)",
+      "premise": "Lima peserta magang desain—Raka, Tika, Vino, Yuni, dan Zaki—masing-masing ditugaskan pada tepat satu dari tiga proyek yang jatuh tempo pada bulan September, Oktober, atau November. Paling banyak tiga peserta magang dapat ditugaskan pada satu proyek yang sama, dan boleh ada proyek tanpa peserta magang. Aturan penugasannya:\n- Yuni tidak ditugaskan pada proyek yang jatuh tempo lebih lambat daripada proyek Zaki.\n- Vino ditugaskan pada proyek yang sama dengan Raka, atau sama dengan Zaki, atau sama dengan keduanya.\n- Tika ditugaskan pada proyek yang jatuh tempo tepat satu bulan sebelum proyek Raka.",
+      "stem": "Jika tidak ada satu pun peserta yang ditugaskan pada proyek bulan September, pernyataan manakah yang mungkin benar?",
+      "proof": "Langkah 1: Semua 5 peserta hanya menempati Oktober dan November (karena batas maks 3/bulan, komposisinya wajib 3 dan 2).\nLangkah 2: Karena Tika 1 bulan sebelum Raka dan September kosong, maka Tika pasti di Oktober dan Raka pasti di November.\nLangkah 3: Jika Yuni di November, maka Zaki wajib di November, dan Vino (ikut Raka atau Zaki) juga di November—menjadi 4 orang di November (melanggar batas). Jadi Yuni wajib di Oktober.\nLangkah 4: Di Oktober sudah ada Tika dan Yuni. Jika Zaki di Oktober, Vino bisa di Oktober atau November? Tidak, jika Zaki di Oktober, Oktober punya 3 orang (Tika, Yuni, Zaki), maka Vino wajib ikut Raka di November—itu SAH! (Okt: Tika, Yuni, Zaki; Nov: Raka, Vino). Jadi Zaki mungkin di Oktober.",
+      "options": [
+        {
+          "text": "Raka ditugaskan pada proyek bulan Oktober.",
+          "isCorrect": false,
+          "reason": "Salah. Jika Raka di Oktober, Tika harus di September, padahal September kosong."
+        },
+        {
+          "text": "Tika ditugaskan pada proyek bulan November.",
+          "isCorrect": false,
+          "reason": "Salah. Tika harus 1 bulan sebelum Raka sehingga tidak mungkin di November."
+        },
+        {
+          "text": "Vino ditugaskan pada proyek bulan Oktober.",
+          "isCorrect": false,
+          "reason": "Salah. Jika Vino di Oktober, ia harus bersama Zaki di Oktober; bersama Tika dan Yuni jadi 4 orang di Oktober."
+        },
+        {
+          "text": "Yuni ditugaskan pada proyek bulan November.",
+          "isCorrect": false,
+          "reason": "Salah. Jika Yuni di November, Zaki dan Vino terpaksa di November bersama Raka (4 orang, melanggar batas)."
+        },
+        {
+          "text": "Zaki ditugaskan pada proyek bulan Oktober.",
+          "isCorrect": true,
+          "reason": "Benar. Susunan (Okt: Tika, Yuni, Zaki; Nov: Raka, Vino) memenuhi seluruh aturan."
+        }
+      ]
+    },
+    {
+      "id": "ANL-08",
+      "batch": 11,
+      "scheme": "Sumber Terverifikasi (LSAT 2024 AR Q8) — Urutan Agenda 6 Proyek (Mungkin Benar)",
+      "premise": "Seorang kepala bidang menyusun agenda rapat untuk membahas enam proyek—Q, R, S, T, V, dan W—secara bergiliran satu per satu dari urutan ke-1 hingga ke-6:\n- Proyek R harus dibahas lebih awal daripada proyek V.\n- Proyek S harus dibahas tepat sebelum proyek T.\n- Urutan ke-4 harus diisi oleh proyek Q atau proyek R.\n- Proyek W harus dibahas pada urutan ke-1 atau urutan ke-6.",
+      "stem": "Jika proyek V dibahas pada urutan ke-6, pernyataan manakah yang mungkin benar?",
+      "proof": "Langkah 1: Karena V di urutan ke-6, maka W wajib di urutan ke-1.\nLangkah 2: Blok (S, T) membutuhkan 2 slot berurutan. Karena urutan ke-4 diisi Q atau R, blok (S, T) wajib di urutan (2, 3)—sebab jika di (5, 6) bertabrakan dengan V di ke-6.\nLangkah 3: Tersisa urutan ke-4 dan ke-5 untuk Q dan R. Karena R < V terpenuhi untuk keduanya, ada 2 urutan sah: (W, S, T, Q, R, V) dan (W, S, T, R, Q, V). Maka R mungkin di urutan ke-5.",
+      "options": [
+        {
+          "text": "Proyek Q dibahas pada urutan ke-3.",
+          "isCorrect": false,
+          "reason": "Salah. Urutan ke-2 dan ke-3 wajib diisi blok (S, T)."
+        },
+        {
+          "text": "Proyek R dibahas pada urutan ke-3.",
+          "isCorrect": false,
+          "reason": "Salah. Urutan ke-3 pasti diisi oleh proyek T."
+        },
+        {
+          "text": "Proyek R dibahas pada urutan ke-5.",
+          "isCorrect": true,
+          "reason": "Benar. Urutan (W, S, T, Q, R, V) memenuhi semua syarat."
+        },
+        {
+          "text": "Proyek S dibahas pada urutan ke-5.",
+          "isCorrect": false,
+          "reason": "Salah. Jika S di ke-5, T harus di ke-6, bertabrakan dengan V."
+        },
+        {
+          "text": "Proyek T dibahas pada urutan ke-2.",
+          "isCorrect": false,
+          "reason": "Salah. T harus tepat setelah S; karena W di ke-1, S di ke-2 dan T di ke-3."
+        }
+      ]
+    },
+    {
+      "id": "ANL-09",
+      "batch": 11,
+      "scheme": "Sumber Terverifikasi (LSAT 2024 AR Q10) — Urutan Agenda 6 Proyek (Tidak Mungkin Benar)",
+      "premise": "Seorang kepala bidang menyusun agenda rapat untuk membahas enam proyek—Q, R, S, T, V, dan W—secara bergiliran satu per satu dari urutan ke-1 hingga ke-6:\n- Proyek R harus dibahas lebih awal daripada proyek V.\n- Proyek S harus dibahas tepat sebelum proyek T.\n- Urutan ke-4 harus diisi oleh proyek Q atau proyek R.\n- Proyek W harus dibahas pada urutan ke-1 atau urutan ke-6.",
+      "stem": "Manakah di antara pernyataan berikut yang tidak mungkin benar?",
+      "proof": "Langkah 1: W hanya boleh di urutan ke-1 atau ke-6.\nLangkah 2: Agar R tepat sebelum W, maka W wajib di urutan ke-6 dan R di urutan ke-5.\nLangkah 3: Namun syarat mewajibkan R dibahas lebih awal daripada V. Jika R di urutan ke-5 dan W di urutan ke-6, tidak ada slot tersisa setelah R untuk V.\nLangkah 4: Jadi R tidak mungkin dibahas tepat sebelum W.",
+      "options": [
+        {
+          "text": "Proyek V dibahas tepat sebelum proyek W.",
+          "isCorrect": false,
+          "reason": "Salah, ini mungkin terjadi pada urutan (Q, S, T, R, V, W)."
+        },
+        {
+          "text": "Proyek T dibahas tepat sebelum proyek Q.",
+          "isCorrect": false,
+          "reason": "Salah, ini mungkin terjadi pada urutan (W, S, T, Q, R, V)."
+        },
+        {
+          "text": "Proyek R dibahas tepat sebelum proyek W.",
+          "isCorrect": true,
+          "reason": "Benar (tidak mungkin terjadi). Jika R tepat sebelum W (posisi 5 dan 6), V tidak punya posisi setelah R."
+        },
+        {
+          "text": "Proyek Q dibahas tepat sebelum proyek V.",
+          "isCorrect": false,
+          "reason": "Salah, ini mungkin terjadi pada urutan (W, S, T, R, Q, V)."
+        },
+        {
+          "text": "Proyek W dibahas tepat sebelum proyek R.",
+          "isCorrect": false,
+          "reason": "Salah, ini mungkin terjadi pada urutan (W, R, V, Q, S, T)."
+        }
+      ]
+    },
+    {
+      "id": "ANL-10",
+      "batch": 11,
+      "scheme": "Sumber Terverifikasi (LSAT 2024 AR Q11) — Urutan Agenda 6 Proyek (Negasi Kedekatan)",
+      "premise": "Seorang kepala bidang menyusun agenda rapat untuk membahas enam proyek—Q, R, S, T, V, dan W—secara bergiliran satu per satu dari urutan ke-1 hingga ke-6:\n- Proyek R harus dibahas lebih awal daripada proyek V.\n- Proyek S harus dibahas tepat sebelum proyek T.\n- Urutan ke-4 harus diisi oleh proyek Q atau proyek R.\n- Proyek W harus dibahas pada urutan ke-1 atau urutan ke-6.",
+      "stem": "Jika proyek R tidak dibahas tepat sebelum proyek V, pernyataan manakah yang pasti benar?",
+      "proof": "Langkah 1: Uji seluruh 8 urutan sah yang tidak menempatkan R tepat sebelum V. Hanya ada 3 urutan yang lolos:\n(1) W, S, T, R, Q, V\n(2) R, S, T, Q, V, W\n(3) S, T, R, Q, V, W\nLangkah 2: Perhatikan posisi S dan Q pada ketiga urutan tersebut: S selalu berada di urutan ke-1 atau ke-2, sedangkan Q selalu di urutan ke-4 atau ke-5.\nLangkah 3: Jadi proyek S pasti dibahas lebih awal daripada proyek Q.",
+      "options": [
+        {
+          "text": "Proyek R dibahas lebih awal daripada proyek T.",
+          "isCorrect": false,
+          "reason": "Salah. Pada (W, S, T, R, Q, V) dan (S, T, R, Q, V, W), T dibahas sebelum R."
+        },
+        {
+          "text": "Proyek W dibahas lebih awal daripada proyek R.",
+          "isCorrect": false,
+          "reason": "Salah. Pada (R, S, T, Q, V, W), W berada di urutan ke-6 sesudah R."
+        },
+        {
+          "text": "Proyek Q dibahas lebih awal daripada proyek S.",
+          "isCorrect": false,
+          "reason": "Salah. Pada semua urutan sah, S justru selalu sebelum Q."
+        },
+        {
+          "text": "Proyek S dibahas lebih awal daripada proyek Q.",
+          "isCorrect": true,
+          "reason": "Benar. Pada ketiga (3 dari 3) urutan sah, S selalu lebih awal daripada Q."
+        },
+        {
+          "text": "Proyek V dibahas lebih awal daripada proyek Q.",
+          "isCorrect": false,
+          "reason": "Salah. Pada semua urutan sah, V justru sesudah Q."
+        }
+      ]
+    },
+    {
+      "id": "ANL-11",
+      "batch": 11,
+      "scheme": "Sumber Terverifikasi (LSAT 2024 AR Q12) — Urutan Agenda 6 Proyek (Jumlah Kandidat Slot)",
+      "premise": "Seorang kepala bidang menyusun agenda rapat untuk membahas enam proyek—Q, R, S, T, V, dan W—secara bergiliran satu per satu dari urutan ke-1 hingga ke-6:\n- Proyek R harus dibahas lebih awal daripada proyek V.\n- Proyek S harus dibahas tepat sebelum proyek T.\n- Urutan ke-4 harus diisi oleh proyek Q atau proyek R.\n- Proyek W harus dibahas pada urutan ke-1 atau urutan ke-6.",
+      "stem": "Berapa banyak proyek berbeda yang mungkin dibahas pada urutan ke-2?",
+      "proof": "Langkah 1: Periksa tiap proyek untuk urutan ke-2 pada seluruh 8 urutan sah:\n- R bisa di ke-2: (W, R, V, Q, S, T).\n- S bisa di ke-2: (Q, S, T, R, V, W) dan (W, S, T, Q, R, V).\n- T bisa di ke-2: (S, T, R, Q, V, W).\nLangkah 2: W hanya di ke-1 atau ke-6; Q tidak bisa di ke-2 (karena tidak menyisakan ruang untuk R < V dan blok S-T tanpa bentrok syarat urutan ke-4); V tidak bisa di ke-2 karena jika R di ke-1 dan V di ke-2, urutan ke-3 tidak bisa memuat blok (S, T) dan jika S-T di (5, 6) maka W tidak punya tempat.\nLangkah 3: Jadi tepat 3 proyek (R, S, T) yang mungkin di urutan ke-2.",
+      "options": [
+        {
+          "text": "6 proyek",
+          "isCorrect": false,
+          "reason": "Salah. W sendiri sudah pasti hanya di urutan ke-1 atau ke-6."
+        },
+        {
+          "text": "4 proyek",
+          "isCorrect": false,
+          "reason": "Salah. Q, V, dan W tidak dapat menempati urutan ke-2 pada satu pun urutan sah."
+        },
+        {
+          "text": "3 proyek",
+          "isCorrect": true,
+          "reason": "Benar. Tepat 3 proyek—yaitu R, S, dan T—yang dapat menempati urutan ke-2."
+        },
+        {
+          "text": "2 proyek",
+          "isCorrect": false,
+          "reason": "Salah. Selain S dan T, proyek R juga bisa di urutan ke-2 pada (W, R, V, Q, S, T)."
+        },
+        {
+          "text": "5 proyek",
+          "isCorrect": false,
+          "reason": "Salah. Hanya R, S, dan T yang memenuhi syarat di urutan ke-2."
+        }
+      ]
+    },
+    {
+      "id": "ANL-12",
+      "batch": 11,
+      "scheme": "Sumber Terverifikasi (LSAT 2024 AR Q15) — Pengelompokan Bersyarat Kondisional (2 Ruang)",
+      "premise": "Tujuh koleksi seni baru—J, K, L, M, R, T, dan W—akan dipamerkan di sebuah museum. Setiap koleksi ditempatkan di tepat satu dari dua ruang, yaitu Ruang Utara atau Ruang Selatan, dengan aturan:\n- Jika W di Ruang Utara, maka J dan L keduanya harus di Ruang Selatan.\n- Jika J di Ruang Utara, maka K dan L keduanya harus di Ruang Selatan.\n- Jika M di Ruang Selatan, maka L dan R keduanya harus di Ruang Utara.\n- Paling sedikit satu di antara R atau T harus berada di Ruang Selatan.",
+      "stem": "Jika L dan M ditempatkan di ruang yang sama, pernyataan manakah yang pasti benar?",
+      "proof": "Langkah 1: Jika L dan M di ruang yang sama, mungkinkah keduanya di Ruang Selatan? Tidak, karena aturan ke-3 menyatakan jika M di Selatan, maka L wajib di Utara (kontradiksi).\nLangkah 2: Maka L dan M keduanya pasti di Ruang Utara.\nLangkah 3: Karena L di Ruang Utara, gunakan kontraposisi aturan ke-1 (jika L tidak di Selatan, maka W tidak di Utara -> W di Selatan) dan kontraposisi aturan ke-2 (jika L tidak di Selatan, maka J tidak di Utara -> J di Selatan).\nLangkah 4: Akibatnya J dan W keduanya berada di Ruang Selatan, sehingga J pasti berada di ruang yang sama dengan W.",
+      "options": [
+        {
+          "text": "K berada di ruang yang berbeda dengan W.",
+          "isCorrect": false,
+          "reason": "Salah. W di Selatan, tetapi K juga boleh di Ruang Selatan."
+        },
+        {
+          "text": "K berada di ruang yang sama dengan M.",
+          "isCorrect": false,
+          "reason": "Salah. M di Utara, tetapi K boleh berada di Ruang Selatan."
+        },
+        {
+          "text": "L berada di ruang yang berbeda dengan T.",
+          "isCorrect": false,
+          "reason": "Salah. L di Utara, dan T boleh di Utara selama R di Selatan."
+        },
+        {
+          "text": "R berada di ruang yang sama dengan T.",
+          "isCorrect": false,
+          "reason": "Salah. R dan T bisa berada di ruang berbeda (misalnya R di Selatan, T di Utara)."
+        },
+        {
+          "text": "J berada di ruang yang sama dengan W.",
+          "isCorrect": true,
+          "reason": "Benar. Pada semua (6 dari 6) penempatan sah, J dan W sama-sama berada di Ruang Selatan."
+        }
+      ]
+    },
+    {
+      "id": "ANL-13",
+      "batch": 11,
+      "scheme": "Kloning Sepola (ANL-01) — Urutan Linear Pengumpulan Berkas",
+      "premise": "Lima pelamar CPNS—Dina, Bima, Sari, Eko, dan Nadia—mengunggah berkas pemberkasan satu per satu pada waktu berbeda:\n- Dina mengunggah sebelum Bima.\n- Bima mengunggah sesudah Sari, tetapi sebelum Eko.\n- Sari mengunggah sesudah Dina.\n- Nadia mengunggah sesudah Eko.",
+      "stem": "Pelamar yang mengunggah berkas pada urutan keempat adalah ....",
+      "proof": "Langkah 1: Dina sebelum Sari, dan Sari sebelum Bima -> Dina, Sari, Bima.\nLangkah 2: Bima sebelum Eko, dan Eko sebelum Nadia -> Bima, Eko, Nadia.\nLangkah 3: Satu-satunya urutan lengkap adalah Dina (1), Sari (2), Bima (3), Eko (4), Nadia (5). Urutan keempat adalah Eko.",
+      "options": [
+        {
+          "text": "Sari",
+          "isCorrect": false,
+          "reason": "Salah. Sari berada di urutan ke-2."
+        },
+        {
+          "text": "Nadia",
+          "isCorrect": false,
+          "reason": "Salah. Nadia mengunggah paling akhir (urutan ke-5)."
+        },
+        {
+          "text": "Dina",
+          "isCorrect": false,
+          "reason": "Salah. Dina mengunggah paling awal (urutan ke-1)."
+        },
+        {
+          "text": "Eko",
+          "isCorrect": true,
+          "reason": "Benar. Pada satu-satunya urutan sah (Dina, Sari, Bima, Eko, Nadia), Eko berada di urutan ke-4."
+        },
+        {
+          "text": "Bima",
+          "isCorrect": false,
+          "reason": "Salah. Bima berada di urutan ke-3."
+        }
+      ]
+    },
+    {
+      "id": "ANL-14",
+      "batch": 11,
+      "scheme": "Kloning Sepola (ANL-02) — Peringkat Skor SKD 5 Peserta",
+      "premise": "Lima peserta simulasi SKD—Rani, Tono, Lukas, Wati, dan Fajar—memperoleh skor total yang berbeda-beda:\n- Skor Rani lebih tinggi daripada skor Tono, tetapi lebih rendah daripada skor Lukas.\n- Skor Wati lebih rendah daripada skor Fajar, tetapi lebih tinggi daripada skor Lukas.",
+      "stem": "Peserta yang menempati peringkat kedua dari skor tertinggi adalah ....",
+      "proof": "Langkah 1: Kelompok pertama: Lukas > Rani > Tono.\nLangkah 2: Kelompok kedua: Fajar > Wati > Lukas.\nLangkah 3: Urutan tunggal dari tertinggi ke terendah: Fajar (1), Wati (2), Lukas (3), Rani (4), Tono (5). Jadi peringkat kedua adalah Wati.",
+      "options": [
+        {
+          "text": "Wati",
+          "isCorrect": true,
+          "reason": "Benar. Pada urutan sah (Fajar, Wati, Lukas, Rani, Tono), Wati berada di peringkat ke-2."
+        },
+        {
+          "text": "Fajar",
+          "isCorrect": false,
+          "reason": "Salah. Fajar menempati peringkat ke-1 (tertinggi)."
+        },
+        {
+          "text": "Tono",
+          "isCorrect": false,
+          "reason": "Salah. Tono menempati peringkat ke-5 (terendah)."
+        },
+        {
+          "text": "Rani",
+          "isCorrect": false,
+          "reason": "Salah. Rani menempati peringkat ke-4."
+        },
+        {
+          "text": "Lukas",
+          "isCorrect": false,
+          "reason": "Salah. Lukas menempati peringkat ke-3."
+        }
+      ]
+    },
+    {
+      "id": "ANL-15",
+      "batch": 11,
+      "scheme": "Kloning Sepola (ANL-03) — Posisi Duduk Dua Baris Ruang Ujian",
+      "premise": "Di ruang ujian CAT terdapat dua baris komputer, yaitu baris kiri dan baris kanan. Masing-masing baris terdiri atas 4 kursi berurutan dari depan ke belakang. Delapan peserta—P, Q, R, S, T, U, V, dan W—duduk dengan aturan:\n- P duduk bersebelahan (nomor kursi sama, beda baris) dengan R.\n- S duduk tepat di belakang P pada baris yang sama.\n- T duduk di depan P pada baris yang sama, dan tepat di belakang Q.\n- V duduk di depan R pada baris yang sama, dan tepat di belakang W.\n- U duduk di baris kanan, tepat di belakang R, serta bersebelahan dengan S.",
+      "stem": "Urutan tempat duduk pada baris kiri dari depan ke belakang adalah ....",
+      "proof": "Langkah 1: U di baris kanan tepat di belakang R dan bersebelahan dengan S -> R dan U di baris kanan, sedangkan P dan S di baris kiri.\nLangkah 2: Di baris kiri, Q tepat di depan T, T di depan P, dan S tepat di belakang P. Dengan 4 kursi, satu-satunya urutan baris kiri adalah Q - T - P - S.\nLangkah 3: Baris kanan terisi W - V - R - U.",
+      "options": [
+        {
+          "text": "T – Q – P – S",
+          "isCorrect": false,
+          "reason": "Salah. Melanggar syarat bahwa T duduk tepat di belakang Q."
+        },
+        {
+          "text": "Q – T – P – S",
+          "isCorrect": true,
+          "reason": "Benar. Urutan tunggal baris kiri dari depan ke belakang adalah Q, T, P, S."
+        },
+        {
+          "text": "Q – T – S – P",
+          "isCorrect": false,
+          "reason": "Salah. Melanggar syarat bahwa S duduk tepat di belakang P."
+        },
+        {
+          "text": "W – V – R – U",
+          "isCorrect": false,
+          "reason": "Salah. Ini adalah urutan baris kanan, bukan baris kiri."
+        },
+        {
+          "text": "Q – P – T – S",
+          "isCorrect": false,
+          "reason": "Salah. Melanggar syarat bahwa T duduk di depan P."
+        }
+      ]
+    },
+    {
+      "id": "ANL-16",
+      "batch": 11,
+      "scheme": "Kloning Sepola (ANL-04) — Jadwal Wawancara Bersyarat (Pasti Benar)",
+      "premise": "Panitia seleksi menjadwalkan lima kandidat—Arif, Bella, Candra, Dedi, dan Elsa—mengikuti wawancara berurutan dari urutan ke-1 sampai ke-5, satu orang setiap urutan:\n- Bella diwawancara tepat setelah Candra tanpa diselingi kandidat lain.\n- Dedi tidak diwawancara pada urutan ke-1 maupun ke-5.\n- Arif diwawancara lebih awal daripada Elsa, tetapi tidak harus berurutan.\n- Urutan Arif dan Dedi tidak bersebelahan.",
+      "stem": "Pernyataan yang pasti benar adalah ....",
+      "proof": "Langkah 1: Enumerasi seluruh urutan yang memenuhi blok (Candra, Bella), Dedi di posisi 2/3/4, Arif < Elsa, dan |Arif - Dedi| > 1.\nLangkah 2: Hanya ada 2 urutan sah:\n(1) Arif, Candra, Bella, Dedi, Elsa\n(2) Arif, Elsa, Dedi, Candra, Bella\nLangkah 3: Pada kedua urutan sah tersebut, Arif selalu berada di urutan ke-1.",
+      "options": [
+        {
+          "text": "Elsa diwawancara pada urutan kelima.",
+          "isCorrect": false,
+          "reason": "Salah. Elsa bisa berada di urutan ke-2 pada (Arif, Elsa, Dedi, Candra, Bella)."
+        },
+        {
+          "text": "Arif diwawancara pada urutan pertama.",
+          "isCorrect": true,
+          "reason": "Benar. Pada kedua (2 dari 2) urutan sah, Arif selalu menempati urutan ke-1."
+        },
+        {
+          "text": "Dedi diwawancara pada urutan ketiga.",
+          "isCorrect": false,
+          "reason": "Salah. Dedi bisa berada di urutan ke-4 pada (Arif, Candra, Bella, Dedi, Elsa)."
+        },
+        {
+          "text": "Candra diwawancara pada urutan kedua.",
+          "isCorrect": false,
+          "reason": "Salah. Candra bisa berada di urutan ke-4 pada (Arif, Elsa, Dedi, Candra, Bella)."
+        },
+        {
+          "text": "Bella diwawancara sebelum Dedi.",
+          "isCorrect": false,
+          "reason": "Salah. Pada (Arif, Elsa, Dedi, Candra, Bella), Bella diwawancara sesudah Dedi."
+        }
+      ]
+    },
+    {
+      "id": "ANL-17",
+      "batch": 11,
+      "scheme": "Kloning Terverifikasi (Standar CPNS) — Posisi Duduk Meja Melingkar 6 Orang",
+      "premise": "Enam pegawai—A, B, C, D, E, dan F—duduk mengelilingi meja bundar dengan enam kursi berjarak sama:\n- A duduk berhadapan langsung dengan D.\n- Jika dilihat searah jarum jam, B duduk tepat setelah A.\n- C duduk berhadapan langsung dengan E.\n- F duduk tepat di antara D dan E.",
+      "stem": "Pegawai yang duduk berhadapan langsung dengan B adalah ....",
+      "proof": "Langkah 1: Tempatkan A di posisi jam 12 (kursi 1), maka D berhadapan dengannya di jam 6 (kursi 4).\nLangkah 2: Searah jarum jam, B tepat setelah A, berarti B di kursi 2.\nLangkah 3: Sisa kursi adalah 3, 5, dan 6. Karena C berhadapan dengan E, pasangan (C, E) wajib menempati kursi yang saling berhadapan, yaitu kursi 3 dan kursi 6. Akibatnya kursi 5 pasti ditempati F.\nLangkah 4: Karena F (kursi 5) berada tepat di antara D (kursi 4) dan E, maka E wajib di kursi 6 dan C di kursi 3.\nLangkah 5: Urutan searah jarum jam tunggal: A (1) - B (2) - C (3) - D (4) - F (5) - E (6). Jadi yang berhadapan dengan B (kursi 2) adalah F (kursi 5).",
+      "options": [
+        {
+          "text": "E",
+          "isCorrect": false,
+          "reason": "Salah. E berhadapan dengan C, bukan dengan B."
+        },
+        {
+          "text": "F",
+          "isCorrect": true,
+          "reason": "Benar. Pada satu-satunya susunan melingkar sah (A-B-C-D-F-E), B berhadapan langsung dengan F."
+        },
+        {
+          "text": "D",
+          "isCorrect": false,
+          "reason": "Salah. D berhadapan dengan A, bukan dengan B."
+        },
+        {
+          "text": "C",
+          "isCorrect": false,
+          "reason": "Salah. C berhadapan dengan E, bukan dengan B."
+        },
+        {
+          "text": "A",
+          "isCorrect": false,
+          "reason": "Salah. A duduk tepat bersebelahan dengan B, bukan berhadapan."
+        }
+      ]
+    },
+    {
+      "id": "ANL-18",
+      "batch": 11,
+      "scheme": "Kloning Sepola (ANL-05) — Evaluasi Penugasan Auditor ke 3 Triwulan",
+      "premise": "Inspektorat menugaskan lima auditor—Hadi, Kiki, Mira, Nando, dan Putri—masing-masing pada tepat satu dari tiga jadwal audit: Triwulan I, Triwulan II, atau Triwulan III. Setiap triwulan paling banyak diikuti tiga auditor, dan boleh ada triwulan tanpa auditor. Aturannya:\n- Jadwal Nando tidak lebih lambat daripada jadwal Putri.\n- Mira bertugas pada triwulan yang sama dengan Hadi, atau sama dengan Putri, atau sama dengan keduanya.\n- Kiki bertugas tepat satu triwulan sebelum Hadi.",
+      "stem": "Jika Nando bertugas pada Triwulan III, pernyataan manakah yang pasti benar?",
+      "proof": "Langkah 1: Karena Nando tidak lebih lambat daripada Putri dan Nando di Triwulan III, maka Putri wajib di Triwulan III.\nLangkah 2: Kiki tepat 1 triwulan sebelum Hadi -> pasangan (Kiki, Hadi) hanya bisa (TW I, TW II) atau (TW II, TW III).\nLangkah 3: Jika Hadi di Triwulan III, maka Nando, Putri, dan Hadi sudah 3 orang di TW III, sehingga Mira (yang wajib bersama Hadi atau Putri) melanggar batas maks 3 orang.\nLangkah 4: Jadi Kiki pasti di Triwulan I dan Hadi pasti di Triwulan II.",
+      "options": [
+        {
+          "text": "Hadi bertugas pada Triwulan III.",
+          "isCorrect": false,
+          "reason": "Salah. Jika Hadi di TW III, bersama Nando, Putri, dan Mira jadi 4 orang di TW III."
+        },
+        {
+          "text": "Putri bertugas pada Triwulan II.",
+          "isCorrect": false,
+          "reason": "Salah. Karena Nando di TW III dan Nando tidak lebih lambat daripada Putri, Putri wajib di TW III."
+        },
+        {
+          "text": "Mira bertugas pada Triwulan II.",
+          "isCorrect": false,
+          "reason": "Salah. Mira tidak pasti di TW II karena masih boleh di TW III bersama Nando dan Putri."
+        },
+        {
+          "text": "Kiki bertugas pada Triwulan I.",
+          "isCorrect": true,
+          "reason": "Benar. Pada kedua (2 dari 2) kombinasi sah, Kiki wajib di TW I dan Hadi di TW II."
+        },
+        {
+          "text": "Mira bertugas pada Triwulan I.",
+          "isCorrect": false,
+          "reason": "Salah. Mira wajib bersama Hadi (TW II) atau Putri (TW III)."
+        }
+      ]
+    },
+    {
+      "id": "ANL-19",
+      "batch": 11,
+      "scheme": "Kloning Sepola (ANL-06) — Evaluasi Penugasan Auditor (Syarat Tunggal)",
+      "premise": "Inspektorat menugaskan lima auditor—Hadi, Kiki, Mira, Nando, dan Putri—masing-masing pada tepat satu dari tiga jadwal audit: Triwulan I, Triwulan II, atau Triwulan III. Setiap triwulan paling banyak diikuti tiga auditor, dan boleh ada triwulan tanpa auditor. Aturannya:\n- Jadwal Nando tidak lebih lambat daripada jadwal Putri.\n- Mira bertugas pada triwulan yang sama dengan Hadi, atau sama dengan Putri, atau sama dengan keduanya.\n- Kiki bertugas tepat satu triwulan sebelum Hadi.",
+      "stem": "Jika Hadi adalah satu-satunya auditor pada Triwulan III, pernyataan manakah yang pasti benar?",
+      "proof": "Langkah 1: Hadi sendiri di TW III -> Kiki wajib di TW II, dan Mira tidak di TW III sehingga Mira wajib satu triwulan dengan Putri.\nLangkah 2: Jika Nando di TW II, maka Putri wajib di TW II (Nando <= Putri) dan Mira ikut Putri di TW II. Bersama Kiki, akan ada 4 orang di TW II (melanggar batas maks 3).\nLangkah 3: Maka Nando pasti bertugas pada Triwulan I.",
+      "options": [
+        {
+          "text": "Mira bertugas pada Triwulan II.",
+          "isCorrect": false,
+          "reason": "Salah. Mira bisa bersama Putri dan Nando di TW I."
+        },
+        {
+          "text": "Nando bertugas pada Triwulan II.",
+          "isCorrect": false,
+          "reason": "Salah. Jika Nando di TW II, maka Putri dan Mira ikut di TW II bersama Kiki (4 orang)."
+        },
+        {
+          "text": "Putri bertugas pada Triwulan II.",
+          "isCorrect": false,
+          "reason": "Salah. Putri dan Mira bisa bersama Nando di TW I."
+        },
+        {
+          "text": "Nando bertugas pada Triwulan I.",
+          "isCorrect": true,
+          "reason": "Benar. Pada semua (2 dari 2) penugasan sah, Nando pasti di TW I."
+        },
+        {
+          "text": "Kiki bertugas pada Triwulan I.",
+          "isCorrect": false,
+          "reason": "Salah. Karena Hadi di TW III, Kiki wajib di TW II."
+        }
+      ]
+    },
+    {
+      "id": "ANL-20",
+      "batch": 11,
+      "scheme": "Kloning Sepola (ANL-08) — Urutan Peluncuran 6 Aplikasi (Mungkin Benar)",
+      "premise": "Sebuah dinas menjadwalkan peluncuran enam aplikasi layanan—A, B, C, D, E, dan F—satu per satu dari urutan ke-1 hingga ke-6:\n- Aplikasi B diluncurkan lebih awal daripada aplikasi E.\n- Aplikasi C diluncurkan tepat sebelum aplikasi D.\n- Urutan ke-4 harus diisi oleh aplikasi A atau aplikasi B.\n- Aplikasi F harus diluncurkan pada urutan ke-1 atau urutan ke-6.",
+      "stem": "Jika aplikasi E diluncurkan pada urutan ke-6, pernyataan manakah yang mungkin benar?",
+      "proof": "Langkah 1: Karena E di urutan ke-6, F wajib di urutan ke-1.\nLangkah 2: Blok (C, D) hanya muat di urutan (2, 3) karena urutan ke-4 wajib A atau B dan urutan ke-6 sudah diisi E.\nLangkah 3: Urutan ke-4 dan ke-5 diisi A dan B (boleh A-B atau B-A). Dua urutan sah: (F, C, D, A, B, E) dan (F, C, D, B, A, E). Jadi A mungkin di urutan ke-5.",
+      "options": [
+        {
+          "text": "Aplikasi A diluncurkan pada urutan ke-5.",
+          "isCorrect": true,
+          "reason": "Benar. Urutan (F, C, D, B, A, E) memenuhi seluruh aturan."
+        },
+        {
+          "text": "Aplikasi B diluncurkan pada urutan ke-3.",
+          "isCorrect": false,
+          "reason": "Salah. Urutan ke-3 pasti diisi oleh aplikasi D."
+        },
+        {
+          "text": "Aplikasi D diluncurkan pada urutan ke-2.",
+          "isCorrect": false,
+          "reason": "Salah. Karena F di ke-1, C di ke-2 dan D di ke-3."
+        },
+        {
+          "text": "Aplikasi C diluncurkan pada urutan ke-5.",
+          "isCorrect": false,
+          "reason": "Salah. Jika C di ke-5, D harus di ke-6, bentrok dengan E."
+        },
+        {
+          "text": "Aplikasi A diluncurkan pada urutan ke-2.",
+          "isCorrect": false,
+          "reason": "Salah. Urutan ke-2 pasti diisi oleh aplikasi C."
+        }
+      ]
+    },
+    {
+      "id": "ANL-21",
+      "batch": 11,
+      "scheme": "Kloning Sepola (ANL-09) — Urutan Peluncuran 6 Aplikasi (Tidak Mungkin Benar)",
+      "premise": "Sebuah dinas menjadwalkan peluncuran enam aplikasi layanan—A, B, C, D, E, dan F—satu per satu dari urutan ke-1 hingga ke-6:\n- Aplikasi B diluncurkan lebih awal daripada aplikasi E.\n- Aplikasi C diluncurkan tepat sebelum aplikasi D.\n- Urutan ke-4 harus diisi oleh aplikasi A atau aplikasi B.\n- Aplikasi F harus diluncurkan pada urutan ke-1 atau urutan ke-6.",
+      "stem": "Manakah di antara pernyataan berikut yang tidak mungkin benar?",
+      "proof": "Langkah 1: Aplikasi F hanya bisa di urutan ke-1 atau ke-6.\nLangkah 2: Agar B tepat sebelum F, maka B harus di urutan ke-5 dan F di urutan ke-6.\nLangkah 3: Namun syarat mewajibkan B lebih awal daripada E; jika B di ke-5 dan F di ke-6, tidak ada posisi setelah B untuk E.\nLangkah 4: Maka B tidak mungkin diluncurkan tepat sebelum F.",
+      "options": [
+        {
+          "text": "Aplikasi B diluncurkan tepat sebelum aplikasi F.",
+          "isCorrect": true,
+          "reason": "Benar (tidak mungkin terjadi). Jika B di ke-5 dan F di ke-6, tidak ada tempat bagi E setelah B."
+        },
+        {
+          "text": "Aplikasi D diluncurkan tepat sebelum aplikasi A.",
+          "isCorrect": false,
+          "reason": "Salah, ini mungkin terjadi pada urutan (F, C, D, A, B, E)."
+        },
+        {
+          "text": "Aplikasi F diluncurkan tepat sebelum aplikasi B.",
+          "isCorrect": false,
+          "reason": "Salah, ini mungkin terjadi pada urutan (F, B, E, A, C, D)."
+        },
+        {
+          "text": "Aplikasi E diluncurkan tepat sebelum aplikasi F.",
+          "isCorrect": false,
+          "reason": "Salah, ini mungkin terjadi pada urutan (A, C, D, B, E, F)."
+        },
+        {
+          "text": "Aplikasi A diluncurkan tepat sebelum aplikasi E.",
+          "isCorrect": false,
+          "reason": "Salah, ini mungkin terjadi pada urutan (F, C, D, B, A, E)."
+        }
+      ]
+    },
+    {
+      "id": "ANL-22",
+      "batch": 11,
+      "scheme": "Kloning Sepola (ANL-10) — Urutan Peluncuran 6 Aplikasi (Negasi Kedekatan)",
+      "premise": "Sebuah dinas menjadwalkan peluncuran enam aplikasi layanan—A, B, C, D, E, dan F—satu per satu dari urutan ke-1 hingga ke-6:\n- Aplikasi B diluncurkan lebih awal daripada aplikasi E.\n- Aplikasi C diluncurkan tepat sebelum aplikasi D.\n- Urutan ke-4 harus diisi oleh aplikasi A atau aplikasi B.\n- Aplikasi F harus diluncurkan pada urutan ke-1 atau urutan ke-6.",
+      "stem": "Jika aplikasi B tidak diluncurkan tepat sebelum aplikasi E, pernyataan manakah yang pasti benar?",
+      "proof": "Langkah 1: Dari 8 urutan sah, hanya 3 urutan di mana B tidak tepat sebelum E:\n(1) F, C, D, B, A, E\n(2) B, C, D, A, E, F\n(3) C, D, B, A, E, F\nLangkah 2: Pada ketiga urutan sah tersebut, aplikasi C selalu diluncurkan lebih awal daripada aplikasi A.",
+      "options": [
+        {
+          "text": "Aplikasi F diluncurkan lebih awal daripada aplikasi B.",
+          "isCorrect": false,
+          "reason": "Salah. Pada (B, C, D, A, E, F), F di urutan ke-6 sesudah B."
+        },
+        {
+          "text": "Aplikasi B diluncurkan lebih awal daripada aplikasi D.",
+          "isCorrect": false,
+          "reason": "Salah. Pada (F, C, D, B, A, E) dan (C, D, B, A, E, F), D lebih awal daripada B."
+        },
+        {
+          "text": "Aplikasi C diluncurkan lebih awal daripada aplikasi A.",
+          "isCorrect": true,
+          "reason": "Benar. Pada ketiga (3 dari 3) urutan sah, C selalu sebelum A."
+        },
+        {
+          "text": "Aplikasi E diluncurkan lebih awal daripada aplikasi A.",
+          "isCorrect": false,
+          "reason": "Salah. Pada semua urutan sah, E justru sesudah A."
+        },
+        {
+          "text": "Aplikasi A diluncurkan lebih awal daripada aplikasi C.",
+          "isCorrect": false,
+          "reason": "Salah. Pada semua urutan sah, C justru sebelum A."
+        }
+      ]
+    },
+    {
+      "id": "ANL-23",
+      "batch": 11,
+      "scheme": "Kloning Sepola (ANL-12) — Evaluasi Kombinasi Pembagian 2 Tim Bersyarat",
+      "premise": "Tujuh analis kebijakan—P1, P2, P3, P4, P5, P6, dan P7—dibagi ke dalam dua tim kerja, yaitu Tim A dan Tim B. Setiap analis masuk ke tepat satu tim dengan ketentuan:\n- Jika P7 masuk Tim A, maka P1 dan P3 keduanya harus masuk Tim B.\n- Jika P1 masuk Tim A, maka P2 dan P3 keduanya harus masuk Tim B.\n- Jika P4 masuk Tim B, maka P3 dan P5 keduanya harus masuk Tim A.\n- Paling sedikit satu di antara P5 atau P6 harus masuk Tim B.",
+      "stem": "Jika P3 dan P4 masuk ke tim yang sama, pernyataan manakah yang pasti benar?",
+      "proof": "Langkah 1: P3 dan P4 tidak mungkin sama-sama di Tim B, sebab aturan ke-3 mewajibkan P3 masuk Tim A apabila P4 masuk Tim B.\nLangkah 2: Jadi P3 dan P4 pasti sama-sama masuk Tim A.\nLangkah 3: Karena P3 di Tim A (bukan Tim B), maka menurut kontraposisi aturan ke-1 dan ke-2, P7 tidak boleh di Tim A (P7 wajib di Tim B) dan P1 tidak boleh di Tim A (P1 wajib di Tim B).\nLangkah 4: Maka P1 pasti berada di tim yang sama dengan P7 (keduanya di Tim B).",
+      "options": [
+        {
+          "text": "P2 berada di tim yang sama dengan P4.",
+          "isCorrect": false,
+          "reason": "Salah. P4 di Tim A, tetapi P2 masih boleh masuk Tim B."
+        },
+        {
+          "text": "P3 berada di tim yang berbeda dengan P6.",
+          "isCorrect": false,
+          "reason": "Salah. P3 di Tim A, dan P6 boleh di Tim A selama P5 di Tim B."
+        },
+        {
+          "text": "P1 berada di tim yang sama dengan P7.",
+          "isCorrect": true,
+          "reason": "Benar. Pada semua (6 dari 6) kombinasi sah, P1 dan P7 sama-sama di Tim B."
+        },
+        {
+          "text": "P5 berada di tim yang sama dengan P6.",
+          "isCorrect": false,
+          "reason": "Salah. P5 dan P6 bisa berada di tim berbeda (salah satu di Tim B, lainnya di Tim A)."
+        },
+        {
+          "text": "P2 berada di tim yang berbeda dengan P7.",
+          "isCorrect": false,
+          "reason": "Salah. P7 di Tim B, dan P2 juga boleh di Tim B."
+        }
+      ]
+    },
+    {
+      "id": "ANL-24",
+      "batch": 11,
+      "scheme": "Kloning Terverifikasi (Kisi-Kisi 2026) — Evaluasi Kombinasi Keputusan Anggaran",
+      "premise": "Sebuah pemerintah daerah harus memilih tepat 3 dari 5 usulan proyek dengan total anggaran tidak melebihi Rp10 miliar. Biaya tiap proyek: Proyek A (Rp4 miliar), Proyek B (Rp5 miliar), Proyek C (Rp3 miliar), Proyek D (Rp6 miliar), dan Proyek E (Rp2 miliar). Batasan pemilihannya:\n- Jika Proyek D dipilih, maka Proyek B tidak boleh dipilih.\n- Jika Proyek A dipilih, maka Proyek E wajib dipilih.\n- Paling sedikit satu di antara Proyek B atau Proyek C harus dipilih.",
+      "stem": "Manakah proyek yang pasti terpilih dalam setiap kombinasi keputusan yang sah?",
+      "proof": "Langkah 1: Uji seluruh kombinasi 3 proyek yang biayanya <= Rp10 miliar:\n- {A, C, E} = 4 + 3 + 2 = Rp9 miliar -> Memenuhi semua syarat (SAH).\n- {B, C, E} = 5 + 3 + 2 = Rp10 miliar -> Memenuhi semua syarat (SAH).\n- {A, B, E} = Rp11 miliar (melebihi anggaran).\n- {C, D, E} = Rp11 miliar (melebihi anggaran).\n- Kombinasi lain yang memuat D juga >= Rp11 miliar atau melanggar syarat A->E.\nLangkah 2: Dari seluruh (2 dari 2) kombinasi sah—yaitu {A, C, E} dan {B, C, E}—proyek yang selalu muncul adalah C dan E. Di antara pilihan jawaban tunggal/pasangan, 'Proyek C dan Proyek E' pasti terpilih.",
+      "options": [
+        {
+          "text": "Proyek A dan Proyek B",
+          "isCorrect": false,
+          "reason": "Salah. A dan B tidak pernah terpilih bersama karena A mewajibkan E sehingga total menjadi Rp11 miliar."
+        },
+        {
+          "text": "Proyek B dan Proyek E",
+          "isCorrect": false,
+          "reason": "Salah. Proyek B tidak terpilih pada kombinasi sah {A, C, E}."
+        },
+        {
+          "text": "Proyek C dan Proyek D",
+          "isCorrect": false,
+          "reason": "Salah. Proyek D tidak dapat masuk kombinasi sah mana pun karena melampaui anggaran Rp10 miliar."
+        },
+        {
+          "text": "Proyek C dan Proyek E",
+          "isCorrect": true,
+          "reason": "Benar. Pada kedua kombinasi sah ({A, C, E} dan {B, C, E}), Proyek C dan Proyek E selalu terpilih."
+        },
+        {
+          "text": "Proyek A dan Proyek C",
+          "isCorrect": false,
+          "reason": "Salah. Proyek A tidak terpilih pada kombinasi sah {B, C, E}."
+        }
+      ]
+    }
+  ]
+}

@@ -29,14 +29,21 @@ import type {
   QuizQuestion,
   QuizSessionItem,
   QuizSessionRecord,
+  QuizSubtestId,
 } from '../types';
 import {
+  ANALITIS_BATCH_KEYS,
   BATCH_META,
+  DEDUKTIF_BATCH_KEYS,
+  QUIZ_SUBTESTS,
   buildQuizSession,
   buildRetrySession,
-  filterQuestionsByBatch,
+  filterQuestionsBySubtest,
+  filterQuestionsBySubtestAndBatch,
   findModuleById,
   formatTimer,
+  getQuestionSubtest,
+  getSubtestLabel,
 } from '../utils/logicEngine';
 import {
   BKN_TARGET_SEC_PER_QUESTION,
@@ -81,7 +88,64 @@ type ReviewFilter = 'all' | 'wrong' | 'slow' | 'correct';
 type NavFilter = 'all' | 'unanswered' | 'flagged';
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E'] as const;
-const COUNT_PRESETS = [5, 10, 15, 20, 35, 80] as const;
+const BASE_COUNT_PRESETS = [5, 10, 15, 20, 35] as const;
+
+/**
+ * Renders single-line or multi-line premises/proofs cleanly.
+ * Lines prefixed with "- " or "• " become a crisp bullet list for Penalaran Analitis constraints.
+ */
+function StructuredQuestionText({
+  text,
+  className = '',
+}: {
+  text: string;
+  className?: string;
+}) {
+  const lines = text
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+  if (lines.length <= 1) {
+    return <p className={`m-0 leading-relaxed ${className}`}>{text}</p>;
+  }
+
+  const blocks: Array<
+    { type: 'paragraph'; text: string } | { type: 'list'; items: string[] }
+  > = [];
+
+  for (const line of lines) {
+    const bulletMatch = line.match(/^(?:[-•*])\s+(.+)$/);
+    if (bulletMatch) {
+      const prev = blocks[blocks.length - 1];
+      if (prev && prev.type === 'list') {
+        prev.items.push(bulletMatch[1]);
+      } else {
+        blocks.push({ type: 'list', items: [bulletMatch[1]] });
+      }
+    } else {
+      blocks.push({ type: 'paragraph', text: line });
+    }
+  }
+
+  return (
+    <div className={`space-y-2 leading-relaxed ${className}`}>
+      {blocks.map((block, idx) =>
+        block.type === 'list' ? (
+          <ul key={idx} className="m-0 list-disc pl-5 space-y-1">
+            {block.items.map((item, itemIdx) => (
+              <li key={itemIdx}>{item}</li>
+            ))}
+          </ul>
+        ) : (
+          <p key={idx} className="m-0">
+            {block.text}
+          </p>
+        )
+      )}
+    </div>
+  );
+}
 
 export function QuizView({
   bank,
@@ -99,6 +163,7 @@ export function QuizView({
   retryRequest,
 }: QuizViewProps) {
   const [config, setConfig] = useState<QuizConfig>({
+    subtest: 'all',
     batch: 'all',
     count: 20,
     mode: 'study',
@@ -138,10 +203,25 @@ export function QuizView({
   currentQuestionIdRef.current = session[currentIdx]?.id ?? null;
 
   const bankById = useMemo(() => new Map(bank.map((q) => [q.id, q])), [bank]);
+  const activeSubtest: QuizSubtestId = config.subtest ?? 'all';
+
+  const subtestCounts = useMemo(
+    () => ({
+      all: bank.length,
+      deduktif: filterQuestionsBySubtest(bank, 'deduktif').length,
+      analitis: filterQuestionsBySubtest(bank, 'analitis').length,
+    }),
+    [bank]
+  );
+
+  const subtestPool = useMemo(
+    () => filterQuestionsBySubtest(bank, activeSubtest),
+    [bank, activeSubtest]
+  );
 
   const batchPool = useMemo(
-    () => filterQuestionsByBatch(bank, config.batch),
-    [bank, config.batch]
+    () => filterQuestionsBySubtestAndBatch(bank, activeSubtest, config.batch),
+    [bank, activeSubtest, config.batch]
   );
 
   const seenSet = useMemo(() => new Set(seenIds), [seenIds]);
@@ -155,6 +235,11 @@ export function QuizView({
   const activeTargetSec = config.targetSecPerQuestion ?? BKN_TARGET_SEC_PER_QUESTION;
   const computedTimeLimitSec =
     config.mode === 'exam' && activeTargetSec > 0 ? clampedCount * activeTargetSec : 0;
+
+  const countPresets = useMemo(() => {
+    const set = new Set<number>([...BASE_COUNT_PRESETS, effectiveMax]);
+    return Array.from(set).sort((a, b) => a - b);
+  }, [effectiveMax]);
 
   const buildInProgressSnapshot = useCallback(
     (
@@ -239,10 +324,15 @@ export function QuizView({
       const bkn = computeBknScores(correctCount, totalQuestions);
 
       if (totalQuestions > 0) {
+        const sessionBatchKey = sessionLabel
+          ? 'perbaikan'
+          : config.batch === 'all' && activeSubtest !== 'all'
+            ? `all:${activeSubtest}`
+            : config.batch;
         const record: QuizSessionRecord = {
           id: `sess_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
           mode: config.mode,
-          batch: sessionLabel ? 'perbaikan' : config.batch,
+          batch: sessionBatchKey,
           startedAt: startedAtRef.current,
           completedAt: new Date().toISOString(),
           durationSec: finalElapsed,
@@ -270,6 +360,7 @@ export function QuizView({
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
     [
+      activeSubtest,
       answers,
       config,
       flagged,
@@ -400,16 +491,35 @@ export function QuizView({
     [bank, clampedCount, computedTimeLimitSec, config, seenIds]
   );
 
+  const handleChangeSubtest = (nextSubtest: QuizSubtestId) => {
+    const nextPoolMax = Math.max(1, filterQuestionsBySubtest(bank, nextSubtest).length);
+    setConfig((prev) => {
+      const nextCount = Math.min(prev.count, nextPoolMax);
+      const target = prev.targetSecPerQuestion ?? BKN_TARGET_SEC_PER_QUESTION;
+      return {
+        ...prev,
+        subtest: nextSubtest,
+        batch: 'all',
+        count: nextCount,
+        catPreset: 'custom',
+        timeLimitSec: prev.mode === 'exam' && target > 0 ? nextCount * target : 0,
+      };
+    });
+  };
+
   const applyCatPreset = (presetId: Exclude<CatPresetId, 'custom'>) => {
     const spec = CAT_PRESETS.find((p) => p.id === presetId);
     if (!spec) return;
+    const poolLimit = Math.max(1, subtestPool.length);
+    const nextCount = Math.min(spec.count, poolLimit);
     const nextCfg: QuizConfig = {
       ...config,
+      subtest: activeSubtest,
       mode: 'exam',
       batch: 'all',
-      count: Math.min(spec.count, bank.length),
+      count: nextCount,
       targetSecPerQuestion: spec.targetSecPerQuestion,
-      timeLimitSec: Math.min(spec.count, bank.length) * spec.targetSecPerQuestion,
+      timeLimitSec: nextCount * spec.targetSecPerQuestion,
       catPreset: presetId,
       shuffleQuestions: true,
       shuffleOptions: true,
@@ -467,6 +577,7 @@ export function QuizView({
       lastTriggerRef.current = quickRandomTrigger;
       const quickCfg: QuizConfig = {
         ...config,
+        subtest: 'all',
         batch: 'all',
         count: 10,
         mode: 'study',
@@ -675,13 +786,13 @@ export function QuizView({
         <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface)] p-6 sm:p-8 space-y-6">
           <div className="border-b border-[var(--border-hairline)] pb-5">
             <div className="text-xs font-medium text-[var(--ink-muted)] tabular-nums">
-              Bank 80 Soal Terverifikasi · 6 Batch Kurikulum · {seenIds.length}/80 pernah dikerjakan
+              Bank {bank.length} Soal Terverifikasi · 2 Subtes TIU · 12 Batch · {seenIds.length}/{bank.length} pernah dikerjakan
             </div>
             <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-[var(--ink)]">
               Latihan &amp; Simulasi CAT BKN TIU CPNS
             </h1>
             <p className="mt-1.5 text-sm text-[var(--ink-muted)] max-w-2xl">
-              Pilih Mode Belajar untuk pembahasan langsung, atau Simulasi CAT BKN dengan hitung mundur resmi 54 detik/soal, skor skala 0–175, dan analisis waktu tiap soal.
+              Pilih jenis subtes TIU (Logika Deduktif, Penalaran Analitis, atau gabungan), lalu atur Mode Belajar atau Simulasi CAT BKN 54 detik/soal.
             </p>
           </div>
 
@@ -722,6 +833,47 @@ export function QuizView({
               </div>
             </div>
           )}
+
+          {/* Minimalist TIU Subtest Category Selector */}
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <span className="text-xs font-semibold text-[var(--ink)]">
+                Jenis Subtes TIU
+              </span>
+              <span className="text-xs text-[var(--ink-muted)]">
+                {QUIZ_SUBTESTS.find((s) => s.id === activeSubtest)?.description}
+              </span>
+            </div>
+            <div
+              role="tablist"
+              aria-label="Pilih jenis subtes TIU"
+              className="grid grid-cols-1 gap-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)] p-1 sm:grid-cols-3"
+            >
+              {QUIZ_SUBTESTS.map((sub) => {
+                const isSelected = activeSubtest === sub.id;
+                const countForSub = subtestCounts[sub.id];
+                return (
+                  <button
+                    key={sub.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => handleChangeSubtest(sub.id)}
+                    className={`flex items-center justify-between gap-2 rounded-lg px-3.5 py-2.5 text-left text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                      isSelected
+                        ? 'bg-[var(--surface)] text-[var(--accent)] shadow-xs'
+                        : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
+                    }`}
+                  >
+                    <span>{sub.label}</span>
+                    <span className="font-mono text-xs tabular-nums opacity-80">
+                      {countForSub}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
           {/* Mode Selector Cards */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Pilih mode pengerjaan">
@@ -812,11 +964,24 @@ export function QuizView({
 
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                 {CAT_PRESETS.map((preset) => {
+                  const presetEffectiveCount = Math.min(preset.count, subtestPool.length);
+                  const presetEffectiveLimit =
+                    presetEffectiveCount * preset.targetSecPerQuestion;
                   const isActive =
                     config.catPreset === preset.id &&
                     config.batch === 'all' &&
-                    clampedCount === preset.count &&
+                    clampedCount === presetEffectiveCount &&
                     activeTargetSec === preset.targetSecPerQuestion;
+                  const title =
+                    presetEffectiveCount < preset.count
+                      ? `Maraton ${presetEffectiveCount} Soal`
+                      : preset.title;
+                  const subtitle =
+                    presetEffectiveCount < preset.count
+                      ? `${formatTimer(presetEffectiveLimit)} · Seluruh soal ${
+                          activeSubtest === 'analitis' ? 'Analitis' : 'subtes aktif'
+                        }`
+                      : preset.subtitle;
                   return (
                     <button
                       key={preset.id}
@@ -828,9 +993,9 @@ export function QuizView({
                           : 'border-[var(--border-hairline)] bg-[var(--surface)] hover:bg-[var(--surface-subtle)]'
                       }`}
                     >
-                      <div className="text-sm font-bold text-[var(--ink)]">{preset.title}</div>
+                      <div className="text-sm font-bold text-[var(--ink)]">{title}</div>
                       <div className="mt-0.5 text-xs text-[var(--ink-muted)] tabular-nums">
-                        {preset.subtitle}
+                        {subtitle}
                       </div>
                     </button>
                   );
@@ -894,7 +1059,10 @@ export function QuizView({
                 value={config.batch}
                 onChange={(e) => {
                   const nextBatch = e.target.value;
-                  const nextMax = filterQuestionsByBatch(bank, nextBatch).length;
+                  const nextMax = Math.max(
+                    1,
+                    filterQuestionsBySubtestAndBatch(bank, activeSubtest, nextBatch).length
+                  );
                   setConfig((prev) => {
                     const nextCount = Math.min(prev.count, nextMax);
                     const target = prev.targetSecPerQuestion ?? BKN_TARGET_SEC_PER_QUESTION;
@@ -909,11 +1077,51 @@ export function QuizView({
                 }}
                 className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--canvas)] px-3.5 py-2.5 text-sm text-[var(--ink)]"
               >
-                {Object.entries(BATCH_META).map(([key, meta]) => (
-                  <option key={key} value={key}>
-                    {meta.label}
-                  </option>
-                ))}
+                {activeSubtest === 'all' && (
+                  <>
+                    <option value="all">
+                      Semua Batch TIU ({subtestCounts.all} Soal)
+                    </option>
+                    <optgroup label={`Logika Deduktif & Silogisme (${subtestCounts.deduktif} Soal)`}>
+                      {DEDUKTIF_BATCH_KEYS.map((key) => (
+                        <option key={key} value={key}>
+                          {BATCH_META[key]?.label ?? `Batch ${key}`}
+                        </option>
+                      ))}
+                    </optgroup>
+                    <optgroup label={`Penalaran Analitis (${subtestCounts.analitis} Soal)`}>
+                      {ANALITIS_BATCH_KEYS.map((key) => (
+                        <option key={key} value={key}>
+                          {BATCH_META[key]?.label ?? `Batch ${key}`}
+                        </option>
+                      ))}
+                    </optgroup>
+                  </>
+                )}
+                {activeSubtest === 'deduktif' && (
+                  <>
+                    <option value="all">
+                      Semua Batch Logika Deduktif ({subtestCounts.deduktif} Soal)
+                    </option>
+                    {DEDUKTIF_BATCH_KEYS.map((key) => (
+                      <option key={key} value={key}>
+                        {BATCH_META[key]?.label ?? `Batch ${key}`}
+                      </option>
+                    ))}
+                  </>
+                )}
+                {activeSubtest === 'analitis' && (
+                  <>
+                    <option value="all">
+                      Semua Batch Penalaran Analitis ({subtestCounts.analitis} Soal)
+                    </option>
+                    {ANALITIS_BATCH_KEYS.map((key) => (
+                      <option key={key} value={key}>
+                        {BATCH_META[key]?.label ?? `Batch ${key}`}
+                      </option>
+                    ))}
+                  </>
+                )}
               </select>
               <p className="text-xs text-[var(--ink-muted)] tabular-nums">
                 Tersedia {batchPool.length} soal ({unseenInBatch} belum pernah dikerjakan).
@@ -963,7 +1171,7 @@ export function QuizView({
                 />
 
                 <div className="flex flex-wrap gap-1.5" role="group" aria-label="Preset jumlah soal">
-                  {COUNT_PRESETS.map((preset) => {
+                  {countPresets.map((preset) => {
                     const disabled = preset > effectiveMax;
                     const isSelected = clampedCount === preset && !disabled;
                     return (
@@ -1157,6 +1365,10 @@ export function QuizView({
                   Soal {currentIdx + 1} / {total}
                 </strong>
                 <span aria-hidden="true">·</span>
+                <span className="font-medium text-[var(--ink)]">
+                  {getSubtestLabel(getQuestionSubtest(q))}
+                </span>
+                <span aria-hidden="true">·</span>
                 <span>Batch {q.batch}</span>
                 <span aria-hidden="true">·</span>
                 <span className="font-mono">{q.id}</span>
@@ -1270,11 +1482,11 @@ export function QuizView({
             </div>
 
             {/* Premise Box */}
-            <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--canvas)] p-4 sm:p-5 text-[0.98rem] leading-relaxed text-[var(--ink)]">
+            <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--canvas)] p-4 sm:p-5 text-[0.98rem] text-[var(--ink)]">
               <div className="mb-1.5 text-xs font-semibold text-[var(--ink-muted)]">
-                Premis
+                {getQuestionSubtest(q) === 'analitis' ? 'Kondisi & Aturan Soal' : 'Premis'}
               </div>
-              <p className="m-0">{q.premise}</p>
+              <StructuredQuestionText text={q.premise} />
             </div>
 
             {/* Stem */}
@@ -1374,9 +1586,9 @@ export function QuizView({
 
                 <div>
                   <div className="text-xs font-semibold text-[var(--ink-muted)] mb-1">
-                    Bukti Formal
+                    {getQuestionSubtest(q) === 'analitis' ? 'Langkah Analisis' : 'Bukti Formal'}
                   </div>
-                  <p className="m-0 text-[var(--ink)] leading-relaxed">{q.proof}</p>
+                  <StructuredQuestionText text={q.proof} className="text-[var(--ink)]" />
                 </div>
 
                 {!chosenOption.isCorrect && chosenOption.reason && (
@@ -2026,8 +2238,8 @@ export function QuizView({
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs tabular-nums">
                         <span className="text-[var(--ink-muted)]">
-                          <strong className="font-mono text-[var(--ink)]">{q.id}</strong> · Batch{' '}
-                          {q.batch} · {q.scheme} ·{' '}
+                          <strong className="font-mono text-[var(--ink)]">{q.id}</strong> ·{' '}
+                          {getSubtestLabel(getQuestionSubtest(q))} · Batch {q.batch} · {q.scheme} ·{' '}
                           <span
                             className={`font-mono font-semibold ${
                               timeSpentSec > sessionTargetSec
@@ -2059,7 +2271,7 @@ export function QuizView({
                         </span>
                       </div>
 
-                      <p className="m-0 text-[var(--ink)] leading-relaxed">{q.premise}</p>
+                      <StructuredQuestionText text={q.premise} className="text-[var(--ink)]" />
 
                       {!isCorrect && chosenOpt && (
                         <div className="rounded-lg border border-[var(--invalid)]/25 bg-[var(--invalid-soft)] p-3 text-xs leading-relaxed text-[var(--ink)]">
@@ -2078,10 +2290,10 @@ export function QuizView({
                         {correctOpt.text}
                       </div>
 
-                      <p className="m-0 text-xs text-[var(--ink-muted)] leading-relaxed">
-                        <strong className="text-[var(--ink)]">Pembahasan: </strong>
-                        {q.proof}
-                      </p>
+                      <div className="text-xs text-[var(--ink-muted)] space-y-1">
+                        <strong className="block text-[var(--ink)]">Pembahasan:</strong>
+                        <StructuredQuestionText text={q.proof} />
+                      </div>
 
                       <div>
                         <button

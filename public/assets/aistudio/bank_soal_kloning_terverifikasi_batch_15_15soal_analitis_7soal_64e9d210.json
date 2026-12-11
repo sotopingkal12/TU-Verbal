@@ -1,0 +1,252 @@
+{
+  "source_batch": "bank_soal_kloning_terverifikasi_batch_15_15soal",
+  "subtest": "Penalaran Analitis",
+  "total": 7,
+  "questions": [
+    {
+      "id": "ANL-25",
+      "batch": 15,
+      "scheme": "Kloning Sepola (SRC-ANL-13) — Rute Berarah: Panjang Maksimal Jalur",
+      "premise": "Seorang kurir berjalan satu kali dari gerbang masuk (Pos P) menuju gerbang keluar (Pos V) tanpa melewati pos yang sama lebih dari satu kali. Jalur satu arah antarpos adalah sebagai berikut:\n- Dari Pos P terdapat jalur menuju Pos Q dan Pos R.\n- Dari Pos Q terdapat jalur menuju Pos R dan Pos S.\n- Dari Pos R terdapat jalur menuju Pos T.\n- Dari Pos S terdapat jalur menuju Pos T dan Pos V.\n- Dari Pos T terdapat jalur menuju Pos U, lalu dari Pos U menuju Pos V.",
+      "stem": "Berapa jumlah maksimal pos (termasuk Pos P dan Pos V) yang dapat dilewati kurir dalam sekali perjalanan?",
+      "proof": "Langkah 1: Telusuri seluruh jalur sah dari P ke V:\n- P -> Q -> S -> V (4 pos)\n- P -> R -> T -> U -> V (5 pos)\n- P -> Q -> R -> T -> U -> V (6 pos)\n- P -> Q -> S -> T -> U -> V (6 pos)\nLangkah 2: Jumlah pos maksimal yang dapat dilewati adalah 6 pos.",
+      "options": [
+        {
+          "text": "4 pos",
+          "isCorrect": false,
+          "reason": "Salah. 4 pos adalah panjang jalur terpendek, bukan maksimal."
+        },
+        {
+          "text": "6 pos",
+          "isCorrect": true,
+          "reason": "Benar. Jalur P -> Q -> R -> T -> U -> V maupun P -> Q -> S -> T -> U -> V melewati 6 pos."
+        },
+        {
+          "text": "7 pos",
+          "isCorrect": false,
+          "reason": "Salah. Tidak ada jalur satu arah tanpa pengulangan yang melewati Pos R dan Pos S sekaligus (7 pos)."
+        },
+        {
+          "text": "3 pos",
+          "isCorrect": false,
+          "reason": "Salah. Jalur terpendek saja melewati 4 pos (P -> Q -> S -> V)."
+        },
+        {
+          "text": "5 pos",
+          "isCorrect": false,
+          "reason": "Salah. Masih ada jalur lebih panjang melalui Pos Q (6 pos)."
+        }
+      ]
+    },
+    {
+      "id": "ANL-26",
+      "batch": 15,
+      "scheme": "Kloning Sepola (SRC-ANL-14) — Rute Berarah: Menghitung Total Jalur Sah",
+      "premise": "Seorang kurir berjalan satu kali dari gerbang masuk (Pos P) menuju gerbang keluar (Pos V) tanpa melewati pos yang sama lebih dari satu kali. Jalur satu arah antarpos adalah sebagai berikut:\n- Dari Pos P terdapat jalur menuju Pos Q dan Pos R.\n- Dari Pos Q terdapat jalur menuju Pos R dan Pos S.\n- Dari Pos R terdapat jalur menuju Pos T.\n- Dari Pos S terdapat jalur menuju Pos T dan Pos V.\n- Dari Pos T terdapat jalur menuju Pos U, lalu dari Pos U menuju Pos V.",
+      "stem": "Berapa banyak pilihan rute berbeda yang dapat ditempuh kurir dari Pos P menuju Pos V?",
+      "proof": "Langkah 1: Dari P ke Q lalu bercabang:\n- Lewat Q -> S: bisa langsung ke V (P-Q-S-V) atau lewat T-U (P-Q-S-T-U-V) [2 rute].\n- Lewat Q -> R: wajib lewat T-U-V (P-Q-R-T-U-V) [1 rute].\nLangkah 2: Dari P langsung ke R: wajib lewat T-U-V (P-R-T-U-V) [1 rute].\nLangkah 3: Total seluruh rute sah = 2 + 1 + 1 = 4 rute berbeda.",
+      "options": [
+        {
+          "text": "6 rute",
+          "isCorrect": false,
+          "reason": "Salah. 6 adalah jumlah pos maksimal, bukan jumlah rute."
+        },
+        {
+          "text": "4 rute",
+          "isCorrect": true,
+          "reason": "Benar. Terdapat tepat 4 rute sah: P-Q-S-V, P-Q-S-T-U-V, P-Q-R-T-U-V, dan P-R-T-U-V."
+        },
+        {
+          "text": "5 rute",
+          "isCorrect": false,
+          "reason": "Salah. Tidak ada jalur langsung dari R ke V maupun dari S ke R."
+        },
+        {
+          "text": "3 rute",
+          "isCorrect": false,
+          "reason": "Salah. Terlewat satu rute dari percabangan Q ke R atau Q ke S."
+        },
+        {
+          "text": "2 rute",
+          "isCorrect": false,
+          "reason": "Salah. Mengabaikan percabangan di Pos Q menuju R maupun S."
+        }
+      ]
+    },
+    {
+      "id": "ANL-27",
+      "batch": 15,
+      "scheme": "Kloning Sepola (SRC-ANL-15) — Matriks Pemasangan Kebutuhan Komponen",
+      "premise": "Sebuah instansi menyediakan lima paket sistem keamanan—V, W, X, Y, dan Z—dengan rincian fitur persis sebagai berikut:\n- Fitur Enkripsi tersedia pada semua paket.\n- Fitur Backup tidak tersedia pada paket V dan W (tersedia pada paket X, Y, dan Z).\n- Fitur Firewall hanya tersedia pada paket X dan W.\nSebuah unit kerja membutuhkan tepat fitur Enkripsi dan Firewall (tanpa fitur Backup).",
+      "stem": "Paket sistem keamanan manakah yang memenuhi kebutuhan unit kerja tersebut secara persis?",
+      "proof": "Langkah 1: Karena unit kerja tidak membutuhkan Backup, paket X, Y, dan Z gugur, menyisakan V dan W.\nLangkah 2: Karena unit kerja membutuhkan tepat Enkripsi dan Firewall, cek V = {Enkripsi} saja, sedangkan W = {Enkripsi, Firewall}.\nLangkah 3: Jadi satu-satunya paket yang cocok persis adalah Paket W.",
+      "options": [
+        {
+          "text": "Paket W",
+          "isCorrect": true,
+          "reason": "Benar. Paket W memiliki tepat fitur Enkripsi dan Firewall tanpa fitur Backup."
+        },
+        {
+          "text": "Paket Z",
+          "isCorrect": false,
+          "reason": "Salah. Paket Z memiliki fitur Backup dan tidak memiliki fitur Firewall."
+        },
+        {
+          "text": "Paket Y",
+          "isCorrect": false,
+          "reason": "Salah. Paket Y memiliki fitur Backup dan tidak memiliki fitur Firewall."
+        },
+        {
+          "text": "Paket X",
+          "isCorrect": false,
+          "reason": "Salah. Paket X memiliki fitur Backup yang tidak dibutuhkan unit kerja."
+        },
+        {
+          "text": "Paket V",
+          "isCorrect": false,
+          "reason": "Salah. Paket V hanya memiliki fitur Enkripsi dan tidak memiliki fitur Firewall."
+        }
+      ]
+    },
+    {
+      "id": "ANL-28",
+      "batch": 15,
+      "scheme": "Kloning Sepola (SRC-ANL-02) — Penugasan Bersyarat (Isolasi Tunggal)",
+      "premise": "Lima analis—Ardi, Bagus, Citra, Dewi, dan Eka—masing-masing ditugaskan pada tepat satu dari tiga proyek yang selesai pada Triwulan I, Triwulan II, atau Triwulan III. Paling banyak tiga analis dapat ditempatkan pada proyek yang sama, dan boleh ada proyek yang kosong. Aturannya:\n- Proyek Dewi tidak selesai lebih lambat daripada proyek Eka.\n- Citra ditempatkan pada proyek yang sama dengan Ardi, atau sama dengan Eka, atau sama dengan keduanya.\n- Bagus ditempatkan pada proyek yang selesai tepat satu triwulan sebelum proyek Ardi.",
+      "stem": "Jika Eka tidak bekerja pada proyek yang sama dengan analis lain mana pun, pernyataan manakah yang mungkin benar?",
+      "proof": "Langkah 1: Karena Eka tidak bekerja sama dengan analis lain mana pun, tidak ada analis lain yang boleh berada di triwulan yang sama dengan Eka. Akibatnya, Citra wajib ditempatkan bersama Ardi, dan Dewi wajib ditempatkan lebih awal daripada Eka (tidak boleh sama triwulannya dengan Eka).\nLangkah 2: Jika Ardi berada pada Triwulan III, maka Bagus berada pada Triwulan II dan Citra bersama Ardi pada Triwulan III; akibatnya tidak ada triwulan tersisa bagi Eka sendirian yang lebih lambat daripada Dewi.\nLangkah 3: Maka Ardi dan Citra pasti berada pada Triwulan II, Bagus pada Triwulan I, dan Eka sendirian pada Triwulan III. Dewi boleh berada pada Triwulan I atau Triwulan II. Jadi, Dewi mungkin ditugaskan pada proyek Triwulan II.",
+      "options": [
+        {
+          "text": "Bagus ditugaskan pada proyek Triwulan II.",
+          "isCorrect": false,
+          "reason": "Salah. Karena Ardi wajib di Triwulan II, Bagus wajib di Triwulan I."
+        },
+        {
+          "text": "Citra ditugaskan pada proyek Triwulan I.",
+          "isCorrect": false,
+          "reason": "Salah. Citra wajib bersama Ardi yang tidak pernah bisa di Triwulan I."
+        },
+        {
+          "text": "Ardi ditugaskan pada proyek Triwulan III.",
+          "isCorrect": false,
+          "reason": "Salah. Jika Ardi di Triwulan III, tidak ada triwulan tersisa bagi Eka sendirian."
+        },
+        {
+          "text": "Citra ditugaskan pada proyek Triwulan III.",
+          "isCorrect": false,
+          "reason": "Salah. Karena Eka sendirian, Citra wajib bersama Ardi di Triwulan II."
+        },
+        {
+          "text": "Dewi ditugaskan pada proyek Triwulan II.",
+          "isCorrect": true,
+          "reason": "Benar. Susunan (Triwulan I: Bagus; Triwulan II: Ardi, Citra, Dewi; Triwulan III: Eka) memenuhi semua aturan."
+        }
+      ]
+    },
+    {
+      "id": "ANL-29",
+      "batch": 15,
+      "scheme": "Kloning Sepola (SRC-ANL-03) — Evaluasi Kombinasi Kelompok Mustahil",
+      "premise": "Lima analis—Ardi, Bagus, Citra, Dewi, dan Eka—masing-masing ditugaskan pada tepat satu dari tiga proyek yang selesai pada Triwulan I, Triwulan II, atau Triwulan III. Paling banyak tiga analis dapat ditempatkan pada proyek yang sama, dan boleh ada proyek yang kosong. Aturannya:\n- Proyek Dewi tidak selesai lebih lambat daripada proyek Eka.\n- Citra ditempatkan pada proyek yang sama dengan Ardi, atau sama dengan Eka, atau sama dengan keduanya.\n- Bagus ditempatkan pada proyek yang selesai tepat satu triwulan sebelum proyek Ardi.",
+      "stem": "Manakah di antara daftar berikut yang tidak mungkin menjadi tiga analis yang bekerja bersama pada satu proyek yang sama?",
+      "proof": "Langkah 1: Uji kelompok {Ardi, Dewi, Eka} bekerja bersama pada satu proyek (sudah mencapai batas maks 3 orang).\nLangkah 2: Citra wajib bersama Ardi atau Eka; karena keduanya berada di proyek yang sudah penuh berisi 3 orang, Citra tidak memiliki tempat yang sah.\nLangkah 3: Jadi kelompok {Ardi, Dewi, Eka} mustahil terjadi.",
+      "options": [
+        {
+          "text": "Bagus, Citra, dan Eka",
+          "isCorrect": false,
+          "reason": "Salah, ini mungkin terjadi pada TW II (TW I: Dewi; TW II: Bagus, Citra, Eka; TW III: Ardi)."
+        },
+        {
+          "text": "Bagus, Dewi, dan Eka",
+          "isCorrect": false,
+          "reason": "Salah, ini mungkin terjadi pada TW II (TW I: kosong; TW II: Bagus, Dewi, Eka; TW III: Ardi, Citra)."
+        },
+        {
+          "text": "Citra, Dewi, dan Eka",
+          "isCorrect": false,
+          "reason": "Salah, ini mungkin terjadi pada TW I (TW I: Citra, Dewi, Eka; TW II: Bagus; TW III: Ardi)."
+        },
+        {
+          "text": "Ardi, Dewi, dan Eka",
+          "isCorrect": true,
+          "reason": "Benar (mustahil). Jika Ardi, Dewi, dan Eka mengisi 3 slot pada satu proyek, Citra melanggar batas maksimal karena wajib bersama Ardi atau Eka."
+        },
+        {
+          "text": "Ardi, Citra, dan Dewi",
+          "isCorrect": false,
+          "reason": "Salah, ini mungkin terjadi pada TW II (TW I: Bagus; TW II: Ardi, Citra, Dewi; TW III: Eka)."
+        }
+      ]
+    },
+    {
+      "id": "ANL-30",
+      "batch": 15,
+      "scheme": "Kloning Sepola (SRC-ANL-06) — Pembagian 2 Komisi dengan Ketimpangan Kuantitas",
+      "premise": "Tujuh anggota dewan—J, K, L, M, R, T, dan W—dibagi ke dalam tepat satu dari dua komisi, yaitu Komisi I atau Komisi II, dengan aturan:\n- Jika W di Komisi I, maka J dan L keduanya harus di Komisi II.\n- Jika J di Komisi I, maka K dan L keduanya harus di Komisi II.\n- Jika M di Komisi II, maka L dan R keduanya harus di Komisi I.\n- Paling sedikit satu di antara R atau T harus berada di Komisi II.",
+      "stem": "Jika jumlah anggota di Komisi I lebih banyak daripada di Komisi II, pernyataan manakah yang mungkin benar?",
+      "proof": "Langkah 1: Total 7 anggota -> Komisi I minimal 4 orang, Komisi II maksimal 3 orang.\nLangkah 2: Jika W di Komisi I, maka J dan L di Komisi II (2 orang), ditambah T di Komisi II (3 orang), sedangkan K, M, R, W (4 orang) di Komisi I -> semua syarat terpenuhi.\nLangkah 3: Jadi W mungkin ditempatkan di Komisi I.",
+      "options": [
+        {
+          "text": "J ditempatkan di Komisi I.",
+          "isCorrect": false,
+          "reason": "Salah. Jika J di Komisi I, maka K, L, W, dan minimal satu dari R/T wajib di Komisi II (minimal 4 di Komisi II)."
+        },
+        {
+          "text": "M ditempatkan di Komisi II.",
+          "isCorrect": false,
+          "reason": "Salah. Jika M di Komisi II, maka L di Komisi I sehingga J dan W wajib di Komisi II, ditambah T di Komisi II (4 orang di Komisi II)."
+        },
+        {
+          "text": "W ditempatkan di Komisi I.",
+          "isCorrect": true,
+          "reason": "Benar. Susunan (Komisi I: K, M, R, W; Komisi II: J, L, T) memenuhi seluruh syarat dengan 4 orang di Komisi I dan 3 di Komisi II."
+        },
+        {
+          "text": "K ditempatkan di Komisi II.",
+          "isCorrect": false,
+          "reason": "Salah. Pada seluruh 4 susunan sah dengan Komisi I > Komisi II, K selalu di Komisi I."
+        },
+        {
+          "text": "R dan T keduanya ditempatkan di Komisi II.",
+          "isCorrect": false,
+          "reason": "Salah. Menempatkan R dan T bersama di Komisi II memaksa minimal 4 orang di Komisi II."
+        }
+      ]
+    },
+    {
+      "id": "ANL-31",
+      "batch": 15,
+      "scheme": "Kloning Sepola (SRC-ANL-11) — Jadwal 4 Hari dengan Dampak Slot Kosong Paksa",
+      "premise": "Sebuah festival budaya menggelar pertunjukan selama empat hari (Hari ke-1 hingga Hari ke-4). Enam sanggar—F, H, N, O, P, dan S—masing-masing tampil pada tepat satu hari, dan boleh ada hari tanpa pertunjukan:\n- Jumlah sanggar yang tampil pada Hari ke-3 lebih banyak daripada pada Hari ke-4.\n- F tampil lebih awal daripada P, dan P tampil lebih awal daripada H.\n- H dan O tampil pada hari yang berbeda.\n- Tepat satu di antara O atau S (tidak keduanya) tampil pada Hari ke-2.\n- N tidak tampil pada Hari ke-3.",
+      "stem": "Jika N dan P tampil pada hari yang sama, pernyataan manakah yang pasti benar?",
+      "proof": "Langkah 1: Karena F tampil lebih awal daripada P, dan P lebih awal daripada H, sedangkan N tidak tampil pada Hari ke-3, maka N dan P pasti tampil bersama pada Hari ke-2 (dan F pada Hari ke-1).\nLangkah 2: Karena F berada pada Hari ke-1, N dan P berada pada Hari ke-2, serta salah satu di antara O atau S wajib berada pada Hari ke-2, hanya tersisa paling banyak 2 sanggar yang dapat tampil pada Hari ke-3 (yaitu H dan satu sanggar tersisa dari O atau S).\nLangkah 3: Jika H tampil pada Hari ke-4, maka pada Hari ke-3 paling banyak hanya ada 1 sanggar (salah satu dari O atau S), sehingga jumlah Hari ke-3 tidak lebih banyak daripada Hari ke-4 (1 sanggar).\nLangkah 4: Oleh karena itu, H wajib tampil pada Hari ke-3 dan Hari ke-4 pasti kosong.",
+      "options": [
+        {
+          "text": "O tampil pada Hari ke-1.",
+          "isCorrect": false,
+          "reason": "Salah. O bisa tampil pada Hari ke-2 atau Hari ke-3."
+        },
+        {
+          "text": "H tampil pada Hari ke-4.",
+          "isCorrect": false,
+          "reason": "Salah. Jika H di Hari ke-4, Hari ke-3 maksimal hanya berisi 1 sanggar sehingga melanggar syarat Hari ke-3 > Hari ke-4."
+        },
+        {
+          "text": "O tampil pada Hari ke-2.",
+          "isCorrect": false,
+          "reason": "Salah. S yang bisa tampil pada Hari ke-2 sementara O di Hari ke-1."
+        },
+        {
+          "text": "Tidak ada satu pun sanggar yang tampil pada Hari ke-4.",
+          "isCorrect": true,
+          "reason": "Benar. Pada semua (3 dari 3) jadwal sah saat N dan P bersamaan, Hari ke-4 selalu kosong."
+        },
+        {
+          "text": "S tampil pada Hari ke-2.",
+          "isCorrect": false,
+          "reason": "Salah. O bisa tampil pada Hari ke-2 sementara S di Hari ke-1 atau ke-3."
+        }
+      ]
+    }
+  ]
+}

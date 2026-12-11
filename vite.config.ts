@@ -99,6 +99,9 @@ export default defineConfig({
           if (id.includes('src/data/bankSoal.json')) {
             return 'data-soal';
           }
+          if (id.includes('src/data/bankSoalAnalitis.json')) {
+            return 'data-soal-analitis';
+          }
         },
       },
     },

@@ -1,0 +1,427 @@
+{
+  "source_batch": "sampel_sumber_analitis_terverifikasi_batch_12_12soal",
+  "subtest": "Penalaran Analitis",
+  "total": 12,
+  "questions": [
+    {
+      "id": "SRC-ANL-01",
+      "batch": 12,
+      "scheme": "Sumber Terverifikasi (LSAT 2024 AR Q1) — Evaluasi Daftar Penugasan Lengkap",
+      "premise": "Lima peserta magang desain—Raka, Tika, Vino, Yuni, dan Zaki—masing-masing ditugaskan pada tepat satu dari tiga proyek yang jatuh tempo pada bulan September, Oktober, atau November. Paling banyak tiga peserta magang dapat ditugaskan pada satu proyek yang sama, dan boleh ada proyek tanpa peserta magang. Aturan penugasannya:\n- Yuni tidak ditugaskan pada proyek yang jatuh tempo lebih lambat daripada proyek Zaki.\n- Vino ditugaskan pada proyek yang sama dengan Raka, atau sama dengan Zaki, atau sama dengan keduanya.\n- Tika ditugaskan pada proyek yang jatuh tempo tepat satu bulan sebelum proyek Raka.",
+      "stem": "Manakah di antara daftar penugasan berikut yang memenuhi seluruh aturan?",
+      "proof": "Langkah 1: Uji setiap opsi terhadap 3 aturan utama: (1) Yuni <= Zaki, (2) Vino bersama Raka atau Zaki, (3) Tika tepat 1 bulan sebelum Raka, serta batas maks 3 orang/bulan.\nLangkah 2: Opsi benar (September: Tika, Yuni; Oktober: Raka; November: Vino, Zaki) memenuhi semua aturan: Yuni (Sep) <= Zaki (Nov), Vino bersama Zaki (Nov), dan Tika (Sep) tepat 1 bulan sebelum Raka (Okt).",
+      "options": [
+        {
+          "text": "September: Tika, Yuni; Oktober: Raka; November: Vino, Zaki",
+          "isCorrect": true,
+          "reason": "Benar. Memenuhi seluruh 3 aturan dan batas maksimal 3 orang per proyek."
+        },
+        {
+          "text": "September: Tika, Yuni; Oktober: Vino, Zaki; November: Raka",
+          "isCorrect": false,
+          "reason": "Salah. Tika di September dan Raka di November (selisih 2 bulan, bukan 1 bulan)."
+        },
+        {
+          "text": "September: Yuni, Zaki; Oktober: Tika, Vino; November: Raka",
+          "isCorrect": false,
+          "reason": "Salah. Vino di Oktober tidak bersama Raka (November) maupun Zaki (September)."
+        },
+        {
+          "text": "September: Tika; Oktober: Raka, Vino, Zaki; November: Yuni",
+          "isCorrect": false,
+          "reason": "Salah. Yuni di November lebih lambat daripada Zaki di Oktober."
+        },
+        {
+          "text": "September: Yuni, Zaki; Oktober: Raka, Tika, Vino; November: kosong",
+          "isCorrect": false,
+          "reason": "Salah. Tika dan Raka berada di bulan yang sama (Oktober), bukan Tika 1 bulan sebelum Raka."
+        }
+      ]
+    },
+    {
+      "id": "SRC-ANL-02",
+      "batch": 12,
+      "scheme": "Sumber Terverifikasi (LSAT 2024 AR Q3) — Penugasan Bersyarat (Isolasi Tunggal)",
+      "premise": "Lima peserta magang desain—Raka, Tika, Vino, Yuni, dan Zaki—masing-masing ditugaskan pada tepat satu dari tiga proyek yang jatuh tempo pada bulan September, Oktober, atau November. Paling banyak tiga peserta magang dapat ditugaskan pada satu proyek yang sama, dan boleh ada proyek tanpa peserta magang. Aturan penugasannya:\n- Yuni tidak ditugaskan pada proyek yang jatuh tempo lebih lambat daripada proyek Zaki.\n- Vino ditugaskan pada proyek yang sama dengan Raka, atau sama dengan Zaki, atau sama dengan keduanya.\n- Tika ditugaskan pada proyek yang jatuh tempo tepat satu bulan sebelum proyek Raka.",
+      "stem": "Jika Zaki tidak bekerja pada proyek yang sama dengan peserta lain mana pun, pernyataan manakah yang mungkin benar?",
+      "proof": "Langkah 1: Karena Zaki sendirian, Vino wajib bersama Raka, dan Yuni wajib lebih awal daripada Zaki (tidak boleh satu bulan dengan Zaki).\nLangkah 2: Jika Raka di November, maka Tika di Oktober dan Vino bersama Raka di November; Zaki tidak mungkin di September (sebab Yuni tak bisa lebih awal dari Sep), sehingga Zaki harus di Oktober (bentrok Tika) atau November (bentrok Raka)—mustahil.\nLangkah 3: Jadi Raka pasti di Oktober, Vino di Oktober, Tika di September, dan Zaki sendirian di November. Yuni bebas di September atau Oktober. Maka Yuni mungkin di Oktober.",
+      "options": [
+        {
+          "text": "Raka ditugaskan pada proyek bulan November.",
+          "isCorrect": false,
+          "reason": "Salah. Jika Raka di November, tidak ada bulan kosong yang sah untuk Zaki sendirian dengan Yuni < Zaki."
+        },
+        {
+          "text": "Vino ditugaskan pada proyek bulan September.",
+          "isCorrect": false,
+          "reason": "Salah. Vino wajib bersama Raka, sedangkan Raka tidak pernah bisa di September (Tika harus 1 bulan sebelumnya)."
+        },
+        {
+          "text": "Yuni ditugaskan pada proyek bulan Oktober.",
+          "isCorrect": true,
+          "reason": "Benar. Susunan (Sep: Tika; Okt: Raka, Vino, Yuni; Nov: Zaki) memenuhi semua syarat."
+        },
+        {
+          "text": "Tika ditugaskan pada proyek bulan Oktober.",
+          "isCorrect": false,
+          "reason": "Salah. Jika Tika di Oktober, maka Raka di November—tidak mungkin dilakukan."
+        },
+        {
+          "text": "Vino ditugaskan pada proyek bulan November.",
+          "isCorrect": false,
+          "reason": "Salah. Karena Zaki sendirian, Vino wajib bersama Raka yang harus berada di Oktober."
+        }
+      ]
+    },
+    {
+      "id": "SRC-ANL-03",
+      "batch": 12,
+      "scheme": "Sumber Terverifikasi (LSAT 2024 AR Q4) — Evaluasi Kombinasi Kelompok Mustahil",
+      "premise": "Lima peserta magang desain—Raka, Tika, Vino, Yuni, dan Zaki—masing-masing ditugaskan pada tepat satu dari tiga proyek yang jatuh tempo pada bulan September, Oktober, atau November. Paling banyak tiga peserta magang dapat ditugaskan pada satu proyek yang sama, dan boleh ada proyek tanpa peserta magang. Aturan penugasannya:\n- Yuni tidak ditugaskan pada proyek yang jatuh tempo lebih lambat daripada proyek Zaki.\n- Vino ditugaskan pada proyek yang sama dengan Raka, atau sama dengan Zaki, atau sama dengan keduanya.\n- Tika ditugaskan pada proyek yang jatuh tempo tepat satu bulan sebelum proyek Raka.",
+      "stem": "Manakah di antara daftar berikut yang tidak mungkin menjadi tiga peserta yang bekerja bersama pada satu proyek yang sama?",
+      "proof": "Langkah 1: Coba tempatkan Raka, Yuni, dan Zaki bersama di satu proyek (sudah mencapai batas maks 3 orang).\nLangkah 2: Menurut aturan ke-2, Vino wajib bekerja pada proyek yang sama dengan Raka atau Zaki. Karena Raka dan Zaki sama-sama berada di proyek yang sudah penuh berisi 3 orang (Raka, Yuni, Zaki), Vino tidak punya proyek yang sah.\nLangkah 3: Jadi kelompok {Raka, Yuni, Zaki} mustahil terjadi.",
+      "options": [
+        {
+          "text": "Tika, Yuni, dan Zaki",
+          "isCorrect": false,
+          "reason": "Salah, ini mungkin terjadi pada Oktober (Sep: kosong; Okt: Tika, Yuni, Zaki; Nov: Raka, Vino)."
+        },
+        {
+          "text": "Raka, Yuni, dan Zaki",
+          "isCorrect": true,
+          "reason": "Benar (mustahil). Jika Raka, Yuni, dan Zaki sudah mengisi 3 slot pada satu proyek, Vino melanggar batas maksimal karena wajib bersama Raka atau Zaki."
+        },
+        {
+          "text": "Tika, Vino, dan Zaki",
+          "isCorrect": false,
+          "reason": "Salah, ini mungkin terjadi pada Oktober (Sep: Yuni; Okt: Tika, Vino, Zaki; Nov: Raka)."
+        },
+        {
+          "text": "Vino, Yuni, dan Zaki",
+          "isCorrect": false,
+          "reason": "Salah, ini mungkin terjadi pada September (Sep: Vino, Yuni, Zaki; Okt: Tika; Nov: Raka)."
+        },
+        {
+          "text": "Raka, Vino, dan Yuni",
+          "isCorrect": false,
+          "reason": "Salah, ini mungkin terjadi pada Oktober (Sep: Tika; Okt: Raka, Vino, Yuni; Nov: Zaki)."
+        }
+      ]
+    },
+    {
+      "id": "SRC-ANL-04",
+      "batch": 12,
+      "scheme": "Sumber Terverifikasi (LSAT 2024 AR Q7) — Evaluasi Daftar Urutan Lengkap",
+      "premise": "Seorang kepala bidang menyusun agenda rapat untuk membahas enam proyek—Q, R, S, T, V, dan W—secara bergiliran satu per satu dari urutan ke-1 hingga ke-6:\n- Proyek R harus dibahas lebih awal daripada proyek V.\n- Proyek S harus dibahas tepat sebelum proyek T.\n- Urutan ke-4 harus diisi oleh proyek Q atau proyek R.\n- Proyek W harus dibahas pada urutan ke-1 atau urutan ke-6.",
+      "stem": "Manakah di antara daftar berikut yang mungkin menjadi urutan pembahasan proyek dari ke-1 hingga ke-6?",
+      "proof": "Langkah 1: Uji setiap opsi terhadap keempat syarat: R < V, blok (S, T), urutan ke-4 = Q/R, dan W di ke-1 atau ke-6.\nLangkah 2: Hanya urutan Q, S, T, R, V, W yang lolos keempat syarat sekaligus.",
+      "options": [
+        {
+          "text": "R, V, S, Q, T, W",
+          "isCorrect": false,
+          "reason": "Salah. S tidak berada tepat sebelum T karena diselingi Q."
+        },
+        {
+          "text": "R, V, S, T, Q, W",
+          "isCorrect": false,
+          "reason": "Salah. Urutan ke-4 diisi T, padahal wajib Q atau R."
+        },
+        {
+          "text": "R, S, T, Q, W, V",
+          "isCorrect": false,
+          "reason": "Salah. W berada di urutan ke-5, padahal W wajib di urutan ke-1 atau ke-6."
+        },
+        {
+          "text": "W, S, T, Q, V, R",
+          "isCorrect": false,
+          "reason": "Salah. V dibahas lebih awal daripada R, melanggar syarat R lebih awal daripada V."
+        },
+        {
+          "text": "Q, S, T, R, V, W",
+          "isCorrect": true,
+          "reason": "Benar. R (ke-4) < V (ke-5), S-T berurutan (ke-2, ke-3), ke-4 diisi R, dan W di ke-6."
+        }
+      ]
+    },
+    {
+      "id": "SRC-ANL-05",
+      "batch": 12,
+      "scheme": "Sumber Terverifikasi (LSAT 2024 AR Q13) — Evaluasi Daftar Pembagian 2 Ruang Lengkap",
+      "premise": "Tujuh koleksi seni baru—J, K, L, M, R, T, dan W—akan dipamerkan di sebuah museum. Setiap koleksi ditempatkan di tepat satu dari dua ruang, yaitu Ruang Utara atau Ruang Selatan, dengan aturan:\n- Jika W di Ruang Utara, maka J dan L keduanya harus di Ruang Selatan.\n- Jika J di Ruang Utara, maka K dan L keduanya harus di Ruang Selatan.\n- Jika M di Ruang Selatan, maka L dan R keduanya harus di Ruang Utara.\n- Paling sedikit satu di antara R atau T harus berada di Ruang Selatan.",
+      "stem": "Manakah di antara pembagian koleksi ke dalam dua ruang berikut yang memenuhi seluruh aturan?",
+      "proof": "Langkah 1: Uji setiap daftar terhadap keempat aturan kondisional.\nLangkah 2: Daftar (Utara: M, R, W; Selatan: J, K, L, T) memenuhi semua aturan: W di Utara diikuti J & L di Selatan; J di Selatan; M di Utara; dan T di Selatan memenuhi syarat minimal satu dari R/T di Selatan.",
+      "options": [
+        {
+          "text": "Utara: M, R, W | Selatan: J, K, L, T",
+          "isCorrect": true,
+          "reason": "Benar. Seluruh keempat aturan terpenuhi tanpa kontradiksi."
+        },
+        {
+          "text": "Utara: J, M, W | Selatan: K, L, R, T",
+          "isCorrect": false,
+          "reason": "Salah. W di Utara mewajibkan J di Selatan, tetapi J berada di Utara."
+        },
+        {
+          "text": "Utara: J, K, M | Selatan: L, R, T, W",
+          "isCorrect": false,
+          "reason": "Salah. J di Utara mewajibkan K di Selatan, tetapi K berada di Utara."
+        },
+        {
+          "text": "Utara: K, L | Selatan: J, M, R, T, W",
+          "isCorrect": false,
+          "reason": "Salah. M di Selatan mewajibkan R di Utara, tetapi R berada di Selatan."
+        },
+        {
+          "text": "Utara: J, M, R, T | Selatan: K, L, W",
+          "isCorrect": false,
+          "reason": "Salah. R dan T keduanya di Utara, melanggar syarat minimal satu di Selatan."
+        }
+      ]
+    },
+    {
+      "id": "SRC-ANL-06",
+      "batch": 12,
+      "scheme": "Sumber Terverifikasi (LSAT 2024 AR Q16) — Pengelompokan dengan Ketimpangan Kuantitas",
+      "premise": "Tujuh koleksi seni baru—J, K, L, M, R, T, dan W—akan dipamerkan di sebuah museum. Setiap koleksi ditempatkan di tepat satu dari dua ruang, yaitu Ruang Utara atau Ruang Selatan, dengan aturan:\n- Jika W di Ruang Utara, maka J dan L keduanya harus di Ruang Selatan.\n- Jika J di Ruang Utara, maka K dan L keduanya harus di Ruang Selatan.\n- Jika M di Ruang Selatan, maka L dan R keduanya harus di Ruang Utara.\n- Paling sedikit satu di antara R atau T harus berada di Ruang Selatan.",
+      "stem": "Jika jumlah koleksi di Ruang Utara lebih banyak daripada di Ruang Selatan, pernyataan manakah yang mungkin benar?",
+      "proof": "Langkah 1: Total koleksi = 7, sehingga Ruang Utara minimal berisi 4 koleksi dan Ruang Selatan maksimal 3 koleksi.\nLangkah 2: Uji apakah W bisa di Utara: jika W di Utara, maka J dan L di Selatan (2 koleksi di Selatan). Agar Selatan maksimal 3, tersisa 1 tempat di Selatan untuk R atau T (misalnya T di Selatan), sedangkan K, M, R, W (4 koleksi) berada di Utara -> SAH!\nLangkah 3: Sebaliknya J di Utara (memaksa K, L di Selatan + minimal 1 dari R/T, dan W juga dipaksa di Selatan -> 4 di Selatan, mustahil), K di Selatan, M di Selatan, maupun R&T sama-sama di Selatan semuanya memaksa Ruang Selatan >= 4.",
+      "options": [
+        {
+          "text": "R dan T keduanya ditempatkan di Ruang Selatan.",
+          "isCorrect": false,
+          "reason": "Salah. Jika R dan T keduanya di Selatan, ruang tersisa memaksa minimal 4 koleksi di Selatan."
+        },
+        {
+          "text": "K ditempatkan di Ruang Selatan.",
+          "isCorrect": false,
+          "reason": "Salah. Enumerasi menunjukkan pada semua 4 susunan sah dengan Utara > Selatan, K selalu di Utara."
+        },
+        {
+          "text": "M ditempatkan di Ruang Selatan.",
+          "isCorrect": false,
+          "reason": "Salah. Jika M di Selatan, L di Utara sehingga J dan W wajib di Selatan, ditambah T di Selatan (4 di Selatan)."
+        },
+        {
+          "text": "W ditempatkan di Ruang Utara.",
+          "isCorrect": true,
+          "reason": "Benar. Susunan (Utara: K, M, R, W; Selatan: J, L, T) memiliki 4 koleksi di Utara dan 3 di Selatan."
+        },
+        {
+          "text": "J ditempatkan di Ruang Utara.",
+          "isCorrect": false,
+          "reason": "Salah. Jika J di Utara, maka K, L, W dan minimal satu dari R/T wajib di Selatan (minimal 4 di Selatan)."
+        }
+      ]
+    },
+    {
+      "id": "SRC-ANL-07",
+      "batch": 12,
+      "scheme": "Sumber Terverifikasi (LSAT 2024 AR Q18) — Jadwal 4 Hari dengan Ketimpangan Jumlah",
+      "premise": "Sebuah pameran mobil klasik berlangsung selama empat hari, yaitu Hari ke-1 hingga Hari ke-4. Enam merek mobil—F, H, N, O, P, dan S—masing-masing ditampilkan pada tepat satu hari, dan boleh ada hari tanpa tampilan mobil. Jadwalnya mengikuti aturan:\n- Jumlah merek yang ditampilkan pada Hari ke-3 lebih banyak daripada pada Hari ke-4.\n- F ditampilkan lebih awal daripada P, dan P ditampilkan lebih awal daripada H.\n- H dan O ditampilkan pada hari yang berbeda.\n- Tepat satu di antara O atau S (tidak keduanya) ditampilkan pada Hari ke-2.\n- N tidak ditampilkan pada Hari ke-3.",
+      "stem": "Jika H dan S ditampilkan pada hari yang sama, pernyataan manakah yang mungkin benar?",
+      "proof": "Langkah 1: Karena F < P < H, maka H hanya bisa di Hari ke-3 atau ke-4.\nLangkah 2: Jika H dan S sama-sama di Hari ke-4, maka Hari ke-4 minimal berisi 2 mobil sehingga Hari ke-3 harus berisi minimal 3 mobil—mustahil karena N tidak boleh di ke-3, O tidak boleh sama dengan H, dan F < P < H.\nLangkah 3: Maka H dan S pasti bersama di Hari ke-3 (Hari ke-3 = 2 mobil), O di Hari ke-2 (syarat XOR Hari ke-2), P di Hari ke-2, F di Hari ke-1, dan N boleh di Hari ke-1, ke-2, atau ke-4. Jadi N mungkin di Hari ke-1.",
+      "options": [
+        {
+          "text": "H ditampilkan pada Hari ke-4.",
+          "isCorrect": false,
+          "reason": "Salah. Jika H dan S di Hari ke-4 (2 mobil), Hari ke-3 tidak mungkin memiliki >= 3 mobil."
+        },
+        {
+          "text": "N ditampilkan pada Hari ke-1.",
+          "isCorrect": true,
+          "reason": "Benar. Jadwal (H1: F, N; H2: O, P; H3: H, S; H4: kosong) memenuhi semua syarat."
+        },
+        {
+          "text": "F ditampilkan pada Hari ke-2.",
+          "isCorrect": false,
+          "reason": "Salah. Karena H di Hari ke-3 dan F < P < H, F wajib di Hari ke-1 dan P di Hari ke-2."
+        },
+        {
+          "text": "O ditampilkan pada Hari ke-3.",
+          "isCorrect": false,
+          "reason": "Salah. H berada di Hari ke-3, sedangkan H dan O wajib pada hari yang berbeda."
+        },
+        {
+          "text": "P ditampilkan pada Hari ke-3.",
+          "isCorrect": false,
+          "reason": "Salah. P harus lebih awal daripada H yang berada di Hari ke-3, sehingga P wajib di Hari ke-2."
+        }
+      ]
+    },
+    {
+      "id": "SRC-ANL-08",
+      "batch": 12,
+      "scheme": "Sumber Terverifikasi (LSAT 2024 AR Q19) — Optimasi Batas Maksimal Slot Hari",
+      "premise": "Sebuah pameran mobil klasik berlangsung selama empat hari, yaitu Hari ke-1 hingga Hari ke-4. Enam merek mobil—F, H, N, O, P, dan S—masing-masing ditampilkan pada tepat satu hari, dan boleh ada hari tanpa tampilan mobil. Jadwalnya mengikuti aturan:\n- Jumlah merek yang ditampilkan pada Hari ke-3 lebih banyak daripada pada Hari ke-4.\n- F ditampilkan lebih awal daripada P, dan P ditampilkan lebih awal daripada H.\n- H dan O ditampilkan pada hari yang berbeda.\n- Tepat satu di antara O atau S (tidak keduanya) ditampilkan pada Hari ke-2.\n- N tidak ditampilkan pada Hari ke-3.",
+      "stem": "Dari keenam merek mobil tersebut, paling banyak berapa merek yang dapat ditampilkan pada Hari ke-3?",
+      "proof": "Langkah 1: Periksa kandidat yang boleh di Hari ke-3: N dilarang di Hari ke-3; F tidak mungkin di Hari ke-3 (harus ada P dan H sesudahnya).\nLangkah 2: Dari 4 merek tersisa (P, H, O, S): (a) P dan H tidak boleh di hari yang sama (P < H), jadi maks 1 dari {P, H}; (b) O dan S tepat satu di Hari ke-2, jadi maks 1 dari {O, S} bisa di Hari ke-3.\nLangkah 3: Maka maksimal hanya 1 + 1 = 2 merek yang dapat ditampilkan pada Hari ke-3 (misalnya H dan S, atau P dan O).",
+      "options": [
+        {
+          "text": "1 merek",
+          "isCorrect": false,
+          "reason": "Salah. Dua merek masih bisa tampil pada Hari ke-3 (misalnya H dan S)."
+        },
+        {
+          "text": "4 merek",
+          "isCorrect": false,
+          "reason": "Salah. Secara matematis mustahil melebihi 2 merek pada Hari ke-3."
+        },
+        {
+          "text": "3 merek",
+          "isCorrect": false,
+          "reason": "Salah. N dan F tidak bisa di Hari ke-3, P tidak bisa bersama H, dan salah satu dari O/S wajib di Hari ke-2."
+        },
+        {
+          "text": "2 merek",
+          "isCorrect": true,
+          "reason": "Benar. Maksimal 1 dari pasangan {P, H} dan maksimal 1 dari pasangan {O, S} yang bisa menempati Hari ke-3, sehingga total maksimal 2 merek."
+        },
+        {
+          "text": "5 merek",
+          "isCorrect": false,
+          "reason": "Salah. Bahkan hanya 2 merek yang maksimal dapat ditempatkan pada Hari ke-3."
+        }
+      ]
+    },
+    {
+      "id": "SRC-ANL-09",
+      "batch": 12,
+      "scheme": "Sumber Terverifikasi (LSAT 2024 AR Q20) — Identifikasi Pasangan Mustahil Bersamaan",
+      "premise": "Sebuah pameran mobil klasik berlangsung selama empat hari, yaitu Hari ke-1 hingga Hari ke-4. Enam merek mobil—F, H, N, O, P, dan S—masing-masing ditampilkan pada tepat satu hari, dan boleh ada hari tanpa tampilan mobil. Jadwalnya mengikuti aturan:\n- Jumlah merek yang ditampilkan pada Hari ke-3 lebih banyak daripada pada Hari ke-4.\n- F ditampilkan lebih awal daripada P, dan P ditampilkan lebih awal daripada H.\n- H dan O ditampilkan pada hari yang berbeda.\n- Tepat satu di antara O atau S (tidak keduanya) ditampilkan pada Hari ke-2.\n- N tidak ditampilkan pada Hari ke-3.",
+      "stem": "Merek N tidak mungkin ditampilkan pada hari yang sama dengan merek ....",
+      "proof": "Langkah 1: Karena F < P < H, maka H hanya bisa di Hari ke-3 atau Hari ke-4.\nLangkah 2: N dilarang di Hari ke-3, sehingga satu-satunya hari di mana N dan H mungkin bersamaan hanyalah Hari ke-4.\nLangkah 3: Namun jika N dan H keduanya di Hari ke-4, maka Hari ke-4 berisi 2 mobil. Akibatnya Hari ke-3 wajib berisi minimal 3 mobil—padahal kapasitas maksimal Hari ke-3 hanyalah 2 mobil!\nLangkah 4: Jadi N tidak mungkin tampil pada hari yang sama dengan H.",
+      "options": [
+        {
+          "text": "F",
+          "isCorrect": false,
+          "reason": "Salah. N dapat bersama F di Hari ke-1."
+        },
+        {
+          "text": "P",
+          "isCorrect": false,
+          "reason": "Salah. N dapat bersama P di Hari ke-2."
+        },
+        {
+          "text": "H",
+          "isCorrect": true,
+          "reason": "Benar. N dilarang di Hari ke-3, dan jika N bersama H di Hari ke-4 (2 mobil), Hari ke-3 gagal melebihi Hari ke-4 karena maks Hari ke-3 hanya 2."
+        },
+        {
+          "text": "O",
+          "isCorrect": false,
+          "reason": "Salah. N dapat bersama O di Hari ke-2 (atau Hari ke-1)."
+        },
+        {
+          "text": "S",
+          "isCorrect": false,
+          "reason": "Salah. N dapat bersama S di Hari ke-2 (atau Hari ke-1)."
+        }
+      ]
+    },
+    {
+      "id": "SRC-ANL-10",
+      "batch": 12,
+      "scheme": "Sumber Terverifikasi (LSAT 2024 AR Q21) — Identifikasi Kandidat Slot Hari ke-4",
+      "premise": "Sebuah pameran mobil klasik berlangsung selama empat hari, yaitu Hari ke-1 hingga Hari ke-4. Enam merek mobil—F, H, N, O, P, dan S—masing-masing ditampilkan pada tepat satu hari, dan boleh ada hari tanpa tampilan mobil. Jadwalnya mengikuti aturan:\n- Jumlah merek yang ditampilkan pada Hari ke-3 lebih banyak daripada pada Hari ke-4.\n- F ditampilkan lebih awal daripada P, dan P ditampilkan lebih awal daripada H.\n- H dan O ditampilkan pada hari yang berbeda.\n- Tepat satu di antara O atau S (tidak keduanya) ditampilkan pada Hari ke-2.\n- N tidak ditampilkan pada Hari ke-3.",
+      "stem": "Manakah di antara merek berikut yang mungkin ditampilkan pada Hari ke-4?",
+      "proof": "Langkah 1: Karena kapasitas maksimal Hari ke-3 hanya 2 mobil dan jumlah Hari ke-3 > Hari ke-4, maka Hari ke-4 maksimal hanya berisi 1 mobil.\nLangkah 2: F dan P tidak mungkin di Hari ke-4 (karena F < P < H). Jika O atau S di Hari ke-4, maka salah satu dari {O, S} di Hari ke-2 dan yang lain di Hari ke-4, sehingga Hari ke-3 hanya bisa diisi maksimal 1 mobil (salah satu dari P atau H), padahal Hari ke-3 harus > Hari ke-4 (>= 2)—kontradiksi!\nLangkah 3: Jadi di antara lima opsi ini, hanya N yang mungkin di Hari ke-4 (misalnya H1: F; H2: O, P; H3: H, S; H4: N).",
+      "options": [
+        {
+          "text": "N",
+          "isCorrect": true,
+          "reason": "Benar. Jadwal (H1: F; H2: O, P; H3: H, S; H4: N) sah dengan Hari ke-3 (2 mobil) > Hari ke-4 (1 mobil)."
+        },
+        {
+          "text": "P",
+          "isCorrect": false,
+          "reason": "Salah. P harus lebih awal daripada H sehingga tidak mungkin di Hari ke-4."
+        },
+        {
+          "text": "S",
+          "isCorrect": false,
+          "reason": "Salah. Jika S di Hari ke-4, maka O wajib di Hari ke-2 sehingga Hari ke-3 maksimal hanya 1 mobil (melanggar syarat Hari ke-3 > Hari ke-4)."
+        },
+        {
+          "text": "F",
+          "isCorrect": false,
+          "reason": "Salah. F harus lebih awal daripada P dan H sehingga tidak mungkin di Hari ke-4."
+        },
+        {
+          "text": "O",
+          "isCorrect": false,
+          "reason": "Salah. Jika O di Hari ke-4, maka S wajib di Hari ke-2 sehingga Hari ke-3 hanya bisa menampung 1 mobil (tidak lebih banyak dari Hari ke-4)."
+        }
+      ]
+    },
+    {
+      "id": "SRC-ANL-11",
+      "batch": 12,
+      "scheme": "Sumber Terverifikasi (LSAT 2024 AR Q22) — Dampak Slot Kosong Paksa",
+      "premise": "Sebuah pameran mobil klasik berlangsung selama empat hari, yaitu Hari ke-1 hingga Hari ke-4. Enam merek mobil—F, H, N, O, P, dan S—masing-masing ditampilkan pada tepat satu hari, dan boleh ada hari tanpa tampilan mobil. Jadwalnya mengikuti aturan:\n- Jumlah merek yang ditampilkan pada Hari ke-3 lebih banyak daripada pada Hari ke-4.\n- F ditampilkan lebih awal daripada P, dan P ditampilkan lebih awal daripada H.\n- H dan O ditampilkan pada hari yang berbeda.\n- Tepat satu di antara O atau S (tidak keduanya) ditampilkan pada Hari ke-2.\n- N tidak ditampilkan pada Hari ke-3.",
+      "stem": "Jika N dan P ditampilkan pada hari yang sama, pernyataan manakah yang pasti benar?",
+      "proof": "Langkah 1: Karena F < P < H, P hanya bisa di Hari ke-2 atau ke-3. Karena N dilarang di Hari ke-3 dan N bersama P, maka N dan P keduanya pasti di Hari ke-2 (dan F pasti di Hari ke-1).\nLangkah 2: Karena N sudah di Hari ke-2, satu-satunya kandidat Hari ke-4 yang tersisa hanyalah H (sebab O dan S tidak pernah bisa di Hari ke-4).\nLangkah 3: Namun jika H di Hari ke-4, maka di Hari ke-3 tidak ada P maupun H (P di ke-2, H di ke-4), sehingga Hari ke-3 maksimal hanya berisi 1 mobil (salah satu dari O atau S)—tidak bisa melebihi Hari ke-4 (1 mobil).\nLangkah 4: Akibatnya H wajib di Hari ke-3 dan Hari ke-4 pasti kosong (tidak ada merek yang ditampilkan pada Hari ke-4).",
+      "options": [
+        {
+          "text": "O ditampilkan pada Hari ke-2.",
+          "isCorrect": false,
+          "reason": "Salah. S yang bisa berada di Hari ke-2 sementara O di Hari ke-1."
+        },
+        {
+          "text": "S ditampilkan pada Hari ke-2.",
+          "isCorrect": false,
+          "reason": "Salah. O bisa berada di Hari ke-2 sementara S di Hari ke-1 atau ke-3."
+        },
+        {
+          "text": "O ditampilkan pada Hari ke-1.",
+          "isCorrect": false,
+          "reason": "Salah. O bisa berada di Hari ke-2 atau Hari ke-3."
+        },
+        {
+          "text": "H ditampilkan pada Hari ke-4.",
+          "isCorrect": false,
+          "reason": "Salah. Jika H di Hari ke-4, Hari ke-3 maksimal hanya berisi 1 mobil sehingga melanggar syarat Hari ke-3 > Hari ke-4."
+        },
+        {
+          "text": "Tidak ada satu pun merek yang ditampilkan pada Hari ke-4.",
+          "isCorrect": true,
+          "reason": "Benar. Pada semua (3 dari 3) jadwal sah saat N dan P bersamaan, Hari ke-4 selalu kosong."
+        }
+      ]
+    },
+    {
+      "id": "SRC-ANL-12",
+      "batch": 12,
+      "scheme": "Sumber Terverifikasi (LSAT 2024 AR Q23) — Substitusi Aturan Ekuivalen",
+      "premise": "Sebuah pameran mobil klasik berlangsung selama empat hari, yaitu Hari ke-1 hingga Hari ke-4. Enam merek mobil—F, H, N, O, P, dan S—masing-masing ditampilkan pada tepat satu hari, dan boleh ada hari tanpa tampilan mobil. Jadwalnya mengikuti aturan:\n- Jumlah merek yang ditampilkan pada Hari ke-3 lebih banyak daripada pada Hari ke-4.\n- F ditampilkan lebih awal daripada P, dan P ditampilkan lebih awal daripada H.\n- H dan O ditampilkan pada hari yang berbeda.\n- Tepat satu di antara O atau S (tidak keduanya) ditampilkan pada Hari ke-2.\n- N tidak ditampilkan pada Hari ke-3.",
+      "stem": "Aturan manakah berikut ini yang, jika menggantikan aturan 'H dan O ditampilkan pada hari yang berbeda', akan menghasilkan himpunan jadwal sah yang persis sama?",
+      "proof": "Langkah 1: Periksa di hari mana saja H dan O berpotensi bentrok tanpa aturan 'H != O'. Karena F < P < H, H hanya bisa di Hari ke-3 atau ke-4. Sedangkan O tidak pernah bisa di Hari ke-4 (dari aturan lain).\nLangkah 2: Jadi satu-satunya hari di mana H dan O mungkin bentrok hanyalah Hari ke-3!\nLangkah 3: Aturan 'Jika O ditampilkan pada Hari ke-3, maka H ditampilkan pada Hari ke-4' secara persis melarang H dan O bertemu di Hari ke-3 tanpa mengubah kemungkinan sah lainnya. Uji komputasional memastikan himpunan 15 jadwal sahnya 100% identik.",
+      "options": [
+        {
+          "text": "Jika O ditampilkan pada Hari ke-2, maka S ditampilkan pada Hari ke-3.",
+          "isCorrect": false,
+          "reason": "Salah. Melarang S di Hari ke-1 saat O di Hari ke-2 dan tetap membiarkan H dan O bertemu di Hari ke-3."
+        },
+        {
+          "text": "Jika S ditampilkan pada Hari ke-3, maka H ditampilkan pada Hari ke-3.",
+          "isCorrect": false,
+          "reason": "Salah. Membuang jadwal sah di mana S di Hari ke-3 dan H di Hari ke-4, serta gagal melarang H dan O bersama di Hari ke-3."
+        },
+        {
+          "text": "Jika O ditampilkan pada Hari ke-3, maka H ditampilkan pada Hari ke-4.",
+          "isCorrect": true,
+          "reason": "Benar. Menghasilkan tepat 15 jadwal sah yang 100% identik dengan himpunan jadwal asli."
+        },
+        {
+          "text": "Jika P ditampilkan pada Hari ke-3, maka H ditampilkan pada Hari ke-4.",
+          "isCorrect": false,
+          "reason": "Salah. Aturan ini sudah otomatis benar dari P < H sehingga tidak menggantikan efek larangan H != O."
+        },
+        {
+          "text": "Jika H ditampilkan pada Hari ke-4, maka S ditampilkan pada Hari ke-3.",
+          "isCorrect": false,
+          "reason": "Salah. Tidak mencegah H dan O bertemu di Hari ke-3 dan justru membuang jadwal sah tertentu."
+        }
+      ]
+    }
+  ]
+}
