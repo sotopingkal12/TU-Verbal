@@ -4,19 +4,6 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
-const STATIC_BUNDLE_FILES = new Set([
-  'app.js',
-  'app.css',
-  'vendor.js',
-  'vendor-auth.js',
-  'vendor-firestore.js',
-  'vendor-firebase-core.js',
-  'data-modules.js',
-  'data-modules-induktif.js',
-  'data-modules-analitis.js',
-  'data-soal.js',
-]);
-
 function githubPagesStaticSync(): Plugin {
   return {
     name: 'github-pages-static-sync',
@@ -36,23 +23,30 @@ function githubPagesStaticSync(): Plugin {
       const rootDir = process.cwd();
       const distApp = path.resolve(rootDir, 'dist/app.html');
       const distIndex = path.resolve(rootDir, 'dist/index.html');
+      const rootIndex = path.resolve(rootDir, 'index.html');
       const distAssets = path.resolve(rootDir, 'dist/assets');
       const rootAssets = path.resolve(rootDir, 'assets');
 
       if (fs.existsSync(distApp)) {
         const html = fs.readFileSync(distApp, 'utf8');
         fs.writeFileSync(distIndex, html, 'utf8');
+        fs.writeFileSync(rootIndex, html, 'utf8');
         fs.unlinkSync(distApp);
       }
 
       if (fs.existsSync(distAssets)) {
         fs.mkdirSync(rootAssets, { recursive: true });
+        // Remove stale JS/CSS bundles in root assets/ so GitHub Pages never retains old builds
+        for (const existing of fs.readdirSync(rootAssets)) {
+          const existingPath = path.join(rootAssets, existing);
+          if (fs.statSync(existingPath).isFile() && /\.(js|css)$/.test(existing)) {
+            fs.unlinkSync(existingPath);
+          }
+        }
         for (const entry of fs.readdirSync(distAssets)) {
-          if (STATIC_BUNDLE_FILES.has(entry)) {
-            fs.copyFileSync(
-              path.join(distAssets, entry),
-              path.join(rootAssets, entry)
-            );
+          const srcPath = path.join(distAssets, entry);
+          if (fs.statSync(srcPath).isFile() && /\.(js|css)$/.test(entry)) {
+            fs.copyFileSync(srcPath, path.join(rootAssets, entry));
           }
         }
       }
@@ -71,14 +65,14 @@ export default defineConfig({
     rollupOptions: {
       input: path.resolve(process.cwd(), 'app.html'),
       output: {
-        entryFileNames: 'assets/app.js',
-        chunkFileNames: 'assets/[name].js',
+        entryFileNames: 'assets/app-[hash].js',
+        chunkFileNames: 'assets/[name]-[hash].js',
         assetFileNames: (assetInfo) => {
           const name = assetInfo.names?.[0] ?? assetInfo.name ?? '';
           if (name.endsWith('.css')) {
-            return 'assets/app.css';
+            return 'assets/app-[hash].css';
           }
-          return 'assets/[name][extname]';
+          return 'assets/[name]-[hash][extname]';
         },
         manualChunks(id) {
           if (id.includes('@firebase/firestore') || id.includes('firebase/firestore')) {

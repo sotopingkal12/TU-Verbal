@@ -1,4 +1,4 @@
-import{o as Ri}from"./vendor.js";/**
+import{o as Ri}from"./vendor-BAxYDV_0.js";/**
  * @license
  * Copyright 2025 Google LLC
  *
