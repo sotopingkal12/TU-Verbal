@@ -354,7 +354,9 @@ export function buildAssessmentMarkdown(
   exportedAtIso: string = new Date().toISOString()
 ): string {
   const bankById = new Map(bank.map((q) => [q.id, q]));
-  const coreDone = doneModules.filter((id) => id < 7).length;
+  const coreModuleIds = new Set(modules.filter((m) => !m.isReference).map((m) => m.id));
+  const totalCore = coreModuleIds.size || 7;
+  const coreDone = doneModules.filter((id) => coreModuleIds.has(id)).length;
 
   const lines: string[] = [
     '# Laporan Penilaian & Pola Kesalahan — Logika TIU CPNS 2026',
@@ -363,7 +365,7 @@ export function buildAssessmentMarkdown(
     `- **Target Formasi**: ${profile.targetFormation || '-'}`,
     `- **Target Skor TIU**: ${profile.targetScore} (Target harian: ${profile.dailyGoal} soal/hari)`,
     `- **Tanggal Ekspor**: ${formatDateId(exportedAtIso)}`,
-    `- **Progres Modul Inti**: ${coreDone}/7 modul selesai`,
+    `- **Progres Modul Inti**: ${coreDone}/${totalCore} modul selesai`,
     '',
     '## 1. Ringkasan Performa Keseluruhan',
     '',

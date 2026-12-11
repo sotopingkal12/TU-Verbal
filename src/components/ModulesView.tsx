@@ -5,16 +5,23 @@ import {
   BookMarked,
   Check,
   CheckCircle2,
+  ChevronDown,
+  ChevronRight,
   Circle,
   FlaskConical,
+  Layers,
+  ListTree,
   Search,
   Shuffle,
   X,
 } from 'lucide-react';
-import type { LabId, ModuleItem } from '../types';
+import type { CurriculumSectionId, LabId, ModuleItem } from '../types';
 import {
-  CORE_MODULE_COUNT,
+  CURRICULUM_SECTIONS,
+  countSectionProgress,
   estimateReadMinutes,
+  getModuleSection,
+  getSectionModules,
   searchModules,
 } from '../utils/logicEngine';
 
@@ -42,62 +49,229 @@ export function ModulesView({
   onJumpToQuiz,
 }: ModulesViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
-
-  const activeModule = modules[activeModuleIdx] ?? modules[0];
-  const isDone = doneModules.includes(activeModule.id);
-  const doneCoreCount = useMemo(
-    () => doneModules.filter((id) => id < CORE_MODULE_COUNT).length,
-    [doneModules]
+  const [tocOpen, setTocOpen] = useState(true);
+  const [lastBySection, setLastBySection] = useState<Partial<Record<CurriculumSectionId, number>>>(
+    {}
   );
-  const progressPct = Math.round((doneCoreCount / CORE_MODULE_COUNT) * 100);
+
+  const activeModule = useMemo(
+    () => modules.find((m) => m.id === activeModuleIdx) ?? modules[0],
+    [modules, activeModuleIdx]
+  );
+
+  const activeSection: CurriculumSectionId = getModuleSection(activeModule);
+  const activeSectionMeta = useMemo(
+    () => CURRICULUM_SECTIONS.find((s) => s.id === activeSection) ?? CURRICULUM_SECTIONS[0],
+    [activeSection]
+  );
+
+  const sectionModules = useMemo(
+    () => getSectionModules(modules, activeSection),
+    [modules, activeSection]
+  );
+
+  const sectionProgressMap = useMemo(() => {
+    return {
+      deduktif: countSectionProgress(modules, doneModules, 'deduktif'),
+      'induktif-analitis': countSectionProgress(modules, doneModules, 'induktif-analitis'),
+    };
+  }, [modules, doneModules]);
+
+  const activeProgress = sectionProgressMap[activeSection];
+  const isDone = doneModules.includes(activeModule.id);
+
   const readMinutes = useMemo(
     () => estimateReadMinutes(activeModule.searchText),
     [activeModule.searchText]
   );
 
-  const searchHits = useMemo(
-    () => searchModules(modules, searchQuery),
-    [modules, searchQuery]
+  const positionInSection = useMemo(() => {
+    const coreOnly = sectionModules.filter((m) => !m.isReference);
+    const idx = coreOnly.findIndex((m) => m.id === activeModule.id);
+    return { index: idx, total: coreOnly.length };
+  }, [sectionModules, activeModule.id]);
+
+  const activePosInSectionList = useMemo(
+    () => sectionModules.findIndex((m) => m.id === activeModule.id),
+    [sectionModules, activeModule.id]
   );
 
-  const coreHits = searchHits.filter((h) => !h.module.isReference);
-  const refHits = searchHits.filter((h) => h.module.isReference);
+  const prevInSection =
+    activePosInSectionList > 0 ? sectionModules[activePosInSectionList - 1] : null;
+  const nextInSection =
+    activePosInSectionList >= 0 && activePosInSectionList < sectionModules.length - 1
+      ? sectionModules[activePosInSectionList + 1]
+      : null;
 
-  const handleSelect = (idx: number) => {
-    onSelectModule(idx);
+  const isSearching = searchQuery.trim().length > 0;
+
+  const searchHits = useMemo(
+    () => (isSearching ? searchModules(modules, searchQuery) : []),
+    [modules, searchQuery, isSearching]
+  );
+
+  const searchHitsBySection = useMemo(() => {
+    return {
+      deduktif: searchHits.filter((h) => getModuleSection(h.module) === 'deduktif'),
+      'induktif-analitis': searchHits.filter(
+        (h) => getModuleSection(h.module) === 'induktif-analitis'
+      ),
+    };
+  }, [searchHits]);
+
+  // Group active sub-section's core modules by subGroup (for Sub-Bagian 2) or flat list (Sub-Bagian 1)
+  const groupedSectionCore = useMemo(() => {
+    const core = sectionModules.filter((m) => !m.isReference);
+    const groups: { label: string; items: ModuleItem[] }[] = [];
+    for (const mod of core) {
+      const grp = mod.subGroup ?? '7 Modul Pembelajaran';
+      const existing = groups.find((g) => g.label === grp);
+      if (existing) existing.items.push(mod);
+      else groups.push({ label: grp, items: [mod] });
+    }
+    return groups;
+  }, [sectionModules]);
+
+  const sectionRefs = useMemo(
+    () => sectionModules.filter((m) => m.isReference),
+    [sectionModules]
+  );
+
+  const handleSelect = (modId: number) => {
+    const targetMod = modules.find((m) => m.id === modId);
+    if (targetMod) {
+      const sec = getModuleSection(targetMod);
+      setLastBySection((prev) => ({ ...prev, [sec]: modId }));
+    }
+    onSelectModule(modId);
     onCloseMobileDrawer();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleSwitchSection = (targetSection: CurriculumSectionId) => {
+    if (targetSection === activeSection) return;
+    setLastBySection((prev) => ({ ...prev, [activeSection]: activeModule.id }));
+    const targetList = getSectionModules(modules, targetSection);
+    if (targetList.length === 0) return;
+    const remembered = lastBySection[targetSection];
+    const targetMod =
+      (remembered !== undefined ? targetList.find((m) => m.id === remembered) : undefined) ??
+      targetList[0];
+    onSelectModule(targetMod.id);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const renderModuleRow = (mod: ModuleItem, snippet: string | null = null) => {
+    const isActive = mod.id === activeModule.id;
+    const modDone = doneModules.includes(mod.id);
+    if (mod.isReference) {
+      return (
+        <button
+          key={mod.id}
+          type="button"
+          onClick={() => handleSelect(mod.id)}
+          className={`flex w-full items-start gap-2.5 rounded-lg px-2 py-2 text-left transition-colors cursor-pointer ${
+            isActive
+              ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
+              : 'text-[var(--ink)] hover:bg-[var(--surface-subtle)]'
+          }`}
+        >
+          <BookMarked className="mt-0.5 h-4 w-4 shrink-0 opacity-80" aria-hidden="true" />
+          <div className="min-w-0 flex-1">
+            <div className="text-sm font-medium leading-snug">{mod.shortTitle}</div>
+            {snippet && (
+              <p className="mt-1 line-clamp-2 text-xs text-[var(--ink-muted)]">{snippet}</p>
+            )}
+          </div>
+        </button>
+      );
+    }
+
+    return (
+      <div
+        key={mod.id}
+        className={`group flex items-start gap-2 rounded-lg px-2 py-2 transition-colors ${
+          isActive
+            ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
+            : 'text-[var(--ink-muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]'
+        }`}
+      >
+        <button
+          type="button"
+          onClick={() => onToggleDone(mod.id)}
+          aria-label={
+            modDone
+              ? `Batalkan tanda selesai untuk ${mod.shortTitle}`
+              : `Tandai selesai ${mod.shortTitle}`
+          }
+          aria-pressed={modDone}
+          className="mt-0.5 shrink-0 rounded text-[var(--ink-muted)] hover:text-[var(--valid)] cursor-pointer"
+        >
+          {modDone ? (
+            <CheckCircle2 className="h-4 w-4 text-[var(--valid)]" aria-hidden="true" />
+          ) : (
+            <Circle className="h-4 w-4 opacity-60" aria-hidden="true" />
+          )}
+        </button>
+        <button
+          type="button"
+          onClick={() => handleSelect(mod.id)}
+          className="flex-1 min-w-0 text-left cursor-pointer"
+        >
+          {mod.unitCode && (
+            <div className="text-[11px] font-medium text-[var(--ink-muted)] tabular-nums">
+              {mod.unitCode}
+            </div>
+          )}
+          <div
+            className={`text-sm leading-snug ${
+              isActive ? 'font-semibold text-[var(--accent)]' : 'font-medium text-[var(--ink)]'
+            }`}
+          >
+            {mod.unitCode ? mod.shortTitle.replace(/^Unit \d+\s*·\s*/, '') : mod.shortTitle}
+          </div>
+          {snippet && (
+            <p className="mt-1 line-clamp-2 text-xs text-[var(--ink-muted)] leading-relaxed">
+              {snippet}
+            </p>
+          )}
+        </button>
+      </div>
+    );
+  };
+
   const sidebarContent = (
     <div className="flex flex-col gap-4">
-      {/* Progress Summary */}
+      {/* Active Sub-Section Progress Summary */}
       <div className="pb-4 border-b border-[var(--border-hairline)]">
-        <div className="flex items-baseline justify-between text-xs font-medium text-[var(--ink-muted)] mb-2">
-          <span>Progres Kurikulum Inti</span>
-          <span className="font-mono font-semibold text-[var(--ink)] tabular-nums">
-            {doneCoreCount}/{CORE_MODULE_COUNT} ({progressPct}%)
+        <div className="text-[11px] font-semibold text-[var(--accent)] mb-0.5">
+          {activeSectionMeta.code}
+        </div>
+        <div className="flex items-baseline justify-between gap-2 text-xs font-medium text-[var(--ink-muted)] mb-2">
+          <span className="truncate">{activeSectionMeta.shortLabel}</span>
+          <span className="font-mono font-semibold text-[var(--ink)] tabular-nums shrink-0">
+            {activeProgress.done}/{activeProgress.total} ({activeProgress.pct}%)
           </span>
         </div>
         <div
           className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--surface-subtle)]"
           role="progressbar"
-          aria-valuenow={progressPct}
+          aria-valuenow={activeProgress.pct}
           aria-valuemin={0}
           aria-valuemax={100}
-          aria-label="Progres penyelesaian 7 modul inti"
+          aria-label={`Progres penyelesaian ${activeSectionMeta.title}`}
         >
           <div
             className="h-full rounded-full bg-[var(--valid)] transition-[width] duration-200"
-            style={{ width: `${progressPct}%` }}
+            style={{ width: `${activeProgress.pct}%` }}
           />
         </div>
       </div>
 
-      {/* Search Input */}
+      {/* Global Search Input Across Both Sub-Sections */}
       <div>
         <label htmlFor="module-search" className="sr-only">
-          Cari istilah di seluruh modul
+          Cari istilah di seluruh sub-bagian kurikulum
         </label>
         <div className="relative">
           <Search
@@ -109,7 +283,7 @@ export function ModulesView({
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Cari istilah (Bayes, Venn, De Morgan)..."
+            placeholder="Cari istilah materi..."
             className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--canvas)] py-2 pl-9 pr-8 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:outline-none"
           />
           {searchQuery && (
@@ -123,114 +297,68 @@ export function ModulesView({
             </button>
           )}
         </div>
-        {searchQuery.trim() && (
+        {isSearching && (
           <p className="mt-2 text-xs text-[var(--ink-muted)] tabular-nums">
             {searchHits.length > 0
-              ? `Ditemukan di ${searchHits.length} bagian materi`
+              ? `Ditemukan di ${searchHits.length} materi lintas sub-bagian`
               : 'Tidak ada istilah yang cocok.'}
           </p>
         )}
       </div>
 
-      {/* Core Modules List */}
-      <nav aria-label="Daftar Modul Kurikulum" className="flex flex-col gap-1">
-        <div className="px-2 pb-1 text-xs font-semibold text-[var(--ink-muted)]">
-          7 Modul Pembelajaran
-        </div>
-        {coreHits.length === 0 && (
-          <p className="px-2 py-2 text-xs text-[var(--ink-muted)]">
-            Tidak ada modul inti yang cocok.
-          </p>
-        )}
-        {coreHits.map(({ module: mod, snippet }) => {
-          const isActive = mod.id === activeModule.id;
-          const modDone = doneModules.includes(mod.id);
-          return (
-            <div
-              key={mod.id}
-              className={`group flex items-start gap-2 rounded-lg px-2 py-2 transition-colors ${
-                isActive
-                  ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
-                  : 'text-[var(--ink-muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]'
-              }`}
-            >
-              <button
-                type="button"
-                onClick={() => onToggleDone(mod.id)}
-                aria-label={
-                  modDone
-                    ? `Batalkan tanda selesai untuk ${mod.shortTitle}`
-                    : `Tandai selesai ${mod.shortTitle}`
-                }
-                aria-pressed={modDone}
-                className="mt-0.5 shrink-0 rounded text-[var(--ink-muted)] hover:text-[var(--valid)] cursor-pointer"
-              >
-                {modDone ? (
-                  <CheckCircle2 className="h-4 w-4 text-[var(--valid)]" aria-hidden="true" />
-                ) : (
-                  <Circle className="h-4 w-4 opacity-60" aria-hidden="true" />
-                )}
-              </button>
-              <button
-                type="button"
-                onClick={() => handleSelect(mod.id)}
-                className="flex-1 text-left cursor-pointer"
-              >
-                <div
-                  className={`text-sm leading-snug ${
-                    isActive ? 'font-semibold text-[var(--accent)]' : 'font-medium text-[var(--ink)]'
-                  }`}
-                >
-                  {mod.shortTitle}
-                </div>
-                {snippet && (
-                  <p className="mt-1 line-clamp-2 text-xs text-[var(--ink-muted)] leading-relaxed">
-                    {snippet}
-                  </p>
-                )}
-              </button>
-            </div>
-          );
-        })}
-
-        {/* Reference Section (Glosarium) */}
-        {refHits.length > 0 && (
-          <div className="mt-3 pt-3 border-t border-[var(--border-hairline)]">
-            <div className="px-2 pb-1 text-xs font-semibold text-[var(--ink-muted)]">
-              Referensi Cepat
-            </div>
-            {refHits.map(({ module: mod, snippet }) => {
-              const isActive = mod.id === activeModule.id;
+      {/* Sidebar Navigation Tree: Strictly Isolated to Active Sub-Section (or Grouped Search Hits) */}
+      <nav aria-label="Daftar Modul Kurikulum" className="flex flex-col gap-3">
+        {isSearching ? (
+          searchHits.length === 0 ? (
+            <p className="px-2 py-2 text-xs text-[var(--ink-muted)]">
+              Coba kata kunci lain seperti silogisme, generalisasi, analogi, atau kontraposisi.
+            </p>
+          ) : (
+            CURRICULUM_SECTIONS.map((sec) => {
+              const hits = searchHitsBySection[sec.id];
+              if (hits.length === 0) return null;
               return (
-                <button
-                  key={mod.id}
-                  type="button"
-                  onClick={() => handleSelect(mod.id)}
-                  className={`flex w-full items-start gap-2.5 rounded-lg px-2 py-2 text-left transition-colors cursor-pointer ${
-                    isActive
-                      ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
-                      : 'text-[var(--ink)] hover:bg-[var(--surface-subtle)]'
-                  }`}
-                >
-                  <BookMarked className="mt-0.5 h-4 w-4 shrink-0 opacity-80" aria-hidden="true" />
-                  <div className="min-w-0 flex-1">
-                    <div className="text-sm font-medium leading-snug">
-                      {mod.shortTitle}
-                    </div>
-                    {snippet && (
-                      <p className="mt-1 line-clamp-2 text-xs text-[var(--ink-muted)]">
-                        {snippet}
-                      </p>
-                    )}
+                <div key={sec.id} className="flex flex-col gap-1">
+                  <div className="px-2 pb-1 text-xs font-semibold text-[var(--ink-muted)]">
+                    {sec.code} · {sec.shortLabel} ({hits.length})
                   </div>
-                </button>
+                  {hits.map(({ module: mod, snippet }) => renderModuleRow(mod, snippet))}
+                </div>
               );
-            })}
-          </div>
+            })
+          )
+        ) : (
+          <>
+            {groupedSectionCore.map((group, grpIdx) => (
+              <div
+                key={group.label}
+                className={`flex flex-col gap-1 ${
+                  grpIdx > 0 ? 'pt-3 border-t border-[var(--border-hairline)]' : ''
+                }`}
+              >
+                <div className="px-2 pb-1 text-xs font-semibold text-[var(--ink-muted)]">
+                  {group.label}
+                </div>
+                {group.items.map((mod) => renderModuleRow(mod))}
+              </div>
+            ))}
+
+            {sectionRefs.length > 0 && (
+              <div className="pt-3 border-t border-[var(--border-hairline)] flex flex-col gap-1">
+                <div className="px-2 pb-1 text-xs font-semibold text-[var(--ink-muted)]">
+                  Referensi Cepat
+                </div>
+                {sectionRefs.map((mod) => renderModuleRow(mod))}
+              </div>
+            )}
+          </>
         )}
       </nav>
     </div>
   );
+
+  const otherSection =
+    activeSection === 'deduktif' ? CURRICULUM_SECTIONS[1] : CURRICULUM_SECTIONS[0];
 
   return (
     <div className="mx-auto max-w-[1360px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
@@ -260,14 +388,129 @@ export function ModulesView({
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
+
+            {/* Mobile Sub-Section Switcher Inside Drawer */}
+            <div
+              role="tablist"
+              aria-label="Pilih Sub-Bagian Kurikulum"
+              className="mb-4 grid grid-cols-2 gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--canvas)] p-1"
+            >
+              {CURRICULUM_SECTIONS.map((sec) => {
+                const selected = sec.id === activeSection;
+                return (
+                  <button
+                    key={sec.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    onClick={() => handleSwitchSection(sec.id)}
+                    className={`rounded-md px-2 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                      selected
+                        ? 'bg-[var(--surface)] text-[var(--accent)] border border-[var(--border-hairline)]'
+                        : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
+                    }`}
+                  >
+                    {sec.code}
+                  </button>
+                );
+              })}
+            </div>
+
             {sidebarContent}
           </div>
         </div>
       )}
 
-      <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[296px_minmax(0,1fr)]">
+      {/* Curriculum Sub-Section Switcher Hub (Strictly Separated Tracks — Never Merged) */}
+      <section aria-label="Pilih Sub-Bagian Kurikulum" className="mb-6">
+        <div className="mb-2.5 flex flex-wrap items-baseline justify-between gap-2">
+          <div className="flex items-center gap-2 text-xs font-semibold text-[var(--ink-muted)]">
+            <Layers className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+            <span>Kurikulum Terpisah per Sub-Bagian</span>
+          </div>
+          <span className="text-xs text-[var(--ink-muted)] tabular-nums">
+            2 Sub-Bagian · 13 Modul Inti &amp; Glosarium
+          </span>
+        </div>
+
+        <div
+          role="tablist"
+          aria-label="Sub-Bagian Kurikulum TIU CPNS 2026"
+          className="grid grid-cols-1 gap-3.5 md:grid-cols-2"
+        >
+          {CURRICULUM_SECTIONS.map((sec) => {
+            const selected = sec.id === activeSection;
+            const prog = sectionProgressMap[sec.id];
+            return (
+              <button
+                key={sec.id}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                onClick={() => handleSwitchSection(sec.id)}
+                className={`group flex flex-col justify-between rounded-xl border p-4 sm:p-5 text-left transition-colors cursor-pointer ${
+                  selected
+                    ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
+                    : 'border-[var(--border-hairline)] bg-[var(--surface)] hover:bg-[var(--surface-subtle)]'
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 text-xs font-semibold tabular-nums">
+                    <span className={selected ? 'text-[var(--accent)]' : 'text-[var(--ink-muted)]'}>
+                      {sec.code}
+                    </span>
+                    <span
+                      className={`inline-flex items-center gap-1 whitespace-nowrap shrink-0 ${
+                        selected
+                          ? 'text-[var(--accent)]'
+                          : 'text-[var(--ink-muted)] group-hover:text-[var(--ink)]'
+                      }`}
+                    >
+                      {selected ? (
+                        <>
+                          <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Sedang Dibuka</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>Buka Sub-Bagian</span>
+                          <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </>
+                      )}
+                    </span>
+                  </div>
+
+                  <h2 className="mt-1.5 font-display text-base sm:text-lg font-bold leading-snug text-[var(--ink)]">
+                    {sec.title}
+                  </h2>
+                  <p className="mt-1 text-xs sm:text-sm text-[var(--ink-muted)] leading-relaxed">
+                    {sec.description}
+                  </p>
+                </div>
+
+                <div className="mt-4 pt-3 border-t border-[var(--border-hairline)]/80">
+                  <div className="flex items-center justify-between gap-2 text-xs text-[var(--ink-muted)] tabular-nums mb-1.5">
+                    <span>{sec.referenceNote}</span>
+                    <span className="font-mono font-semibold text-[var(--ink)]">
+                      {prog.done}/{prog.total} selesai
+                    </span>
+                  </div>
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--surface-subtle)]">
+                    <div
+                      className="h-full rounded-full bg-[var(--valid)] transition-[width] duration-200"
+                      style={{ width: `${prog.pct}%` }}
+                    />
+                  </div>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[308px_minmax(0,1fr)]">
         {/* Desktop Sticky Sidebar */}
-        <aside className="hidden lg:sticky lg:top-20 lg:block rounded-xl border border-[var(--border-hairline)] bg-[var(--surface)] p-5">
+        <aside className="hidden lg:sticky lg:top-20 lg:block max-h-[calc(100vh-6rem)] overflow-y-auto rounded-xl border border-[var(--border-hairline)] bg-[var(--surface)] p-5">
           {sidebarContent}
         </aside>
 
@@ -276,11 +519,21 @@ export function ModulesView({
           <header className="border-b border-[var(--border-hairline)] pb-6 mb-7">
             {/* Quiet Unboxed Kicker Metadata */}
             <div className="mb-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-[var(--ink-muted)] tabular-nums">
+              <span className="font-semibold text-[var(--accent)]">{activeSectionMeta.code}</span>
+              <span aria-hidden="true">·</span>
               <span>
                 {activeModule.isReference
                   ? 'Referensi Istilah'
-                  : `Modul ${activeModule.id + 1} dari ${CORE_MODULE_COUNT}`}
+                  : activeModule.unitCode
+                    ? `${activeModule.unitCode} (${positionInSection.index + 1} dari ${positionInSection.total})`
+                    : `Modul ${positionInSection.index + 1} dari ${positionInSection.total}`}
               </span>
+              {activeModule.subGroup && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>{activeModule.subGroup}</span>
+                </>
+              )}
               <span aria-hidden="true">·</span>
               <span>Estimasi baca {readMinutes} menit</span>
               {!activeModule.isReference && (
@@ -345,41 +598,90 @@ export function ModulesView({
             </div>
           </header>
 
+          {/* In-Unit Sub-Section Jump Index (for structured Master Units) */}
+          {activeModule.toc && activeModule.toc.length > 0 && (
+            <nav
+              aria-label="Daftar Bagian di Dalam Unit"
+              className="mb-7 rounded-xl border border-[var(--border-hairline)] bg-[var(--canvas)] p-4"
+            >
+              <button
+                type="button"
+                onClick={() => setTocOpen((prev) => !prev)}
+                aria-expanded={tocOpen}
+                className="flex w-full items-center justify-between gap-2 text-left text-xs font-semibold text-[var(--ink)] cursor-pointer"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <ListTree className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+                  <span>Peta Bagian Unit ({activeModule.toc.length} tahapan belajar)</span>
+                </span>
+                <ChevronDown
+                  className={`h-4 w-4 text-[var(--ink-muted)] transition-transform duration-150 ${
+                    tocOpen ? 'rotate-180' : ''
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+
+              {tocOpen && (
+                <ol className="mt-3 grid grid-cols-1 gap-1.5 sm:grid-cols-2 border-t border-[var(--border-hairline)] pt-3">
+                  {activeModule.toc.map((item) => (
+                    <li key={item.id}>
+                      <a
+                        href={`#${item.id}`}
+                        className="block rounded-md px-2 py-1.5 text-xs sm:text-[13px] font-medium text-[var(--ink-muted)] hover:bg-[var(--surface)] hover:text-[var(--accent)] transition-colors"
+                      >
+                        {item.label}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </nav>
+          )}
+
           {/* Module HTML Prose (Trusted bundled curriculum) */}
           <div
             className="mod-body"
             dangerouslySetInnerHTML={{ __html: activeModule.html }}
           />
 
-          {/* Sequential Module Footer Navigation */}
+          {/* Section-Scoped Sequential Footer Navigation */}
           <footer className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-hairline)] pt-6">
             <button
               type="button"
-              disabled={activeModuleIdx === 0}
-              onClick={() => handleSelect(activeModuleIdx - 1)}
+              disabled={!prevInSection}
+              onClick={() => prevInSection && handleSelect(prevInSection.id)}
               className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--surface-subtle)] disabled:cursor-not-allowed disabled:opacity-40 transition-colors cursor-pointer"
             >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              <span>
-                {activeModuleIdx > 0
-                  ? modules[activeModuleIdx - 1].shortTitle
-                  : 'Modul Sebelumnya'}
+              <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="truncate max-w-[220px] sm:max-w-xs">
+                {prevInSection ? prevInSection.shortTitle : 'Awal Sub-Bagian'}
               </span>
             </button>
 
-            <button
-              type="button"
-              disabled={activeModuleIdx === modules.length - 1}
-              onClick={() => handleSelect(activeModuleIdx + 1)}
-              className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent-btn)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--accent-btn-hover)] disabled:cursor-not-allowed disabled:opacity-40 transition-colors cursor-pointer"
-            >
-              <span>
-                {activeModuleIdx < modules.length - 1
-                  ? modules[activeModuleIdx + 1].shortTitle
-                  : 'Akhir Kurikulum'}
-              </span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
+            {nextInSection ? (
+              <button
+                type="button"
+                onClick={() => handleSelect(nextInSection.id)}
+                className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent-btn)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--accent-btn-hover)] transition-colors cursor-pointer"
+              >
+                <span className="truncate max-w-[220px] sm:max-w-xs">
+                  {nextInSection.shortTitle}
+                </span>
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => handleSwitchSection(otherSection.id)}
+                className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent-btn)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--accent-btn-hover)] transition-colors cursor-pointer"
+              >
+                <span className="truncate max-w-[240px] sm:max-w-sm">
+                  Lanjut ke {otherSection.code}: {otherSection.shortLabel}
+                </span>
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </button>
+            )}
           </footer>
         </article>
       </div>

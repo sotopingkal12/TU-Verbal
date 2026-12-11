@@ -56,7 +56,7 @@
         },
         "doneModules": {
           "type": "array",
-          "description": "Completed module indices (max 10)."
+          "description": "Completed module indices across curriculum sections (max 30)."
         },
         "seenQuestionIds": {
           "type": "array",

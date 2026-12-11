@@ -16,6 +16,13 @@ export interface UserProfile {
   avatarColor: AvatarColor;
 }
 
+export type CurriculumSectionId = 'deduktif' | 'induktif-analitis';
+
+export interface ModuleTocItem {
+  id: string;
+  label: string;
+}
+
 export interface ModuleItem {
   id: number;
   shortTitle: string;
@@ -25,6 +32,10 @@ export interface ModuleItem {
   searchText: string;
   lab: [LabId, string] | null;
   isReference?: boolean;
+  section?: CurriculumSectionId;
+  subGroup?: string;
+  unitCode?: string;
+  toc?: ModuleTocItem[];
 }
 
 export interface QuizOption {

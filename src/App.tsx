@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { User } from 'firebase/auth';
 import modulesData from './data/modules.json';
+import modulesInduktifData from './data/modulesInduktif.json';
+import modulesAnalitisData from './data/modulesAnalitis.json';
 import bankSoalData from './data/bankSoal.json';
 import type {
   AppView,
@@ -13,7 +15,7 @@ import type {
   ThemeMode,
   UserProfile,
 } from './types';
-import { CORE_MODULE_COUNT } from './utils/logicEngine';
+import { countTotalCoreProgress, stripHtmlToSearchText } from './utils/logicEngine';
 import {
   DEFAULT_USER_PROFILE,
   buildBackupJson,
@@ -42,7 +44,21 @@ import { QuizView, type RetryRequest } from './components/QuizView';
 import { HistoryView } from './components/HistoryView';
 import { ProfileModal } from './components/ProfileModal';
 
-const MODULES = modulesData as unknown as ModuleItem[];
+const DEDUKTIF_MODULES: ModuleItem[] = (modulesData as unknown as ModuleItem[]).map((m) => ({
+  ...m,
+  section: 'deduktif',
+}));
+
+const INDUKTIF_ANALITIS_MODULES: ModuleItem[] = [
+  ...(modulesInduktifData as unknown as Omit<ModuleItem, 'searchText'>[]),
+  ...(modulesAnalitisData as unknown as Omit<ModuleItem, 'searchText'>[]),
+].map((m) => ({
+  ...m,
+  section: 'induktif-analitis',
+  searchText: `${m.plainTitle} ${stripHtmlToSearchText(m.html)}`,
+}));
+
+const MODULES: ModuleItem[] = [...DEDUKTIF_MODULES, ...INDUKTIF_ANALITIS_MODULES];
 const BANK_SOAL = bankSoalData as unknown as QuizQuestion[];
 
 export function App() {
@@ -422,7 +438,10 @@ export function App() {
     };
   };
 
-  const completedCoreCount = doneModules.filter((id) => id < CORE_MODULE_COUNT).length;
+  const coreProgress = useMemo(
+    () => countTotalCoreProgress(MODULES, doneModules),
+    [doneModules]
+  );
   const analytics = useMemo(() => computeMasteryAnalytics(sessions), [sessions]);
 
   return (
@@ -460,8 +479,8 @@ export function App() {
         fontScale={fontScale}
         onChangeFontScale={setFontScale}
         profile={profile}
-        completedCoreCount={completedCoreCount}
-        totalCoreCount={CORE_MODULE_COUNT}
+        completedCoreCount={coreProgress.done}
+        totalCoreCount={coreProgress.total}
         todayAttempts={analytics.todayAttempts}
         sessionCount={sessions.length}
       />
@@ -546,10 +565,10 @@ export function App() {
       <footer className="mt-12 border-t border-[var(--border-hairline)] bg-[var(--surface)]">
         <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-3 px-4 py-5 text-xs text-[var(--ink-muted)] sm:px-6 lg:px-8">
           <span>
-            Portal Belajar Logika, Silogisme &amp; Bayes — Persiapan TIU CPNS 2026
+            Portal Belajar Logika, Induktif &amp; Analitis — Persiapan TIU CPNS 2026
           </span>
           <span>
-            7 Modul Kurikulum · 5 Lab Interaktif · Bank 80 Soal &amp; Analisis Riwayat
+            2 Sub-Bagian Kurikulum (13 Modul + Glosarium) · 5 Lab Interaktif · Bank 80 Soal &amp; Simulasi CAT BKN
           </span>
         </div>
       </footer>

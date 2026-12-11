@@ -1,11 +1,89 @@
 import type {
   ActiveQuizQuestion,
+  CurriculumSectionId,
   ModuleItem,
   QuizConfig,
   QuizQuestion,
 } from '../types';
 
 export const CORE_MODULE_COUNT = 7;
+
+export interface CurriculumSectionMeta {
+  id: CurriculumSectionId;
+  code: string;
+  shortLabel: string;
+  title: string;
+  description: string;
+  referenceNote: string;
+}
+
+export const CURRICULUM_SECTIONS: readonly CurriculumSectionMeta[] = [
+  {
+    id: 'deduktif',
+    code: 'Sub-Bagian 1',
+    shortLabel: 'Logika Formal & Bayes',
+    title: 'Logika Formal, Silogisme & Bayes',
+    description:
+      '7 modul inti silogisme kategorikal, kuantor, hukum inferensi, probabilitas Bayes, ditambah Glosarium.',
+    referenceNote: '7 Modul Inti · Glosarium · 5 Lab Interaktif',
+  },
+  {
+    id: 'induktif-analitis',
+    code: 'Sub-Bagian 2',
+    shortLabel: 'Induktif & Analitis (Unit 1–6)',
+    title: 'Penalaran Induktif & Analitis (Master Unit 1–6)',
+    description:
+      'Acuan KepmenPANRB 674/2026: epistemologi dua dunia, generalisasi, kausalitas, CSP, matriks, DAG & sintesis CAT.',
+    referenceNote: '6 Unit Master · Modul 0, 1A–1B, 2A–2B & 3',
+  },
+];
+
+export function getModuleSection(mod: ModuleItem): CurriculumSectionId {
+  return mod.section ?? 'deduktif';
+}
+
+export function getSectionModules(
+  modules: readonly ModuleItem[],
+  section: CurriculumSectionId
+): ModuleItem[] {
+  return modules.filter((m) => getModuleSection(m) === section);
+}
+
+export function countSectionProgress(
+  modules: readonly ModuleItem[],
+  doneModules: readonly number[],
+  section: CurriculumSectionId
+): { done: number; total: number; pct: number } {
+  const core = modules.filter((m) => getModuleSection(m) === section && !m.isReference);
+  const doneSet = new Set(doneModules);
+  const done = core.filter((m) => doneSet.has(m.id)).length;
+  const total = core.length;
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+  return { done, total, pct };
+}
+
+export function countTotalCoreProgress(
+  modules: readonly ModuleItem[],
+  doneModules: readonly number[]
+): { done: number; total: number; pct: number } {
+  const core = modules.filter((m) => !m.isReference);
+  const doneSet = new Set(doneModules);
+  const done = core.filter((m) => doneSet.has(m.id)).length;
+  const total = core.length;
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+  return { done, total, pct };
+}
+
+export function stripHtmlToSearchText(html: string): string {
+  return html
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
 export const BATCH_META: Record<string, { label: string; shortLabel: string }> = {
   all: { label: 'Semua Batch (80 Soal)', shortLabel: 'Semua Batch' },

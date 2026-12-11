@@ -166,7 +166,7 @@ export async function loadCloudUserDoc(uid: string): Promise<CloudUserDoc | null
       readingGuide: Boolean(data.readingGuide),
       fontScale: VALID_SCALES.has(data.fontScale) ? data.fontScale : 'md',
       doneModules: Array.isArray(data.doneModules)
-        ? data.doneModules.filter((n: unknown): n is number => typeof n === 'number').slice(0, 10)
+        ? data.doneModules.filter((n: unknown): n is number => typeof n === 'number').slice(0, 30)
         : [],
       seenQuestionIds: Array.isArray(data.seenQuestionIds)
         ? data.seenQuestionIds.filter((s: unknown): s is string => typeof s === 'string').slice(0, 100)
@@ -197,8 +197,8 @@ export async function saveCloudUserDoc(
     readingGuide: Boolean(payload.readingGuide),
     fontScale: VALID_SCALES.has(payload.fontScale) ? payload.fontScale : 'md',
     doneModules: Array.from(new Set(payload.doneModules))
-      .filter((n) => Number.isInteger(n) && n >= 0 && n <= 10)
-      .slice(0, 10),
+      .filter((n) => Number.isInteger(n) && n >= 0 && n <= 30)
+      .slice(0, 30),
     seenQuestionIds: Array.from(new Set(payload.seenQuestionIds))
       .map((s) => sanitizeString(s, 32))
       .filter(Boolean)
@@ -273,7 +273,7 @@ export async function saveCloudSession(uid: string, session: QuizSessionRecord):
     questionId: sanitizeString(item.questionId, 32, 'Q'),
     batch: clampNumber(item.batch, 1, 10, 1),
     scheme: sanitizeString(item.scheme, 120, 'Umum'),
-    moduleIdx: clampNumber(item.moduleIdx, 0, 10, 0),
+    moduleIdx: clampNumber(item.moduleIdx, 0, 30, 0),
     isCorrect: Boolean(item.isCorrect),
     unanswered: Boolean(item.unanswered),
     chosenText: sanitizeString(item.chosenText, 360, ''),

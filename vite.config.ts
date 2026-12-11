@@ -12,6 +12,8 @@ const STATIC_BUNDLE_FILES = new Set([
   'vendor-firestore.js',
   'vendor-firebase-core.js',
   'data-modules.js',
+  'data-modules-induktif.js',
+  'data-modules-analitis.js',
   'data-soal.js',
 ]);
 
@@ -93,6 +95,12 @@ export default defineConfig({
           }
           if (id.includes('src/data/modules.json')) {
             return 'data-modules';
+          }
+          if (id.includes('src/data/modulesInduktif.json')) {
+            return 'data-modules-induktif';
+          }
+          if (id.includes('src/data/modulesAnalitis.json')) {
+            return 'data-modules-analitis';
           }
           if (id.includes('src/data/bankSoal.json')) {
             return 'data-soal';

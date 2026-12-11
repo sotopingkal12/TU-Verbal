@@ -229,6 +229,8 @@ summary:focus-visible {
 /* ===== Module Editorial Prose ===== */
 .mod-body {
   max-width: 72ch;
+  min-width: 0;
+  overflow-wrap: break-word;
   font-size: 0.98rem;
   line-height: 1.75;
   color: var(--ink);
@@ -254,6 +256,7 @@ summary:focus-visible {
   color: var(--ink);
   padding-bottom: 0.45rem;
   border-bottom: 1px solid var(--border-hairline);
+  scroll-margin-top: 5.25rem;
 }
 
 .mod-body h4 {
@@ -310,6 +313,7 @@ summary:focus-visible {
   border-radius: 5px;
   font-family: var(--font-mono);
   font-size: 0.85em;
+  overflow-wrap: anywhere;
 }
 
 .mod-body .code-box {
@@ -392,7 +396,7 @@ summary:focus-visible {
   font-family: var(--font-display);
   font-weight: 600;
   color: var(--ink);
-  white-space: nowrap;
+  min-width: 7.5rem;
 }
 
 .mod-body tr:last-child td {
@@ -456,7 +460,7 @@ summary:focus-visible {
 .math-inline {
   font-family: "STIX Two Math", "Cambria Math", Georgia, serif;
   font-size: 1.04em;
-  white-space: nowrap;
+  overflow-wrap: break-word;
 }
 
 .math-display {
@@ -508,6 +512,74 @@ summary:focus-visible {
 .m-frac-inline .m-den {
   padding: 0.05rem 0.2rem 0;
   line-height: 1.1;
+}
+
+/* Binomial coefficient, summation/max operators, and annotated implication arrows */
+.m-binom {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.15rem;
+}
+
+.m-binom-paren {
+  font-size: 1.45em;
+  line-height: 1;
+  font-weight: 300;
+}
+
+.m-binom-vals {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.78em;
+  line-height: 1.15;
+  padding: 0 0.12rem;
+}
+
+.m-op {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.2rem;
+  line-height: 1.1;
+}
+
+.m-op-sym {
+  font-size: 1.15em;
+}
+
+.m-op-sub {
+  font-size: 0.68em;
+  margin-top: 0.08rem;
+}
+
+.m-xarrow {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.35rem;
+  line-height: 1.05;
+}
+
+.m-xarrow-lbl {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.m-xarrow-sym {
+  font-size: 1.25em;
+  letter-spacing: -0.05em;
+}
+
+.m-text {
+  font-family: var(--font-sans);
+  font-size: 0.9em;
 }
 
 /* Reduced Motion */
