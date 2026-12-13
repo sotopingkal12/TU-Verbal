@@ -1,0 +1,252 @@
+{
+  "source_batch": "sampel_sumber_pola_baru_batch_14_10soal",
+  "subtest": "Penalaran Induktif",
+  "total": 7,
+  "questions": [
+    {
+      "id": "SRC-IND-13",
+      "batch": 14,
+      "scheme": "Sumber Terverifikasi (LSAT 2024 LR Q19) — Cacat Penalaran Sirkular (Circular Reasoning)",
+      "premise": "Juru bicara perusahaan berkata: 'Meskipun produk kami adalah yang paling mahal di industri ini, produk kami juga yang terbaik di pasaran. Lagi pula, coba lihat produk pesaing mana pun yang lebih murah. Seandainya produk pesaing itu sama bagusnya atau lebih bagus daripada produk kami, harganya pasti sama mahal atau lebih mahal lagi.'",
+      "stem": "Penalaran juru bicara perusahaan tersebut cacat karena ....",
+      "proof": "Langkah 1: Kesimpulan yang ingin dibuktikan adalah 'produk paling mahal = kualitas terbaik'.\nLangkah 2: Premis pembenarnya berbunyi 'jika produk lain sama bagusnya, harganya pasti sama mahal atau lebih mahal'—yang secara diam-diam sudah mengasumsikan bahwa kualitas tinggi selalu sebanding dengan harga mahal (yaitu kesimpulan itu sendiri).",
+      "options": [
+        {
+          "text": "memperlakukan penyebab mahalnya produk sebagai akibat dari mahalnya produk.",
+          "isCorrect": false,
+          "reason": "Salah. Pembicara tidak membalik sebab dan akibat harga."
+        },
+        {
+          "text": "mendasarkan kesimpulan pada dua pernyataan yang saling bertentangan.",
+          "isCorrect": false,
+          "reason": "Salah. Premis-premisnya konsisten secara internal, hanya saja melingkar."
+        },
+        {
+          "text": "menggunakan premis yang diam-diam sudah mengandaikan kebenaran kesimpulannya sendiri.",
+          "isCorrect": true,
+          "reason": "Benar. Ini adalah penalaran sirkular (begging the question): membuktikan 'termahal = terbaik' dengan mengasumsikan 'yang terbaik pasti termahal'."
+        },
+        {
+          "text": "gagal membedakan antara produk terbaik yang tersedia saat ini dan produk terbaik yang mungkin dibuat.",
+          "isCorrect": false,
+          "reason": "Salah. Klaim pembicara memang hanya membandingkan produk yang tersedia di pasaran saat ini."
+        },
+        {
+          "text": "mengira bahwa sesuatu yang berlaku bagi tiap produk pasti berlaku bagi perusahaan secara keseluruhan.",
+          "isCorrect": false,
+          "reason": "Salah. Tidak ada lompatan dari bagian ke keseluruhan (composition fallacy)."
+        }
+      ]
+    },
+    {
+      "id": "SRC-IND-14",
+      "batch": 14,
+      "scheme": "Sumber Terverifikasi (LSAT 2024 LR Q23) — Penalaran Paralel (Generalisasi ke Kasus Baru)",
+      "premise": "Selama musim flu tahun lalu, tidak ada seorang pun yang sudah divaksin yang tertular flu. Tahun ini, seluruh siswa di SMA Selatan telah divaksin. Jadi, pada musim flu tahun ini, tidak ada siswa SMA Selatan yang akan tertular flu.",
+      "stem": "Argumen manakah berikut ini yang memiliki pola penalaran paling serupa dengan argumen di atas?",
+      "proof": "Langkah 1: Struktur argumen asal: 'Pada periode lalu, tidak ada anggota yang memakai X mengalami Y -> Pada periode ini, semua anggota kelompok Z sudah memakai X -> Jadi pada periode ini, tidak ada anggota Z yang mengalami Y.'\nLangkah 2: Opsi A memiliki struktur persis sama (pendaki bulan lalu memakai losion antinyamuk -> tidak digigit; semua di perkemahan malam ini memakai losion -> tidak ada yang digigit malam ini).",
+      "options": [
+        {
+          "text": "Tahun lalu tidak ada siswa berabsensi sempurna yang tidak lulus, dan semua siswa kelas sejarah lanjutan tahun lalu memiliki absensi sempurna. Jadi, tidak ada siswa kelas sejarah lanjutan tahun lalu yang tidak lulus.",
+          "isCorrect": false,
+          "reason": "Salah. Ini deduktif murni pada periode waktu yang sama (sama-sama tahun lalu), bukan proyeksi induktif ke periode baru."
+        },
+        {
+          "text": "Tahun lalu Mira membeli mobil yang dirawat dengan baik. Karena Mira pasti akan terus merawat mobilnya tahun ini, mobil itu kecil kemungkinannya mengalami kerusakan mesin tahun ini.",
+          "isCorrect": false,
+          "reason": "Salah. Melibatkan satu objek yang sama dan kesimpulan probabilistik ('kecil kemungkinan'), bukan kuantifier universal 'tidak ada satu pun'."
+        },
+        {
+          "text": "Bulan lalu tidak ada pendaki yang memakai losion antinyamuk yang digigit nyamuk. Karena semua peserta perkemahan malam ini sudah memakai losion antinyamuk, tidak ada satu pun dari kita yang akan digigit nyamuk malam ini.",
+          "isCorrect": true,
+          "reason": "Benar. Sama persis: memproyeksikan catatan nihil kejadian pada kelompok pengguna perlindungan di masa lalu ke seluruh anggota kelompok pada periode baru."
+        },
+        {
+          "text": "Semua buah yang kita beli kemarin masih segar, dan semua buah yang kita beli kemarin ada di kulkas. Jadi, semua buah yang ada di kulkas masih segar.",
+          "isCorrect": false,
+          "reason": "Salah. Mengandung cacat komposisi himpunan (kulkas mungkin berisi buah lain), bukan pola proyeksi antarwaktu."
+        },
+        {
+          "text": "Tidak ada burung pipit yang memakan biji bercangkang keras. Semua biji pohon ini bercangkang keras. Jadi, tidak ada burung pipit yang akan memakan biji pohon ini.",
+          "isCorrect": false,
+          "reason": "Salah. Premis pertama adalah aturan umum tak berwaktu, bukan pengamatan periode lampau yang diproyeksikan ke periode baru."
+        }
+      ]
+    },
+    {
+      "id": "SRC-IND-15",
+      "batch": 14,
+      "scheme": "Sumber Terverifikasi (LSAT 2024 LR Q25) — Pola Cacat Penalaran Paralel (Parallel Flaw)",
+      "premise": "Seniman: Saya tidak pernah menang di Lomba Seni Rupa, padahal beberapa lukisan saya sangat populer dan terjual ribuan kopi sebagai poster. Saya juga mengenal enam seniman populer lain yang ikut lomba itu dan bernasib sama. Jadi, menang di Lomba Seni Rupa membuktikan bahwa seorang seniman tidak bermutu.",
+      "stem": "Pola cacat penalaran yang paling mirip dengan argumen seniman tersebut terdapat pada argumen ....",
+      "proof": "Langkah 1: Cacat argumen asal: (a) penulis + beberapa orang lain punya ciri positif X (populer/bermutu), (b) mereka semua DITOLAK/KALAH oleh juri Z, (c) disimpulkan secara keliru bahwa semua yang DITERIMA/MENANG oleh juri Z pasti buruk (negasi X).\nLangkah 2: Opsi tentang mahasiswa (usulannya bagus & didukung mayoritas, tapi ditolak badan mahasiswa, lalu menyimpulkan badan mahasiswa HANYA menanggapi usulan buruk) memiliki pola cacat pembalikan yang persis sama.",
+      "options": [
+        {
+          "text": "Peneliti: Saya belum pernah menang Lomba Sains meski sudah memiliki beberapa paten yang sangat menguntungkan. Ilmuwan lain mengalami hal serupa. Jadi, juri menggunakan kriteria lain selain nilai komersial.",
+          "isCorrect": false,
+          "reason": "Salah. Kesimpulan peneliti ini justru wajar dan tidak cacat."
+        },
+        {
+          "text": "Dosen: Esai yang sama yang pernah kalah di suatu tahun pernah menjadi juara utama di tahun lain. Jadi, esai tidak dinilai sepenuhnya berdasarkan mutu.",
+          "isCorrect": false,
+          "reason": "Salah. Argumen dosen ini sah dan tidak mengandung pembalikan cacat."
+        },
+        {
+          "text": "Agen perjalanan: Ketika saya bekerja tekun, maskapai memotong komisi saya; ketika saya bekerja tergesa-gesa, mereka mengirim parsel. Jadi, maskapai ingin melemahkan kerja keras.",
+          "isCorrect": false,
+          "reason": "Salah. Membandingkan dua kondisi perlakuan berbeda terhadap satu orang, bukan pola 'kalahnya pihak baik -> pemenang pasti buruk'."
+        },
+        {
+          "text": "Mahasiswa: Pengurus mahasiswa tidak pernah menanggapi usulan saya secara serius, padahal usulan saya didukung sebagian besar mahasiswa. Mahasiswa lain yang mengajukan usulan populer juga diabaikan. Jadi, pengurus mahasiswa hanya menanggapi usulan yang buruk.",
+          "isCorrect": true,
+          "reason": "Benar. Persis sama: dari fakta 'yang baik ditolak oleh X', melompat ke kesimpulan keliru 'yang diterima oleh X pasti buruk'."
+        },
+        {
+          "text": "Koki: Saya selalu menang Lomba Masak meski masakan saya dianggap aneh oleh masyarakat umum. Koki lain mengalami hal serupa. Jadi, menang lomba membuktikan masakan tidak sesuai selera umum.",
+          "isCorrect": false,
+          "reason": "Salah. Premisnya membahas pihak yang MENANG (bukan yang kalah), dan kesimpulannya tidak membalik status seperti argumen asal."
+        }
+      ]
+    },
+    {
+      "id": "SRC-IND-16",
+      "batch": 14,
+      "scheme": "Sumber Terverifikasi (LSAT 2025 LR Q4) — Cacat Ad Hominem / Tu Quoque",
+      "premise": "Produsen mainan: Pesaing kami menuntut agar kami menarik mainan 'Klopper' dari toko dengan alasan beberapa anak diduga terluka oleh mainan tersebut dan produsen wajib menarik mainan yang berisiko melukai. Namun, tuduhan itu belum terbukti. Lagi pula, seandainya pun terbukti, argumen pesaing itu tetap tidak layak diperhatikan karena mainan buatan mereka sendiri juga pernah melukai anak dan mereka tidak menariknya dari toko.",
+      "stem": "Argumen produsen mainan tersebut paling rentan dikritik karena ....",
+      "proof": "Langkah 1: Produsen menyatakan argumen pesaing 'tidak layak diperhatikan' dengan alasan pesaing sendiri melakukan hal yang sama (hipokrisi / tu quoque).\nLangkah 2: Ketidakkonsistenan perilaku pihak yang berargumen tidak membatalkan kebenaran atau kekuatan logis isi argumennya.",
+      "options": [
+        {
+          "text": "menolak sebuah argumen hanya karena pihak yang menyampaikannya tidak mempraktikkan apa yang direkomendasikan argumen itu.",
+          "isCorrect": true,
+          "reason": "Benar. Ini adalah cacat tu quoque: menganggap argumen salah semata-mata karena pengucapnya sendiri melanggar prinsip yang ia kemukakan."
+        },
+        {
+          "text": "menganggap syarat perlu dari mainan tidak aman sebagai syarat cukupnya.",
+          "isCorrect": false,
+          "reason": "Salah. Tidak ada kekeliruan syarat perlu dan syarat cukup dalam argumen."
+        },
+        {
+          "text": "mencoba membenarkan kesimpulan dengan dua alasan yang saling bertentangan.",
+          "isCorrect": false,
+          "reason": "Salah. Alasan 'belum terbukti' dan 'seandainya terbukti, pengucapnya hipokrit' tidak saling bertentangan."
+        },
+        {
+          "text": "menganggap bahwa sesuatu yang belum terbukti pasti salah.",
+          "isCorrect": false,
+          "reason": "Salah. Produsen memang menyebut dugaan belum terbukti, tetapi cacat utama yang disorot pada kalimat kedua adalah penolakan karena hipokrisi pesaing."
+        },
+        {
+          "text": "menolak argumen semata-mata karena pengucapnya punya kepentingan pribadi.",
+          "isCorrect": false,
+          "reason": "Salah. Produsen tidak menuduh motif keuntungan pesaing, melainkan ketidakkonsistenan tindakan pesaing."
+        }
+      ]
+    },
+    {
+      "id": "SRC-IND-17",
+      "batch": 14,
+      "scheme": "Sumber Terverifikasi (LSAT 2025 LR Q5) — Asumsi Penghubung Fakta Kunci",
+      "premise": "Peneliti: Sebagian sejarawan berpendapat bahwa pemerintah pertama di luar Tiongkok yang menerbitkan uang kertas adalah Koloni Massachusetts pada tahun 1690. Namun, pendapat itu keliru. Saat terjadi kelangkaan koin di New France pada tahun 1685, pemerintahnya menggunakan kartu remi yang diberi nilai resmi sebagai gaji tentara di Quebec, dan kartu tersebut dapat digunakan untuk membeli barang serta ditukar dengan koin.",
+      "stem": "Kesimpulan peneliti tersebut sah ditarik apabila diasumsikan bahwa ....",
+      "proof": "Langkah 1: Peneliti membantah klaim tentang 'uang kertas' (1690) dengan bukti 'kartu remi bernilai resmi' (1685).\nLangkah 2: Agar kartu remi di Quebec (1685) terhitung sebagai bentuk uang kertas, wajib diasumsikan bahwa kartu remi yang digunakan di Quebec pada akhir abad ke-17 tersebut terbuat dari bahan kertas.",
+      "options": [
+        {
+          "text": "setiap pemerintah yang menerbitkan uang kertas pada tahun 1600-an meninggalkan arsip tertulis.",
+          "isCorrect": false,
+          "reason": "Salah. Arsip di Quebec sudah ada; tidak perlu asumsi universal tentang semua pemerintah lain."
+        },
+        {
+          "text": "kartu remi yang digunakan di Quebec pada akhir tahun 1600-an terbuat dari kertas.",
+          "isCorrect": true,
+          "reason": "Benar. Tanpa asumsi bahwa kartu remi itu terbuat dari kertas, bukti 1685 tidak membantah rekor 'uang kertas' pertama di luar Tiongkok."
+        },
+        {
+          "text": "pemerintah Tiongkok tidak menerbitkan uang kertas selama abad ke-17.",
+          "isCorrect": false,
+          "reason": "Salah. Klaim yang dibantah memang sudah mengecualikan Tiongkok ('pertama di luar Tiongkok')."
+        },
+        {
+          "text": "penerbitan uang kertas di Massachusetts tidak dipicu oleh kelangkaan koin.",
+          "isCorrect": false,
+          "reason": "Salah. Penyebab penerbitan uang di Massachusetts tidak relevan dengan penentuan tahun paling awal."
+        },
+        {
+          "text": "kartu remi belum tersedia bagi penduduk Koloni Massachusetts sebelum tahun 1690.",
+          "isCorrect": false,
+          "reason": "Salah. Ketersediaan kartu remi di Massachusetts tidak memengaruhi apakah kartu remi Quebec tahun 1685 adalah uang kertas."
+        }
+      ]
+    },
+    {
+      "id": "SRC-IND-18",
+      "batch": 14,
+      "scheme": "Sumber Terverifikasi (LSAT 2025 LR Q6) — Memperlemah Penjelasan Fungsi Adaptasi",
+      "premise": "Seekor kepiting kecil yang hidup 550 meter di bawah permukaan Teluk Meksiko memiliki mata yang peka terhadap cahaya ultraviolet (UV). Namun, cahaya UV matahari tidak dapat menembus hingga kedalaman tersebut. Jika reseptor UV kepiting itu berkembang sebagai adaptasi terhadap laut dalam, reseptor itu kemungkinan besar berfungsi mendeteksi cahaya dari organisme bioluminesen. Karena kepiting itu sendiri tidak memancarkan bioluminesensi, ia kemungkinan besar berburu mangsa bioluminesen.",
+      "stem": "Manakah pernyataan berikut yang, jika benar, paling memperlemah argumen tersebut?",
+      "proof": "Langkah 1: Argumen menyimpulkan fungsi reseptor UV bioluminesen adalah untuk 'berburu mangsa' karena kepiting itu sendiri tidak bioluminesen.\nLangkah 2: Jika predator paling berbahaya bagi kepiting tersebut justru bersifat bioluminesen, maka reseptor UV tersebut sangat mungkin berfungsi untuk menghindari predator, bukan berburu mangsa.",
+      "options": [
+        {
+          "text": "Predator paling berbahaya bagi kepiting tersebut bersifat bioluminesen.",
+          "isCorrect": true,
+          "reason": "Benar. Memberikan penjelasan alternatif yang kuat untuk fungsi reseptor UV (menghindari predator alih-alih berburu mangsa)."
+        },
+        {
+          "text": "Dibutuhkan banyak generasi untuk mengembangkan kepekaan terhadap cahaya ultraviolet.",
+          "isCorrect": false,
+          "reason": "Salah. Durasi evolusi tidak membantah fungsi reseptor tersebut saat ini."
+        },
+        {
+          "text": "Kepiting-kepiting tersebut dapat saling mendeteksi satu sama lain tanpa menggunakan penglihatan.",
+          "isCorrect": false,
+          "reason": "Salah. Sudah sejalan dengan argumen bahwa reseptor bukan untuk mendeteksi sesama kepiting."
+        },
+        {
+          "text": "Mangsa tidak melimpah pada kedalaman tempat kepiting tersebut ditemukan.",
+          "isCorrect": false,
+          "reason": "Salah. Kelangkaan mangsa justru dapat menjelaskan mengapa kepiting butuh penglihatan khusus untuk mencarinya."
+        },
+        {
+          "text": "Sifat biologis yang tidak memiliki fungsi cenderung hilang seiring berjalannya waktu.",
+          "isCorrect": false,
+          "reason": "Salah. Ini justru mendukung bahwa reseptor UV tersebut memang punya fungsi di laut dalam."
+        }
+      ]
+    },
+    {
+      "id": "SRC-IND-19",
+      "batch": 14,
+      "scheme": "Sumber Terverifikasi (LSAT 2025 LR Q7) — Penjelasan Paradoks Data (IBE)",
+      "premise": "Tahun lalu sebuah biro iklan lokal memproduksi banyak iklan televisi di studio dengan peralatan yang pemasangannya keliru. Akibatnya, suara dan gambar pada iklan tersebut tidak sinkron sehingga memicu keluhan dari sebagian penonton. Meski demikian, dealer mobil lokal yang memakai iklan televisi dari biro iklan tersebut justru mencatat kenaikan penjualan lebih besar pada periode itu dibandingkan dealer yang memakai iklan dari biro lain.",
+      "stem": "Manakah pernyataan berikut yang, jika benar, paling membantu menjelaskan ketidaksesuaian hasil penjualan tersebut?",
+      "proof": "Langkah 1: Paradoks: iklan cacat (suara-gambar tidak sinkron + dikeluhkan penonton), tetapi penjualan justru naik lebih tinggi.\nLangkah 2: Penjelasan terbaik (IBE) harus menghubungkan ketidaksinkronan suara-gambar dengan peningkatan efektivitas iklan dalam mendorong pembelian.\nLangkah 3: Jika ketidaksinkronan suara-gambar membuat penonton lebih mudah mengingat iklan yang mereka tonton (karena menonjol/mengganggu perhatian), paradoks terjawab tuntas.",
+      "options": [
+        {
+          "text": "Sebagian besar dealer mobil lokal pada periode tersebut tidak terlalu mengandalkan iklan televisi.",
+          "isCorrect": false,
+          "reason": "Salah. Tidak menjelaskan keunggulan penjualan dealer yang memakai biro iklan bermasalah tersebut."
+        },
+        {
+          "text": "Sebagian besar penonton mematikan suara televisi saat iklan dealer mobil lokal ditayangkan pada periode tersebut.",
+          "isCorrect": false,
+          "reason": "Salah. Jika suara dimatikan, ketidaksinkronan tidak terasa, dan tidak menjelaskan mengapa penjualan dealer ini lebih tinggi dari biro lain."
+        },
+        {
+          "text": "Sebagian besar pengiklan yang memakai studio bermasalah tersebut adalah dealer mobil.",
+          "isCorrect": false,
+          "reason": "Salah. Hanya menyebut siapa klien studio itu, tidak menjelaskan mengapa penjualannya naik lebih tinggi."
+        },
+        {
+          "text": "Tidak semua iklan dealer mobil dari studio tersebut menampilkan adegan orang berbicara.",
+          "isCorrect": false,
+          "reason": "Salah. Ini hanya mengurangi keluhan pada sebagian iklan, tidak menjelaskan mengapa penjualannya justru mengungguli biro lain."
+        },
+        {
+          "text": "Penonton lebih mudah mengingat iklan televisi yang pernah mereka tonton apabila suara dan gambarnya tidak sinkron.",
+          "isCorrect": true,
+          "reason": "Benar. Menjelaskan langsung mengapa cacat teknis yang memicu keluhan justru meningkatkan daya ingat merek dan mendorong penjualan."
+        }
+      ]
+    }
+  ]
+}

@@ -4,7 +4,12 @@ import type {
   QuizSessionRecord,
   UserProfile,
 } from '../types';
-import { ALL_BATCH_KEYS, BATCH_META, formatTimer } from './logicEngine';
+import {
+  ALL_BATCH_KEYS,
+  BATCH_META,
+  formatTimer,
+  getQuestionBatchKey,
+} from './logicEngine';
 import {
   BKN_TARGET_SEC_PER_QUESTION,
   BKN_TIU_MAX_SCORE,
@@ -168,7 +173,7 @@ export function computeMasteryAnalytics(
         if (item.unanswered) totalUnanswered++;
       }
 
-      const bKey = String(item.batch);
+      const bKey = getQuestionBatchKey({ questionId: item.questionId, batch: item.batch });
       const bStat = batchMap.get(bKey) ?? { attempts: 0, correct: 0, wrong: 0 };
       bStat.attempts++;
       if (item.isCorrect) bStat.correct++;
@@ -642,7 +647,7 @@ export function parseBackupJson(rawText: string): PortableBackupData | null {
             : DEFAULT_USER_PROFILE.targetScore,
         dailyGoal:
           typeof p.dailyGoal === 'number' && Number.isFinite(p.dailyGoal)
-            ? Math.max(1, Math.min(141, Math.round(p.dailyGoal)))
+            ? Math.max(1, Math.min(239, Math.round(p.dailyGoal)))
             : DEFAULT_USER_PROFILE.dailyGoal,
         avatarColor: p.avatarColor ?? 'indigo',
       },

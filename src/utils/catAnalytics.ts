@@ -4,7 +4,7 @@ import type {
   QuizSessionItem,
   QuizSessionRecord,
 } from '../types';
-import { ALL_BATCH_KEYS, BATCH_META } from './logicEngine';
+import { ALL_BATCH_KEYS, BATCH_META, getQuestionBatchKey } from './logicEngine';
 
 export const BKN_TIU_STANDARD_QUESTIONS = 35;
 export const BKN_TIU_POINTS_PER_CORRECT = 5;
@@ -476,7 +476,7 @@ export function computeGlobalSpeedAnalytics(
 
       const isOver = sec > sessTarget;
 
-      const bKey = String(item.batch);
+      const bKey = getQuestionBatchKey({ questionId: item.questionId, batch: item.batch });
       const bStat = batchMap.get(bKey) ?? {
         attempts: 0,
         correct: 0,

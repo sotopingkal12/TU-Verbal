@@ -1,0 +1,252 @@
+{
+  "source_batch": "bank_soal_kloning_terverifikasi_batch_16_15soal",
+  "subtest": "Penalaran Induktif",
+  "total": 7,
+  "questions": [
+    {
+      "id": "IND-33",
+      "batch": 16,
+      "scheme": "Kloning Sepola (SRC-IND-04) — Memperlemah Strategi Kebijakan",
+      "premise": "Analis kebijakan: Banyak pemerintah kota mencoba melarang atau mendenda pedagang kaki lima (PKL) demi menertibkan trotoar. Cara itu jarang berhasil karena warga membutuhkan makanan murah yang mudah dijangkau dan PKL selalu kembali saat petugas pergi. Karena PKL yang diberi gerai resmi di dalam gedung pasar bertingkat tidak akan berjualan di trotoar, strategi yang efektif untuk menertibkan trotoar sekaligus memenuhi kebutuhan warga adalah memindahkan seluruh PKL ke lantai atas gedung pasar bertingkat.",
+      "stem": "Manakah pernyataan berikut yang, jika benar, paling memperlemah argumen analis kebijakan tersebut?",
+      "proof": "Langkah 1: Strategi analis kebijakan menargetkan dua tujuan sekaligus, yaitu menertibkan trotoar dan memenuhi kebutuhan warga akan makanan murah yang mudah dijangkau.\nLangkah 2: Jika warga pada umumnya enggan naik ke lantai atas gedung pasar bertingkat untuk membeli makanan harian, maka tujuan memenuhi kebutuhan warga gagal tercapai (dan PKL pun berisiko kehilangan pembeli).",
+      "options": [
+        {
+          "text": "Keberadaan PKL di trotoar jarang menyebabkan kecelakaan lalu lintas yang fatal.",
+          "isCorrect": false,
+          "reason": "Salah. Argumen membahas penertiban trotoar, bukan hanya pencegahan kecelakaan fatal."
+        },
+        {
+          "text": "Warga pada umumnya enggan naik ke lantai atas gedung pasar bertingkat untuk membeli makanan harian.",
+          "isCorrect": true,
+          "reason": "Benar. Menggagalkan langsung salah satu tujuan utama strategi tersebut, yaitu memenuhi kebutuhan warga akan makanan yang mudah dijangkau."
+        },
+        {
+          "text": "Hanya sedikit pemerintah kota yang memiliki anggaran cukup untuk membangun gedung pasar bertingkat.",
+          "isCorrect": false,
+          "reason": "Salah. Kendala anggaran di kota lain tidak membuktikan bahwa strategi tersebut tidak efektif bila dijalankan."
+        },
+        {
+          "text": "Sebagian besar warga kota tidak makan di warung PKL setiap hari.",
+          "isCorrect": false,
+          "reason": "Salah. Tidak membantah bahwa strategi ini efektif bagi warga yang memang membutuhkan makanan murah."
+        },
+        {
+          "text": "Sebagian PKL tetap berjualan di trotoar meskipun tidak didenda oleh petugas.",
+          "isCorrect": false,
+          "reason": "Salah. Tidak didenda berbeda dengan diberi gerai resmi di dalam gedung pasar."
+        }
+      ]
+    },
+    {
+      "id": "IND-34",
+      "batch": 16,
+      "scheme": "Kloning Sepola (SRC-IND-06) — Kritik Definisi via Kasus Hipotetis",
+      "premise": "Seorang pakar manajemen mendefinisikan kepemimpinan sebagai kemampuan mengarahkan orang lain demi mencapai target keuntungan finansial. Namun, bayangkan seseorang mampu mengarahkan tim sukarelawan secara efektif dalam misi penyelamatan bencana. Kita pasti tetap mengakui bahwa orang tersebut memiliki kepemimpinan, meskipun tindakannya sama sekali tidak bertujuan mencapai keuntungan finansial. Maka, definisi pakar manajemen tersebut tidak memadai.",
+      "stem": "Dalam paragraf tersebut, penulis melakukan tindakan penalaran berupa ....",
+      "proof": "Langkah 1: Pakar menetapkan syarat definisi kepemimpinan berupa tujuan mencapai keuntungan finansial.\nLangkah 2: Penulis menyajikan kasus hipotetis (seseorang yang mengarahkan tim sukarelawan dalam misi penyelamatan bencana tanpa tujuan keuntungan finansial) yang secara wajar tetap diakui sebagai kepemimpinan, sehingga definisi pakar menghasilkan konsekuensi yang berlawanan dengan intuisi yang dapat diterima.",
+      "options": [
+        {
+          "text": "menolak suatu definisi karena pakar manajemen tersebut tidak memiliki pengalaman dalam misi penyelamatan bencana.",
+          "isCorrect": false,
+          "reason": "Salah. Penulis tidak menyerang latar belakang atau pengalaman pribadi pakar manajemen."
+        },
+        {
+          "text": "menentang definisi yang diusulkan karena pendukungnya hanya mengandalkan opini mayoritas.",
+          "isCorrect": false,
+          "reason": "Salah. Tidak ada rujukan pada opini mayoritas dalam paragraf."
+        },
+        {
+          "text": "menolak suatu definisi dengan alasan istilah-istilah yang dipakai sulit diukur di lapangan.",
+          "isCorrect": false,
+          "reason": "Salah. Penulis tidak mengkritik kesulitan pengukuran istilah keuntungan finansial, melainkan ketepatan cakupannya."
+        },
+        {
+          "text": "menggunakan penerapan hipotetis suatu definisi untuk menunjukkan bahwa definisi tersebut menghasilkan konsekuensi yang berlawanan dengan intuisi yang dapat diterima.",
+          "isCorrect": true,
+          "reason": "Benar. Penulis mengajukan skenario hipotetis pemimpin sukarelawan bencana untuk menunjukkan definisi tersebut terlalu sempit secara tidak masuk akal."
+        },
+        {
+          "text": "berargumen bahwa definisi yang diusulkan terlalu longgar sehingga mencakup hal-hal yang bukan kepemimpinan.",
+          "isCorrect": false,
+          "reason": "Salah. Sebaliknya, definisi tersebut dikritik karena terlalu sempit sehingga menyingkirkan contoh yang seharusnya termasuk kepemimpinan."
+        }
+      ]
+    },
+    {
+      "id": "IND-35",
+      "batch": 16,
+      "scheme": "Kloning Sepola (SRC-IND-07) — Prinsip Pembenar Kebijakan",
+      "premise": "Pengamat teknologi kesehatan: Penerapan perangkat lunak diagnosis medis berbasis kecerdasan buatan di klinik berlangsung terlalu cepat dan pengawasannya longgar sehingga menimbulkan risiko signifikan kesalahan diagnosis pada pasien. Salah satu perangkat lunak semacam itu bahkan sudah digunakan luas ketika sebuah kajian menemukan bias kesalahan pada kelompok pasien lanjut usia. Oleh karena itu, sebelum perangkat lunak diagnosis baru mana pun digunakan di klinik, uji validasi klinis yang ketat wajib diberlakukan.",
+      "stem": "Prinsip manakah berikut ini yang, jika sah, paling kuat membenarkan penalaran pengamat teknologi kesehatan tersebut?",
+      "proof": "Langkah 1: Premis menyebut perangkat lunak diagnosis berpotensi menimbulkan risiko kesalahan diagnosis bagi pasien.\nLangkah 2: Kesimpulan mewajibkan uji validasi klinis ketat sebelum digunakan di klinik.\nLangkah 3: Prinsip penghubung yang tepat adalah tidak ada perangkat lunak medis berpotensi menimbulkan risiko bagi pasien yang boleh digunakan di klinik kecuali keamanannya telah diuji secara menyeluruh.",
+      "options": [
+        {
+          "text": "Jika suatu perangkat lunak medis tidak berpotensi menimbulkan risiko bagi pasien, perangkat itu boleh digunakan tanpa uji validasi.",
+          "isCorrect": false,
+          "reason": "Salah. Hanya membebaskan perangkat tanpa risiko, tidak mewajibkan pengujian bagi perangkat yang berisiko."
+        },
+        {
+          "text": "Jika uji ketat pada perangkat lunak yang sudah dipakai di klinik menemukan risiko kesalahan, pemakaiannya harus dihentikan.",
+          "isCorrect": false,
+          "reason": "Salah. Mengatur penghentian setelah terlanjur dipakai, bukan pencegahan sebelum dipakai."
+        },
+        {
+          "text": "Tidak ada perangkat lunak medis yang berpotensi menimbulkan risiko bagi pasien yang boleh digunakan di klinik kecuali keamanannya telah diuji secara menyeluruh.",
+          "isCorrect": true,
+          "reason": "Benar. Menjembatani langsung fakta potensi risiko kesalahan diagnosis dengan kewajiban uji validasi ketat sebelum digunakan."
+        },
+        {
+          "text": "Jika kajian ketat tidak menemukan bukti risiko pada suatu perangkat lunak medis, tidak diperlukan pengujian lanjutan.",
+          "isCorrect": false,
+          "reason": "Salah. Tidak membenarkan kewajiban uji validasi sejak awal sebelum pemakaian."
+        },
+        {
+          "text": "Perangkat lunak medis tidak boleh digunakan jika uji validasi ketat telah membuktikan bahwa perangkat itu berbahaya.",
+          "isCorrect": false,
+          "reason": "Salah. Hanya mengatur larangan setelah hasil uji keluar, bukan mewajibkan pengujian sebelum pemakaian."
+        }
+      ]
+    },
+    {
+      "id": "IND-36",
+      "batch": 16,
+      "scheme": "Kloning Sepola (SRC-IND-09) — Memperkuat Hipotesis Budaya vs. Genetika",
+      "premise": "Sebuah penelitian mengamati pola nyanyian lima koloni burung penyanyi di Pulau Timur dari satu subspesies dan dua koloni di Pulau Barat dari subspesies berbeda. Hasilnya, salah satu koloni di Pulau Timur memiliki pola nyanyian yang lebih mirip dengan koloni di Pulau Barat dibandingkan dengan sesama koloni di Pulau Timur. Oleh karena itu, pola nyanyian burung tersebut kemungkinan besar ditentukan oleh pembelajaran sosial, bukan faktor genetik.",
+      "stem": "Manakah pernyataan berikut yang, jika benar, paling kuat mendukung argumen tersebut?",
+      "proof": "Langkah 1: Argumen menyimpulkan kemiripan nyanyian lintas subspesies disebabkan oleh pembelajaran sosial, bukan genetika.\nLangkah 2: Bukti bahwa burung penyanyi tersebut memang kadang meniru pola nyanyian burung lain tanpa bergantung pada kedekatan genetiknya menyediakan mekanisme langsung terjadinya pembelajaran sosial tersebut.",
+      "options": [
+        {
+          "text": "Burung penyanyi tersebut terkadang meniru pola nyanyian burung lain, terlepas dari apakah mereka memiliki kedekatan genetik atau tidak.",
+          "isCorrect": true,
+          "reason": "Benar. Memberikan mekanisme nyata bagaimana pembelajaran sosial dapat menghasilkan kemiripan nyanyian meski berbeda subspesies genetik."
+        },
+        {
+          "text": "Koloni-koloni burung yang diteliti hidup di jenis pepohonan dengan tingkat kebisingan angin yang berbeda.",
+          "isCorrect": false,
+          "reason": "Salah. Membuka penjelasan alternatif berupa adaptasi akustik lingkungan, bukan pembelajaran sosial."
+        },
+        {
+          "text": "Burung pendatang baru di suatu koloni terkadang membawa pola nyanyian baru sekaligus membawa sifat genetik baru.",
+          "isCorrect": false,
+          "reason": "Salah. Jika nyanyian baru datang bersamaan dengan sifat genetik baru, hal ini justru menyulitkan pemisahan antara pembelajaran sosial dan genetika."
+        },
+        {
+          "text": "Kelima koloni di Pulau Timur hidup lebih berdekatan satu sama lain dibandingkan kedua koloni di Pulau Barat.",
+          "isCorrect": false,
+          "reason": "Salah. Jarak geografis tidak membuktikan bahwa kemiripan lintas pulau berasal dari pembelajaran sosial."
+        },
+        {
+          "text": "Perbedaan pola nyanyian di antara koloni burung yang diteliti cukup jelas untuk membedakan tiap koloni.",
+          "isCorrect": false,
+          "reason": "Salah. Hanya menegaskan adanya perbedaan antar koloni, tidak membuktikan penyebabnya pembelajaran sosial."
+        }
+      ]
+    },
+    {
+      "id": "IND-37",
+      "batch": 16,
+      "scheme": "Kloning Sepola (SRC-IND-10) — Prinsip Pembenar Evaluasi Dokumen",
+      "premise": "Editor panduan kerja: Meskipun kisah sejarah panjang berdirinya instansi dalam buku saku ini cukup menarik untuk dimuat dalam buletin tahunan, bagian sejarah itu seharusnya tidak dimasukkan ke dalam buku saku prosedur darurat ini. Fokus utama buku saku ini adalah kecepatan penanganan darurat, dan uraian sejarah panjang tersebut mengganggu kecepatan pegawai menemukan langkah penyelamatan.",
+      "stem": "Prinsip manakah berikut ini yang, jika sah, paling kuat mendukung penalaran editor panduan kerja tersebut?",
+      "proof": "Langkah 1: Fokus utama buku saku adalah kecepatan penanganan darurat, sedangkan uraian sejarah panjang mengganggu fokus utama tersebut.\nLangkah 2: Kesimpulannya adalah bagian sejarah itu seharusnya tidak dimasukkan ke buku saku.\nLangkah 3: Prinsip paling tepat adalah tidak boleh ada satu pun bagian dalam buku saku prosedur darurat yang mengganggu fokus utama buku saku tersebut.",
+      "options": [
+        {
+          "text": "Uraian sejarah dalam buku saku prosedur darurat tidak relevan terhadap akurasi prosedur penyelamatan.",
+          "isCorrect": false,
+          "reason": "Salah. Jika sekadar tidak relevan tanpa mengganggu, tidak sekuat prinsip larangan atas unsur yang mengganggu fokus utama."
+        },
+        {
+          "text": "Tidak boleh ada satu pun bagian dalam buku saku prosedur darurat yang mengganggu fokus utama buku saku tersebut.",
+          "isCorrect": true,
+          "reason": "Benar. Menghubungkan langsung fakta bahwa uraian sejarah mengganggu fokus utama dengan kesimpulan untuk tidak memasukkannya."
+        },
+        {
+          "text": "Sejarah instansi harus ditulis dengan gaya bahasa yang berbeda pada buletin dibandingkan pada laporan keuangan.",
+          "isCorrect": false,
+          "reason": "Salah. Tidak menjelaskan mengapa uraian sejarah harus dikeluarkan dari buku saku prosedur darurat."
+        },
+        {
+          "text": "Instansi tidak boleh menuliskan sejarah berdirinya instansi di dalam terbitan mana pun.",
+          "isCorrect": false,
+          "reason": "Salah. Terlalu ekstrem dan bertentangan dengan pernyataan editor bahwa sejarah tersebut menarik untuk buletin tahunan."
+        },
+        {
+          "text": "Pegawai baru tidak perlu mengetahui sejarah berdirinya instansi tempat mereka bekerja.",
+          "isCorrect": false,
+          "reason": "Salah. Editor tidak menolak pentingnya sejarah secara umum, hanya penempatannya di buku saku darurat."
+        }
+      ]
+    },
+    {
+      "id": "IND-38",
+      "batch": 16,
+      "scheme": "Kloning Sepola (SRC-IND-11) — Asumsi Tersirat Keputusan Layanan",
+      "premise": "Pengamat aplikasi digital: Tidak seperti kebanyakan peluncuran gim besar, peluncuran gim 'Nusantara II' tidak didahului oleh uji coba gratis bagi pemain terpilih untuk promosi. Survei menunjukkan 94 persen pemain sudah mengetahui gim ini dan sekitar 65 persen menyatakan niat pasti untuk membelinya. Oleh karena itu, pihak pengembang pasti memutuskan untuk tidak melakukan tindakan apa pun yang dapat menurunkan minat beli terhadap gim tersebut.",
+      "stem": "Penjelasan pengamat aplikasi digital tentang tidak adanya uji coba gratis tersebut bergantung pada asumsi bahwa pihak pengembang meyakini ....",
+      "proof": "Langkah 1: Fakta: tidak ada uji coba gratis. Penjelasan pengamat: pengembang tidak mau mengambil tindakan yang dapat menurunkan minat beli.\nLangkah 2: Agar penjelasan itu logis, pengembang wajib berasumsi bahwa uji coba gratis berpotensi menurunkan minat beli pemain yang sebelumnya berminat membeli gim tersebut.",
+      "options": [
+        {
+          "text": "pemain terpilih yang biasa diundang ke uji coba gratis kemungkinan besar tidak menyukai gim bertema sejarah.",
+          "isCorrect": false,
+          "reason": "Salah. Terlalu sempit dan tidak disebut dalam teks; asumsi yang dibutuhkan adalah risiko turunnya antusiasme calon pembeli secara umum."
+        },
+        {
+          "text": "gim tersebut kemungkinan besar akan dibeli sekitar 65 persen pemain bila tanpa uji coba gratis.",
+          "isCorrect": false,
+          "reason": "Salah. Tidak menjelaskan mengapa uji coba gratis dipandang berisiko menurunkan minat beli."
+        },
+        {
+          "text": "jika 94 persen pemain mengetahui perilisan gim, 94 persen pemain pasti akan membelinya.",
+          "isCorrect": false,
+          "reason": "Salah. Teks jelas membedakan 94 persen kesadaran dengan 65 persen niat pasti membeli."
+        },
+        {
+          "text": "uji coba gratis memakan biaya server sangat besar yang lebih efektif dialihkan ke potongan harga.",
+          "isCorrect": false,
+          "reason": "Salah. Pengamat menjelaskan keputusan berdasarkan risiko penurunan minat, bukan penghematan biaya server."
+        },
+        {
+          "text": "uji coba gratis gim tersebut berpotensi menurunkan minat beli pemain yang sebelumnya berminat membelinya.",
+          "isCorrect": true,
+          "reason": "Benar. Menjembatani alasan menghindari penurunan minat beli dengan keputusan meniadakan uji coba gratis."
+        }
+      ]
+    },
+    {
+      "id": "IND-39",
+      "batch": 16,
+      "scheme": "Kloning Sepola (SRC-IND-14) — Penalaran Paralel (Generalisasi ke Periode Baru)",
+      "premise": "Selama musim hujan tahun lalu, tidak ada satu pun bangunan yang menggunakan cat pelapis antiair yang mengalami kebocoran atap. Tahun ini, seluruh gedung sekolah di Kecamatan Barat telah dilapisi cat antiair. Jadi, pada musim hujan tahun ini, tidak ada gedung sekolah di Kecamatan Barat yang akan mengalami kebocoran atap.",
+      "stem": "Argumen manakah berikut ini yang memiliki pola penalaran paling serupa dengan argumen di atas?",
+      "proof": "Langkah 1: Struktur argumen asal terdiri atas tiga bagian: Premis 1 menyatakan pada periode lalu tidak ada anggota yang memakai perlindungan X mengalami kejadian buruk Y; Premis 2 menyatakan pada periode ini semua anggota kelompok Z sudah memakai perlindungan X; Kesimpulan menyatakan pada periode ini tidak ada anggota kelompok Z yang akan mengalami kejadian buruk Y.\nLangkah 2: Pilihan tentang pemakaian sarung tangan pengaman pada proyek bulan lalu yang diproyeksikan ke seluruh pekerja proyek minggu ini memiliki struktur penalaran yang persis sama.",
+      "options": [
+        {
+          "text": "Tahun lalu Sinta membeli sepeda motor yang diservis rutin. Karena Sinta pasti akan terus menyervis motornya tahun ini, motor itu kecil kemungkinannya mogok di jalan tahun ini.",
+          "isCorrect": false,
+          "reason": "Salah. Membahas satu objek tunggal dan kesimpulan probabilistik ('kecil kemungkinannya'), bukan kuantor universal 'tidak ada satu pun'."
+        },
+        {
+          "text": "Bulan lalu tidak ada peserta pelatihan hadir penuh yang gagal ujian, dan semua peserta kelas akuntansi bulan lalu hadir penuh. Jadi, tidak ada peserta kelas akuntansi bulan lalu yang gagal ujian.",
+          "isCorrect": false,
+          "reason": "Salah. Ini penalaran deduktif pada periode waktu yang sama (sama-sama bulan lalu), bukan proyeksi induktif ke periode baru."
+        },
+        {
+          "text": "Tidak ada kendaraan listrik yang mengeluarkan asap knalpot. Semua bus baru milik kota ini adalah kendaraan listrik. Jadi, tidak ada bus baru milik kota ini yang mengeluarkan asap knalpot.",
+          "isCorrect": false,
+          "reason": "Salah. Premis pertama adalah definisi umum tak berwaktu, bukan pengamatan periode lampau yang diproyeksikan ke periode baru."
+        },
+        {
+          "text": "Bulan lalu tidak ada pekerja yang memakai sarung tangan pengaman yang mengalami luka gores. Karena semua pekerja di proyek minggu ini sudah memakai sarung tangan pengaman, tidak ada satu pun pekerja di proyek minggu ini yang akan mengalami luka gores.",
+          "isCorrect": true,
+          "reason": "Benar. Struktur sama persis: memproyeksikan catatan nihil kejadian pada pengguna perlindungan di periode lalu ke seluruh kelompok pada periode baru."
+        },
+        {
+          "text": "Semua dokumen yang kita cetak kemarin sudah diperiksa, dan semua dokumen yang kita cetak kemarin ada di lemari besi. Jadi, semua dokumen di lemari besi sudah diperiksa.",
+          "isCorrect": false,
+          "reason": "Salah. Mengandung lompatan himpunan pada waktu yang sama (lemari besi mungkin berisi dokumen lain), bukan proyeksi antarwaktu."
+        }
+      ]
+    }
+  ]
+}

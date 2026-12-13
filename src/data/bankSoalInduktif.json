@@ -1,0 +1,2444 @@
+[
+  {
+    "id": "IND-01",
+    "batch": 10,
+    "subtest": "induktif",
+    "scheme": "Sumber Terverifikasi (UTBK-SNBT 2025 D-10) — Penjelasan Terbaik (IBE)",
+    "premise": "Sekolah A merupakan sekolah favorit bagi siswa di sekitarnya sebelum terjadi pergantian kepala sekolah. Dua tahun setelah pergantian kepala sekolah, sekolah tersebut menjadi kurang diminati warga di sekitarnya.",
+    "stem": "Manakah pernyataan berikut yang paling mungkin menjelaskan perbedaan kedua kondisi tersebut?",
+    "proof": "Langkah 1: Pola yang harus dijelaskan adalah perubahan dari 'diminati' menjadi 'kurang diminati' tepat setelah pergantian pimpinan.\nLangkah 2: Penjelasan terbaik (IBE) harus menunjuk faktor negatif yang berubah setelah pergantian pimpinan dan relevan dengan minat warga.\nLangkah 3: Opsi bahwa di bawah pimpinan baru sekolah tidak mempertahankan kompetensi guru menjelaskan langsung penurunan kualitas dan minat warga setelah pergantian pimpinan.",
+    "options": [
+      {
+        "text": "Sekolah tersebut tidak pernah mendapatkan pemeriksaan dari dewan pengawas sekolah.",
+        "isCorrect": false,
+        "reason": "Salah. Kondisi yang sama-sama tidak pernah terjadi sejak dulu tidak menjelaskan perbedaan sebelum dan sesudah pergantian pimpinan."
+      },
+      {
+        "text": "Dari dulu hingga sekarang, sekolah sering memprioritaskan lomba-lomba nonakademik.",
+        "isCorrect": false,
+        "reason": "Salah. Faktor yang konstan ('dari dulu hingga sekarang') tidak dapat menjelaskan perubahan kondisi antara sebelum dan sesudah pergantian pimpinan."
+      },
+      {
+        "text": "Fasilitas sekolah tidak mengalami perubahan sebelum dan sesudah pergantian pimpinan.",
+        "isCorrect": false,
+        "reason": "Salah. Faktor yang tidak berubah tidak dapat menjadi penyebab perubahan tingkat minat warga."
+      },
+      {
+        "text": "Pada awal kepemimpinan kepala sekolah yang baru, ada banyak program unggulan yang diusulkan.",
+        "isCorrect": false,
+        "reason": "Salah. Usulan program unggulan justru cenderung menarik minat, bukan menjelaskan penurunan minat."
+      },
+      {
+        "text": "Di bawah pimpinan yang baru, sekolah tersebut tidak mempertahankan kompetensi gurunya.",
+        "isCorrect": true,
+        "reason": "Benar. Menjelaskan langsung perubahan negatif yang terjadi setelah pergantian pimpinan dan berdampak pada minat pendaftar."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "IND-02",
+    "batch": 10,
+    "subtest": "induktif",
+    "scheme": "Sumber Terverifikasi (UTBK-SNBT 2025 D-11) — Asumsi / Dasar Argumen",
+    "premise": "Pengembangan perusahaan rintisan (start-up) kini menjadi pilihan anak muda sebagai bisnis alternatif yang menjanjikan. Banyak di antara mereka yang berhasil mendapatkan pendanaan sehingga mampu mengembangkan bisnisnya secara masif. Para pengamat menjelaskan bahwa kegiatan tersebut telah mampu mengurangi jumlah pengangguran.",
+    "stem": "Berdasarkan informasi tersebut, manakah pernyataan yang paling mungkin mendasari argumen para pengamat?",
+    "proof": "Langkah 1: Premis menyebut pengembangan bisnis rintisan secara masif; kesimpulan pengamat menyebut kegiatan itu mengurangi jumlah pengangguran.\nLangkah 2: Jembatan logis antara 'bisnis berkembang masif' dan 'pengangguran berkurang' adalah penyerapan tenaga kerja.\nLangkah 3: Jadi dasar argumen yang paling kuat adalah bahwa bisnis rintisan membutuhkan banyak tenaga kerja.",
+    "options": [
+      {
+        "text": "Bisnis perusahaan rintisan membutuhkan banyak tenaga kerja.",
+        "isCorrect": true,
+        "reason": "Benar. Menjadi jembatan logis langsung antara ekspansi masif bisnis rintisan dan penurunan angka pengangguran."
+      },
+      {
+        "text": "Mengembangkan perusahaan rintisan bukan sekadar penyaluran hobi.",
+        "isCorrect": false,
+        "reason": "Salah. Motivasi bisnis versus hobi tidak secara langsung menghubungkan ekspansi usaha dengan penurunan pengangguran."
+      },
+      {
+        "text": "Anak muda memiliki potensi besar untuk berinovasi di bidang teknologi.",
+        "isCorrect": false,
+        "reason": "Salah. Potensi inovasi tidak otomatis berarti terciptanya lapangan kerja yang mengurangi pengangguran."
+      },
+      {
+        "text": "Anak muda membutuhkan pendanaan untuk memulai bisnis mereka.",
+        "isCorrect": false,
+        "reason": "Salah. Kebutuhan pendanaan tidak otomatis menjelaskan mengapa jumlah pengangguran berkurang."
+      },
+      {
+        "text": "Perusahaan rintisan tidak lagi hanya dipandang sebagai sebuah bisnis.",
+        "isCorrect": false,
+        "reason": "Salah. Di luar cakupan data dan tidak menjelaskan mekanisme berkurangnya pengangguran."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "IND-03",
+    "batch": 10,
+    "subtest": "induktif",
+    "scheme": "Sumber Terverifikasi (UTBK-SNBT 2025 D-12) — Memperkuat Pernyataan Ahli",
+    "premise": "Ahli 1 menyatakan bahwa keamanan siber Negara P lebih baik dibandingkan dengan Negara Q. Ahli 2 menyatakan bahwa Negara Q masih banyak bergantung secara teknologi kepada pihak asing. Data dari organisasi telekomunikasi internasional menunjukkan bahwa tingkat peretasan data komputer di Negara Q lebih tinggi dibandingkan dengan Negara P.",
+    "stem": "Manakah pernyataan yang paling tepat mengenai data organisasi telekomunikasi internasional tersebut?",
+    "proof": "Langkah 1: Ahli 1 membandingkan keamanan siber Negara P (> Negara Q). Ahli 2 membahas ketergantungan teknologi asing di Negara Q.\nLangkah 2: Data menunjukkan tingkat peretasan di Negara Q lebih tinggi daripada Negara P—ini merupakan indikator langsung lemahnya keamanan siber Negara Q dibanding Negara P.\nLangkah 3: Oleh karena itu, data tersebut memperkuat pernyataan Ahli 1.",
+    "options": [
+      {
+        "text": "Memperlemah pernyataan Ahli 2.",
+        "isCorrect": false,
+        "reason": "Salah. Data peretasan tidak menyangkal ketergantungan teknologi asing di Negara Q."
+      },
+      {
+        "text": "Tidak relevan dengan pernyataan Ahli 1 dan Ahli 2.",
+        "isCorrect": false,
+        "reason": "Salah. Tingkat peretasan komputer berkaitan langsung dengan keamanan siber yang dibahas Ahli 1."
+      },
+      {
+        "text": "Memperkuat pernyataan Ahli 2.",
+        "isCorrect": false,
+        "reason": "Salah. Data peretasan tidak menjelaskan apakah pelakunya pihak asing atau apakah Negara Q bergantung pada teknologi asing."
+      },
+      {
+        "text": "Memperlemah pernyataan Ahli 1.",
+        "isCorrect": false,
+        "reason": "Salah. Data justru sejalan dengan pernyataan Ahli 1, bukan bertentangan."
+      },
+      {
+        "text": "Memperkuat pernyataan Ahli 1.",
+        "isCorrect": true,
+        "reason": "Benar. Tingkat peretasan yang lebih rendah di Negara P dibanding Negara Q menjadi bukti empiris pendukung klaim Ahli 1."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "IND-04",
+    "batch": 10,
+    "subtest": "induktif",
+    "scheme": "Sumber Terverifikasi (UTBK-SNBT 2025 B-12) — Memperlemah Pernyataan Ahli",
+    "premise": "Ahli 1 menyatakan bahwa kualitas pelayanan medis di Negara X lebih baik dibandingkan dengan Negara Y. Ahli 2 menyatakan bahwa Negara Y kurang menekankan promosi kesehatan pada masyarakat. Data terbaru menunjukkan bahwa jumlah rumah sakit berakreditasi A di Negara Y lebih banyak dibandingkan dengan Negara X.",
+    "stem": "Manakah pernyataan yang paling tepat mengenai data terbaru tersebut?",
+    "proof": "Langkah 1: Ahli 1 mengklaim kualitas pelayanan medis Negara X lebih baik daripada Negara Y.\nLangkah 2: Data menunjukkan rumah sakit berakreditasi A (indikator standar kualitas pelayanan medis) justru lebih banyak di Negara Y.\nLangkah 3: Fakta ini berlawanan dengan klaim Ahli 1 sehingga memperlemah pernyataan Ahli 1.",
+    "options": [
+      {
+        "text": "Tidak relevan dengan pernyataan Ahli 1 dan Ahli 2.",
+        "isCorrect": false,
+        "reason": "Salah. Akreditasi rumah sakit relevan langsung dengan kualitas pelayanan medis yang diklaim Ahli 1."
+      },
+      {
+        "text": "Memperkuat pernyataan Ahli 1.",
+        "isCorrect": false,
+        "reason": "Salah. Data justru mengunggulkan Negara Y, berlawanan dengan klaim Ahli 1."
+      },
+      {
+        "text": "Memperlemah pernyataan Ahli 2.",
+        "isCorrect": false,
+        "reason": "Salah. Banyaknya rumah sakit terakreditasi A tidak otomatis membuktikan promosi kesehatan masyarakat sudah kuat."
+      },
+      {
+        "text": "Memperlemah pernyataan Ahli 1.",
+        "isCorrect": true,
+        "reason": "Benar. Lebih banyaknya rumah sakit berakreditasi A di Negara Y menjadi bukti yang menantang klaim Ahli 1."
+      },
+      {
+        "text": "Memperkuat pernyataan Ahli 2.",
+        "isCorrect": false,
+        "reason": "Salah. Akreditasi rumah sakit tidak mengukur intensitas promosi kesehatan masyarakat."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "IND-05",
+    "batch": 10,
+    "subtest": "induktif",
+    "scheme": "Sumber Terverifikasi (UTBK-SNBT 2025 D-14) — Perkiraan / Prediksi Paling Mungkin",
+    "premise": "Desa T mengalami peningkatan polusi udara yang signifikan dalam beberapa waktu terakhir. Polusi ini ditandai dengan lapisan debu yang semakin tebal menyelimuti jalan dan pepohonan. Kondisi tersebut diikuti dengan peningkatan risiko penyakit gangguan saluran pernapasan pada warga. Namun, berdasarkan pengamatan, banyak warga Desa T tetap beraktivitas di luar rumah tanpa perlindungan.",
+    "stem": "Berdasarkan informasi tersebut, peristiwa manakah yang paling mungkin terjadi di Desa T?",
+    "proof": "Langkah 1: Terdapat dua fakta kunci yang saling menguatkan: (a) polusi debu tebal meningkatkan risiko gangguan saluran pernapasan, dan (b) banyak warga tetap beraktivitas di luar tanpa perlindungan.\nLangkah 2: Perkiraan paling berpeluang benar (induktif) dari gabungan kedua fakta tersebut adalah meningkatnya jumlah warga Desa T yang mengalami gangguan saluran pernapasan.",
+    "options": [
+      {
+        "text": "Warga Desa T sudah pasti kebal terhadap udara dan jalan yang berdebu.",
+        "isCorrect": false,
+        "reason": "Salah. Klaim 'pasti kebal' bertentangan dengan data bahwa risiko penyakit justru meningkat."
+      },
+      {
+        "text": "Sebelum polusi terjadi, tidak ada warga yang beraktivitas di luar rumah.",
+        "isCorrect": false,
+        "reason": "Salah. Tidak ada data yang mendukung klaim ekstrem bahwa warga sebelumnya tidak pernah keluar rumah."
+      },
+      {
+        "text": "Tidak ada warga yang mengalami gangguan saluran pernapasan sebelum polusi terjadi.",
+        "isCorrect": false,
+        "reason": "Salah. Klaim mutlak 'tidak ada' melampaui data; peningkatan risiko tidak berarti sebelumnya nol kasus."
+      },
+      {
+        "text": "Banyak warga Desa T diperkirakan akan mengalami gangguan saluran pernapasan.",
+        "isCorrect": true,
+        "reason": "Benar. Merupakan proyeksi logis langsung dari paparan polusi tinggi yang tidak disertai perlindungan."
+      },
+      {
+        "text": "Polusi udara di Desa T disebabkan oleh jalan dan pepohonan yang berdebu.",
+        "isCorrect": false,
+        "reason": "Salah. Terbalik secara kausal; debu di jalan dan pepohonan adalah tanda/dampak polusi, bukan penyebabnya."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "IND-06",
+    "batch": 10,
+    "subtest": "induktif",
+    "scheme": "Sumber Terverifikasi (UTBK-SNBT 2025 D-17) — Memperkuat Klaim Kausal",
+    "premise": "Pengelola kantin di Sekolah X menyatakan bahwa tingkat penjualan makanan di kantin mengalami penurunan drastis dalam satu minggu terakhir. Menurutnya, hal ini disebabkan oleh fenomena siswa yang lebih suka membawa bekal sendiri dari rumah.",
+    "stem": "Manakah pernyataan berikut yang, jika benar, paling memperkuat pernyataan pengelola kantin?",
+    "proof": "Langkah 1: Fenomena yang dijelaskan adalah penurunan penjualan yang baru terjadi secara drastis dalam satu minggu terakhir.\nLangkah 2: Untuk memperkuat klaim bahwa 'membawa bekal' adalah penyebabnya, perlu bukti bahwa kebiasaan membawa bekal memang baru meningkat pada periode yang sama (belakangan ini).\nLangkah 3: Opsi bahwa jumlah siswa yang membawa bekal bertambah belakangan ini menyelaraskan waktu sebab dan akibat.",
+    "options": [
+      {
+        "text": "Sejak tahun lalu, para siswa Sekolah X sudah terbiasa membawa bekal sendiri.",
+        "isCorrect": false,
+        "reason": "Salah. Jika sudah terjadi sejak tahun lalu (konstan), hal itu justru memperlemah penjelasan atas penurunan drastis baru minggu ini."
+      },
+      {
+        "text": "Jumlah siswa Sekolah X yang membawa bekal sendiri dari rumah bertambah belakangan ini.",
+        "isCorrect": true,
+        "reason": "Benar. Menunjukkan adanya peningkatan faktor penyebab pada periode waktu yang sejajar dengan turunnya penjualan kantin."
+      },
+      {
+        "text": "Pengelola kantin di Sekolah X hanya berjualan pada hari-hari masuk sekolah.",
+        "isCorrect": false,
+        "reason": "Salah. Jadwal operasional rutin tidak menjelaskan penurunan drastis penjualan minggu terakhir."
+      },
+      {
+        "text": "Siswa sekolah lain tidak tertarik membawa bekal sendiri dari rumah.",
+        "isCorrect": false,
+        "reason": "Salah. Kondisi sekolah lain tidak relevan untuk menjelaskan penurunan penjualan di Sekolah X."
+      },
+      {
+        "text": "Tidak semua siswa Sekolah X membawa bekal sendiri dari rumah.",
+        "isCorrect": false,
+        "reason": "Salah. Fakta ini tidak menjelaskan mengapa penjualan turun drastis dalam satu minggu terakhir."
+      }
+    ],
+    "moduleIdx": 10
+  },
+  {
+    "id": "IND-07",
+    "batch": 10,
+    "subtest": "induktif",
+    "scheme": "Sumber Terverifikasi (LSAT 2024 LR Q1 / Think Again III) — Cacat Bukti Anekdotal & Bias Sampel",
+    "premise": "Seorang kolumnis menulis: 'Bahaya konsumsi alkohol terlalu dibesar-besarkan oleh media kesehatan. Kita selalu mendengar bahwa alkohol dapat memperpendek usia seseorang, padahal kakek saya mengonsumsi alkohol berat sepanjang hidupnya dan tetap hidup hingga usia 95 tahun.'",
+    "stem": "Penalaran kolumnis tersebut paling rentan dikritik karena ....",
+    "proof": "Langkah 1: Klaim media kesehatan adalah klaim umum berbasis kecenderungan populasi (alkohol meningkatkan risiko usia lebih pendek).\nLangkah 2: Kolumnis menyangkal klaim umum tersebut hanya dengan 1 contoh pribadi (kakeknya sendiri).\nLangkah 3: Dalam kriteria Think Again III (Generalisasi Sampel), menggunakan satu kasus anekdotal untuk membantah kecenderungan statistik umum adalah cacat sampel terlalu kecil/anekdotal.",
+    "options": [
+      {
+        "text": "hanya mengandalkan bukti anekdotal tunggal untuk membantah klaim umum.",
+        "isCorrect": true,
+        "reason": "Benar. Satu contoh individu (sampel n=1) tidak memadai untuk menyangkal klaim kecenderungan statistik pada populasi."
+      },
+      {
+        "text": "hanya membahas lamanya usia hidup, bukan kualitas hidup seseorang.",
+        "isCorrect": false,
+        "reason": "Salah. Media kesehatan yang dibantah memang membahas pemendekan usia, sehingga titik lemah logisnya tetap pada bukti anekdotal."
+      },
+      {
+        "text": "tidak membahas aspek moral dari kebiasaan mengonsumsi alkohol.",
+        "isCorrect": false,
+        "reason": "Salah. Perdebatan ini soal dampak kesehatan dan usia, bukan penilaian moral."
+      },
+      {
+        "text": "mencampuradukkan penyebab suatu fenomena dengan akibat dari fenomena tersebut.",
+        "isCorrect": false,
+        "reason": "Salah. Kolumnis tidak membalik sebab dan akibat; ia menolak hubungan kausal hanya dengan satu pengecualian."
+      },
+      {
+        "text": "gagal mempertimbangkan faktor lain selain alkohol yang dapat memperpendek usia.",
+        "isCorrect": false,
+        "reason": "Salah. Cacat utamanya bukan lupa faktor lain, melainkan membantah tren umum memakai satu contoh pribadi."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "IND-08",
+    "batch": 10,
+    "subtest": "induktif",
+    "scheme": "Sumber Terverifikasi (LSAT 2024 LR Q4 / Think Again III) — Penjelasan Terbaik atas Kontras Data (IBE)",
+    "premise": "Sebuah metode ekstraksi kafein dari kopi tanpa merusak cita rasa kopi telah diperkenalkan beberapa tahun lalu. Namun, ketika kopi tanpa kafein hasil metode tersebut pertama kali dipasarkan, banyak penikmat kopi melaporkan bahwa rasanya cukup buruk.",
+    "stem": "Manakah pernyataan berikut yang, jika benar, paling membantu menjelaskan ketidaksesuaian kedua fakta tersebut?",
+    "proof": "Langkah 1: Kontras yang harus dijelaskan: metode ekstraksinya tidak merusak rasa, tetapi produk kopi yang beredar saat itu rasanya buruk.\nLangkah 2: Penjelasan terbaik (IBE) harus menemukan faktor lain selain proses ekstraksi yang membuat rasanya buruk pada masa awal peluncuran.\nLangkah 3: Jika pada tahun-tahun awal produsen hanya memakai biji kopi berkualitas rendah untuk produk tanpa kafein, maka rasa buruk berasal dari bahan bakunya, bukan dari metode ekstraksinya.",
+    "options": [
+      {
+        "text": "Persentase penikmat kopi yang hanya meminum kopi tanpa kafein saat ini jauh lebih besar daripada saat metode itu diperkenalkan.",
+        "isCorrect": false,
+        "reason": "Salah. Pertumbuhan pasar saat ini tidak menjelaskan mengapa rasanya buruk saat pertama kali dipasarkan."
+      },
+      {
+        "text": "Pada tahun-tahun awal metode tersebut diperkenalkan, produsen kopi hanya memakai biji kopi berkualitas rendah untuk produk tanpa kafein.",
+        "isCorrect": true,
+        "reason": "Benar. Menjelaskan kontras secara tuntas: proses ekstraksinya baik, tetapi bahan baku biji kopinya memang berkualitas rendah."
+      },
+      {
+        "text": "Banyak penikmat kopi tidak mau meminum kopi tanpa kafein meskipun rasanya sama enak dengan kopi biasa.",
+        "isCorrect": false,
+        "reason": "Salah. Keengganan membeli tidak menjelaskan mengapa orang yang sudah mencicipinya melaporkan rasanya buruk."
+      },
+      {
+        "text": "Kopi tanpa kafein yang diproses dengan metode tersebut umumnya dijual lebih mahal daripada kopi biasa.",
+        "isCorrect": false,
+        "reason": "Salah. Harga jual lebih mahal tidak menjelaskan mengapa rasa kopi tersebut dinilai buruk."
+      },
+      {
+        "text": "Cita rasa segala jenis kopi dapat dipengaruhi oleh makanan yang dikonsumsi bersamaan dengannya.",
+        "isCorrect": false,
+        "reason": "Salah. Berlaku umum untuk semua kopi, tidak menjelaskan mengapa kopi tanpa kafein secara khusus dilaporkan berasa buruk."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "IND-09",
+    "batch": 10,
+    "subtest": "induktif",
+    "scheme": "Sumber Terverifikasi (LSAT 2024 LR Q5 / Think Again III) — Memperlemah Klaim Kausal (Variabel Perancu)",
+    "premise": "Peneliti memberikan kartu remi kepada 18 responden, lalu meminta mereka berbohong kepada komputer mengenai identitas kartu tersebut saat menjalani pemindaian otak fMRI. Ketika responden berbohong, pemindaian menunjukkan peningkatan aktivitas pada beberapa area otak yang diketahui terstimulasi oleh stres. Temuan ini digunakan untuk menyimpulkan bahwa fMRI dapat menjadi dasar alat pendeteksi kebohongan yang efektif.",
+    "stem": "Manakah pernyataan berikut yang, jika benar, paling memperlemah argumen tersebut?",
+    "proof": "Langkah 1: Argumen mengasumsikan bahwa sinyal stres pada fMRI dapat membedakan orang yang berbohong dari orang yang berkata jujur.\nLangkah 2: Agar efektif sebagai pendeteksi kebohongan, pola aktivitas otak saat berbohong harus berbeda dari saat berkata jujur.\nLangkah 3: Jika responden yang berkata jujur juga menunjukkan reaksi stres otak yang serupa, maka fMRI tidak bisa membedakan kebohongan dari kejujuran—ini menghancurkan kesimpulan argumen.",
+    "options": [
+      {
+        "text": "Tingkat stres saat berbohong berbeda-beda antarindividu dan dipengaruhi oleh situasi saat kebohongan diucapkan.",
+        "isCorrect": false,
+        "reason": "Salah. Variasi tingkat stres hanya menuntut kalibrasi, tidak sekuat bukti bahwa orang jujur menghasilkan pola stres yang sama."
+      },
+      {
+        "text": "Sebagian besar orang menganggap berbohong dalam situasi eksperimen laboratorium sebagai tindakan tidak etis.",
+        "isCorrect": false,
+        "reason": "Salah. Pandangan etis responden tidak meniadakan kemampuan pemindaian mendeteksi respons otak."
+      },
+      {
+        "text": "Mengucapkan kebohongan yang direncanakan dengan matang menimbulkan stres lebih rendah daripada berbohong secara spontan.",
+        "isCorrect": false,
+        "reason": "Salah. Masih menunjukkan adanya stres saat berbohong, tidak membantah daya pembeda terhadap kejujuran."
+      },
+      {
+        "text": "Reaksi stres pada otak responden yang berkata jujur serupa dengan reaksi stres pada otak responden yang berbohong.",
+        "isCorrect": true,
+        "reason": "Benar. Jika sinyal stres juga muncul serupa saat berkata jujur, alat tersebut gagal membedakan kebohongan dari kejujuran."
+      },
+      {
+        "text": "Metode pendeteksi kebohongan yang sudah ada sebelumnya, seperti poligraf, belum terbukti sepenuhnya andal.",
+        "isCorrect": false,
+        "reason": "Salah. Kelemahan poligraf tidak melemahkan potensi efektivitas fMRI."
+      }
+    ],
+    "moduleIdx": 10
+  },
+  {
+    "id": "IND-10",
+    "batch": 10,
+    "subtest": "induktif",
+    "scheme": "Sumber Terverifikasi (LSAT 2024 LR Q6 / Think Again III) — Asumsi Kausal Kontrafaktual",
+    "premise": "Sejumlah pejabat membantah bahwa kebijakan mereka menyebabkan kerusakan lingkungan yang serius. Namun, fakta menunjukkan sebaliknya. Tahun lalu, atas desakan perusahaan tambang tertentu, pemerintah mencabut peraturan lama yang melarang pembuangan limbah tambang ke aliran sungai. Sejak saat itu, ratusan kilometer aliran sungai penting tertimbun limbah tambang.",
+    "stem": "Argumen di atas bergantung pada asumsi manakah berikut ini?",
+    "proof": "Langkah 1: Argumen menyimpulkan bahwa pencabutan larangan (kebijakan pemerintah) adalah penyebab tertimbunnya ratusan kilometer sungai oleh limbah tambang.\nLangkah 2: Dalam penalaran kausal (Think Again III), klaim 'X menyebabkan Y' mengasumsikan kondisi kontrafaktual: seandainya X tidak terjadi (larangan tidak dicabut), maka Y tidak akan terjadi sebesar itu.\nLangkah 3: Jika tanpa pencabutan larangan pun jumlah limbah yang dibuang ke sungai tetap sama banyak, argumen langsung runtuh.",
+    "options": [
+      {
+        "text": "Para pejabat yang membantah tersebut sebenarnya tidak mempercayai pernyataan mereka sendiri.",
+        "isCorrect": false,
+        "reason": "Salah. Niat atau keyakinan pribadi pejabat tidak memengaruhi benar-tidaknya hubungan kausal kebijakan terhadap sungai."
+      },
+      {
+        "text": "Pemerintah pada umumnya lebih responsif terhadap tekanan industri tambang daripada aktivis lingkungan.",
+        "isCorrect": false,
+        "reason": "Salah. Kecenderungan umum pemerintah tidak dibutuhkan untuk membuktikan dampak satu kebijakan spesifik ini."
+      },
+      {
+        "text": "Tanpa desakan perusahaan tambang, pemerintah tidak akan mencabut larangan pembuangan limbah tersebut.",
+        "isCorrect": false,
+        "reason": "Salah. Alasan di balik pencabutan tidak menentukan apakah pencabutan itu sendiri menyebabkan kerusakan sungai."
+      },
+      {
+        "text": "Seandainya larangan pembuangan limbah tambang ke sungai tidak dicabut, limbah tambang yang masuk ke sungai akan jauh lebih sedikit.",
+        "isCorrect": true,
+        "reason": "Benar. Ini asumsi kausal kontrafaktual yang wajib berlaku agar pencabutan larangan dapat disebut penyebab kerusakan sungai."
+      },
+      {
+        "text": "Perusahaan tambang yang mendesak pencabutan larangan termasuk pihak yang menimbun sungai dengan limbah.",
+        "isCorrect": false,
+        "reason": "Salah. Siapa pun pelaku pembuangannya, argumen tetap hanya butuh kepastian bahwa pencabutan aturan itulah yang memicu penimbunan."
+      }
+    ],
+    "moduleIdx": 10
+  },
+  {
+    "id": "IND-11",
+    "batch": 10,
+    "subtest": "induktif",
+    "scheme": "Sumber Terverifikasi (LSAT 2024 LR Q7) — Memperkuat Argumen",
+    "premise": "Seorang kritikus musik menyatakan: 'Secara umum pada pianis konser, semakin terkenal seorang musisi, semakin besar pula kepuasan penontonnya. Menurut saya, hal ini wajar dan tidak seharusnya memicu sikap sinis terhadap kemampuan penonton dalam membedakan permainan musik yang bagus dan yang buruk.'",
+    "stem": "Manakah pernyataan berikut yang, jika benar, paling kuat mendukung pandangan kritikus tersebut?",
+    "proof": "Langkah 1: Sikap sinis muncul jika orang mengira penonton hanya terpukau oleh ketenaran, bukan kualitas permainan.\nLangkah 2: Kritikus berpendapat kepuasan penonton terhadap pianis terkenal tidak berarti penonton gagal menilai kualitas.\nLangkah 3: Jika ketenaran pianis memang biasanya mencerminkan bakat/kualitas musiknya, maka wajar bila pianis yang lebih terkenal juga bermain lebih baik dan memberi kepuasan lebih tinggi.",
+    "options": [
+      {
+        "text": "Beberapa pianis konser terbaik tidak dikenal luas oleh masyarakat umum.",
+        "isCorrect": false,
+        "reason": "Salah. Fakta bahwa ada pianis hebat yang tidak terkenal tidak membuktikan bahwa pianis terkenal disukai karena kualitasnya."
+      },
+      {
+        "text": "Secara umum, semakin terkenal seorang pianis, semakin besar jumlah penonton yang hadir di konsernya.",
+        "isCorrect": false,
+        "reason": "Salah. Jumlah penonton yang hadir tidak membuktikan apakah penonton mampu membedakan permainan bagus dan buruk."
+      },
+      {
+        "text": "Ketenaran para pianis konser biasanya memang mencerminkan kualitas dan bakat bermusik mereka.",
+        "isCorrect": true,
+        "reason": "Benar. Menghubungkan ketenaran dengan kualitas sehingga kepuasan penonton terhadap pianis terkenal mencerminkan penilaian kualitas yang wajar."
+      },
+      {
+        "text": "Para pianis konser terbaik sering membawakan karya musik yang sulit diapresiasi oleh penonton.",
+        "isCorrect": false,
+        "reason": "Salah. Ini justru membuat penonton tampak lebih sulit menikmati pianis terbaik, bukan mendukung klaim kritikus."
+      },
+      {
+        "text": "Bahkan pianis konser terbaik sekalipun tidak selalu tampil konsisten pada setiap pertunjukan.",
+        "isCorrect": false,
+        "reason": "Salah. Ketidakkonsistenan penampilan tidak memperkuat kemampuan penonton menilai kualitas."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "IND-12",
+    "batch": 10,
+    "subtest": "induktif",
+    "scheme": "Sumber Terverifikasi (LSAT 2024 LR Q8 / Think Again III) — Melengkapi Penjelasan Paling Didukung Data",
+    "premise": "Para ilmuwan menemukan sisa beberapa spesies tungau yang terperangkap di batuan sebuah gua di dataran tinggi. Penanggalan radioaktif menunjukkan tungau tersebut terperangkap sekitar 2.000 tahun lalu. Spesies tungau tersebut kini tidak lagi hidup di sekitar gua itu, tetapi ditemukan beberapa kilometer dari sana di wilayah yang bersuhu lebih dingin. Oleh karena itu, wilayah di sekitar gua tersebut kemungkinan bersuhu lebih dingin pada 2.000 tahun lalu, sebab ....",
+    "stem": "Kesimpulan argumen tersebut paling kuat didukung apabila kalimat di atas dilengkapi dengan pernyataan ....",
+    "proof": "Langkah 1: Fakta: 2.000 tahun lalu tungau hidup di sekitar gua; sekarang hanya hidup di wilayah yang lebih dingin.\nLangkah 2: Kesimpulan: 2.000 tahun lalu gua itu lebih dingin.\nLangkah 3: Inferensi ini kuat hanya jika keberadaan spesies tungau tersebut sangat terikat pada rentang suhu/iklim spesifik (tidak bisa bertahan di iklim hangat).",
+    "options": [
+      {
+        "text": "spesies tungau tersebut belum hidup di sekitar gua itu jauh sebelum 2.000 tahun lalu.",
+        "isCorrect": false,
+        "reason": "Salah. Kapan spesies itu pertama kali muncul tidak membuktikan suhu gua pada 2.000 tahun lalu."
+      },
+      {
+        "text": "spesies tungau yang ditemukan di batuan tersebut hanya dapat bertahan hidup pada kondisi iklim yang sangat spesifik.",
+        "isCorrect": true,
+        "reason": "Benar. Jika spesies itu hanya mampu hidup pada iklim spesifik (dingin), keberadaannya 2.000 tahun lalu kuat mendukung bahwa gua itu dulunya lebih dingin."
+      },
+      {
+        "text": "jumlah spesies tungau yang hidup di sekitar gua saat ini lebih sedikit daripada 2.000 tahun lalu.",
+        "isCorrect": false,
+        "reason": "Salah. Berkurangnya jumlah spesies secara umum tidak secara spesifik menunjuk suhu sebagai penyebabnya."
+      },
+      {
+        "text": "spesies tungau yang ditemukan di batuan tersebut hanya hidup di daerah dataran tinggi.",
+        "isCorrect": false,
+        "reason": "Salah. Gua tersebut sudah berada di dataran tinggi, sehingga faktor ketinggian tidak menjelaskan mengapa tungau itu kini pindah ke tempat lebih dingin."
+      },
+      {
+        "text": "wilayah lebih dingin beberapa kilometer dari gua tersebut juga memiliki iklim yang sedikit lebih basah.",
+        "isCorrect": false,
+        "reason": "Salah. Menambahkan variabel kelembapan justru membuka penjelasan alternatif selain suhu dingin."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "IND-13",
+    "batch": 10,
+    "subtest": "induktif",
+    "scheme": "Kloning Sepola (IND-01 / IBE) — Penjelasan Perubahan Kinerja Layanan Publik",
+    "premise": "Kantor Pelayanan Terpadu Kecamatan M sebelumnya selalu mendapat skor kepuasan masyarakat tertinggi di kabupaten selama lima tahun berturut-turut. Enam bulan setelah sistem antrean daring baru diterapkan, skor kepuasan masyarakat di kantor tersebut turun drastis.",
+    "stem": "Manakah pernyataan berikut yang paling mungkin menjelaskan penurunan skor kepuasan tersebut?",
+    "proof": "Langkah 1: Perubahan drastis terjadi tepat setelah penerapan sistem antrean daring baru.\nLangkah 2: Penjelasan terbaik (IBE) harus menunjuk masalah yang muncul bersama sistem baru tersebut dan berdampak langsung pada pengalaman warga.\nLangkah 3: Jika sistem antrean daring baru sering mengalami gangguan teknis sehingga waktu tunggu pemohon justru makin lama, penurunan kepuasan terjawab langsung.",
+    "options": [
+      {
+        "text": "Jumlah loket fisik pelayanan tidak mengalami perubahan sebelum dan sesudah penerapan sistem baru.",
+        "isCorrect": false,
+        "reason": "Salah. Kondisi yang tidak berubah tidak dapat menjadi penyebab penurunan skor secara tiba-tiba."
+      },
+      {
+        "text": "Pada bulan pertama penerapan, pihak kecamatan memasang banyak spanduk sosialisasi antrean daring.",
+        "isCorrect": false,
+        "reason": "Salah. Sosialisasi justru bertujuan membantu warga, bukan menjelaskan penurunan kepuasan selama enam bulan."
+      },
+      {
+        "text": "Sejak lima tahun lalu, lokasi kantor kecamatan memang agak jauh dari jalan raya utama.",
+        "isCorrect": false,
+        "reason": "Salah. Faktor konstan yang sudah ada sejak lima tahun lalu tidak dapat menjelaskan perubahan baru enam bulan terakhir."
+      },
+      {
+        "text": "Jam buka layanan kantor kecamatan tetap dimulai pukul 08.00 WIB setiap hari kerja.",
+        "isCorrect": false,
+        "reason": "Salah. Jadwal yang konstan tidak menjelaskan perubahan skor kepuasan masyarakat."
+      },
+      {
+        "text": "Sistem antrean daring baru sering mengalami gangguan teknis sehingga waktu tunggu warga menjadi lebih lama.",
+        "isCorrect": true,
+        "reason": "Benar. Menjelaskan secara langsung faktor negatif yang muncul bersamaan dengan sistem baru dan menurunkan kepuasan."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "IND-14",
+    "batch": 10,
+    "subtest": "induktif",
+    "scheme": "Kloning Sepola (IND-02) — Asumsi / Dasar Argumen Kebijakan",
+    "premise": "Pemerintah daerah memperluas jaringan bus listrik gratis ke seluruh kawasan pinggiran kota pada tahun ini. Jumlah penumpang harian meningkat dua kali lipat dalam tiga bulan pertama. Pengamat transportasi menyatakan bahwa kebijakan tersebut berhasil menurunkan tingkat kemacetan di jalan utama kota.",
+    "stem": "Berdasarkan informasi tersebut, manakah pernyataan yang paling mungkin mendasari argumen pengamat transportasi?",
+    "proof": "Langkah 1: Premis: penumpang bus listrik gratis meningkat dua kali lipat. Kesimpulan: kemacetan di jalan utama menurun.\nLangkah 2: Penambahan penumpang bus hanya mengurangi kemacetan jika sebagian besar penumpang baru tersebut beralih dari kendaraan pribadi (bukan sebelumnya pejalan kaki atau penumpang angkutan umum lain).",
+    "options": [
+      {
+        "text": "Biaya operasional bus listrik lebih hemat dibandingkan bus berbahan bakar solar.",
+        "isCorrect": false,
+        "reason": "Salah. Efisiensi biaya operasional tidak berhubungan langsung dengan berkurangnya kemacetan lalu lintas."
+      },
+      {
+        "text": "Warga pinggiran kota menyukai tarif gratis yang diberikan pemerintah daerah.",
+        "isCorrect": false,
+        "reason": "Salah. Kesukaan terhadap tarif gratis hanya menjelaskan naiknya penumpang, bukan apakah mereka beralih dari kendaraan pribadi."
+      },
+      {
+        "text": "Sebagian besar penumpang baru bus listrik tersebut sebelumnya menggunakan kendaraan pribadi di jalan utama.",
+        "isCorrect": true,
+        "reason": "Benar. Menjadi jembatan logis wajib agar kenaikan penumpang bus berujung pada berkurangnya volume kendaraan pribadi dan kemacetan."
+      },
+      {
+        "text": "Pemerintah daerah berencana menambah jumlah halte di sekitar pasar tradisional.",
+        "isCorrect": false,
+        "reason": "Salah. Rencana masa depan tidak mendasari klaim keberhasilan yang sudah terjadi saat ini."
+      },
+      {
+        "text": "Bus listrik menghasilkan emisi gas buang yang lebih rendah daripada kendaraan biasa.",
+        "isCorrect": false,
+        "reason": "Salah. Penurunan emisi berkaitan dengan polusi udara, bukan pengurangan kepadatan kendaraan penyebab kemacetan."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "IND-15",
+    "batch": 10,
+    "subtest": "induktif",
+    "scheme": "Kloning Sepola (IND-03) — Memperkuat Pernyataan Pakar",
+    "premise": "Pakar 1 menyatakan bahwa kedisiplinan pengelolaan anggaran di Dinas A lebih baik dibandingkan dengan Dinas B. Pakar 2 menyatakan bahwa Dinas B kekurangan tenaga akuntan bersertifikat. Laporan audit BPK tahun ini menunjukkan bahwa jumlah temuan penyimpangan administrasi anggaran di Dinas B tiga kali lebih banyak dibandingkan dengan Dinas A.",
+    "stem": "Manakah pernyataan yang paling tepat mengenai laporan audit BPK tersebut?",
+    "proof": "Langkah 1: Pakar 1 membandingkan kedisiplinan pengelolaan anggaran Dinas A (> Dinas B). Pakar 2 membahas jumlah tenaga akuntan bersertifikat di Dinas B.\nLangkah 2: Temuan penyimpangan administrasi anggaran yang 3 kali lebih banyak di Dinas B mendukung langsung klaim bahwa kedisiplinan anggaran Dinas A lebih baik daripada Dinas B.",
+    "options": [
+      {
+        "text": "Memperkuat pernyataan Pakar 1.",
+        "isCorrect": true,
+        "reason": "Benar. Data temuan penyimpangan anggaran yang jauh lebih sedikit di Dinas A mendukung langsung klaim Pakar 1."
+      },
+      {
+        "text": "Memperlemah pernyataan Pakar 2.",
+        "isCorrect": false,
+        "reason": "Salah. Laporan audit tidak membantah kurangnya akuntan bersertifikat di Dinas B."
+      },
+      {
+        "text": "Memperkuat pernyataan Pakar 2.",
+        "isCorrect": false,
+        "reason": "Salah. Jumlah temuan audit tidak menyebutkan apakah penyebabnya kekurangan akuntan bersertifikat."
+      },
+      {
+        "text": "Tidak relevan dengan pernyataan Pakar 1 dan Pakar 2.",
+        "isCorrect": false,
+        "reason": "Salah. Temuan penyimpangan administrasi anggaran berkaitan langsung dengan kedisiplinan pengelolaan anggaran pada pernyataan Pakar 1."
+      },
+      {
+        "text": "Memperlemah pernyataan Pakar 1.",
+        "isCorrect": false,
+        "reason": "Salah. Data audit justru sejalan dengan pernyataan Pakar 1."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "IND-16",
+    "batch": 10,
+    "subtest": "induktif",
+    "scheme": "Kloning Sepola (IND-04) — Memperlemah Pernyataan Pakar",
+    "premise": "Pakar 1 menyatakan bahwa daya serap tenaga kerja lulusan Politeknik K lebih tinggi dibandingkan dengan Politeknik L. Pakar 2 menyatakan bahwa Politeknik L kurang aktif menjalin kerja sama magang dengan industri lokal. Data survei penelusuran lulusan nasional menunjukkan bahwa persentase lulusan yang bekerja dalam 6 bulan pertama di Politeknik L jauh lebih tinggi daripada Politeknik K.",
+    "stem": "Manakah pernyataan yang paling tepat mengenai data survei penelusuran lulusan nasional tersebut?",
+    "proof": "Langkah 1: Pakar 1 mengklaim daya serap tenaga kerja Politeknik K lebih tinggi daripada Politeknik L.\nLangkah 2: Survei nasional menunjukkan persentase lulusan yang bekerja dalam 6 bulan justru jauh lebih tinggi di Politeknik L.\nLangkah 3: Data tersebut secara langsung memperlemah pernyataan Pakar 1.",
+    "options": [
+      {
+        "text": "Memperkuat pernyataan Pakar 2.",
+        "isCorrect": false,
+        "reason": "Salah. Data penelusuran lulusan tidak mengukur keaktifan kerja sama magang dengan industri lokal."
+      },
+      {
+        "text": "Memperlemah pernyataan Pakar 1.",
+        "isCorrect": true,
+        "reason": "Benar. Persentase lulusan bekerja yang lebih tinggi di Politeknik L bertentangan langsung dengan klaim Pakar 1."
+      },
+      {
+        "text": "Memperkuat pernyataan Pakar 1.",
+        "isCorrect": false,
+        "reason": "Salah. Data justru menunjukkan keunggulan Politeknik L, bukan Politeknik K."
+      },
+      {
+        "text": "Tidak relevan dengan pernyataan Pakar 1 dan Pakar 2.",
+        "isCorrect": false,
+        "reason": "Salah. Persentase lulusan yang bekerja merupakan indikator langsung daya serap tenaga kerja yang dibahas Pakar 1."
+      },
+      {
+        "text": "Memperlemah pernyataan Pakar 2.",
+        "isCorrect": false,
+        "reason": "Salah. Lulusan Politeknik L bisa saja terserap di industri luar daerah tanpa kerja sama magang lokal."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "IND-17",
+    "batch": 10,
+    "subtest": "induktif",
+    "scheme": "Kloning Sepola (IND-05) — Perkiraan / Prediksi dari Tren Data",
+    "premise": "Dalam tiga bulan terakhir, debit air di Waduk R turun secara konsisten akibat musim kemarau panjang. Penurunan debit tersebut meningkatkan risiko gagal panen pada lahan sawah irigasi di hilir waduk. Meski demikian, catatan dinas pertanian menunjukkan sebagian besar petani di wilayah hilir tetap menanam padi yang membutuhkan pasokan air tinggi tanpa beralih ke palawija.",
+    "stem": "Berdasarkan informasi tersebut, peristiwa manakah yang paling mungkin terjadi di wilayah hilir Waduk R?",
+    "proof": "Langkah 1: Debit air irigasi terus turun -> risiko gagal panen naik.\nLangkah 2: Sebagian besar petani tetap menanam padi berkebutuhan air tinggi.\nLangkah 3: Perkiraan induktif paling berpeluang benar adalah banyak lahan padi di wilayah hilir berisiko mengalami gagal panen.",
+    "options": [
+      {
+        "text": "Tidak ada satu pun petani di wilayah hilir yang pernah mengalami gagal panen sebelumnya.",
+        "isCorrect": false,
+        "reason": "Salah. Klaim mutlak 'tidak ada satu pun' tidak didukung data teks."
+      },
+      {
+        "text": "Semua petani di wilayah hilir pasti akan beralih menanam palawija bulan depan.",
+        "isCorrect": false,
+        "reason": "Salah. Klaim 'semua pasti beralih' melampaui data dan tidak disebutkan dalam informasi."
+      },
+      {
+        "text": "Penurunan debit air Waduk R disebabkan oleh kebiasaan petani menanam padi.",
+        "isCorrect": false,
+        "reason": "Salah. Teks secara tegas menyebut penyebab penurunan debit air adalah musim kemarau panjang."
+      },
+      {
+        "text": "Produksi palawija di wilayah hilir akan mencapai rekor tertinggi tahun ini.",
+        "isCorrect": false,
+        "reason": "Salah. Teks justru menyebut sebagian besar petani tidak beralih ke palawija."
+      },
+      {
+        "text": "Banyak lahan padi di wilayah hilir Waduk R diperkirakan akan mengalami gagal panen.",
+        "isCorrect": true,
+        "reason": "Benar. Merupakan perkiraan paling proporsional dari kombinasi debit air yang terus menyusut dan tanaman berkebutuhan air tinggi."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "IND-18",
+    "batch": 10,
+    "subtest": "induktif",
+    "scheme": "Kloning Sepola (IND-06) — Memperkuat Klaim Kausal",
+    "premise": "Kepala Perpustakaan Daerah Y menyatakan bahwa jumlah kunjungan fisik pembaca turun tajam selama satu bulan terakhir. Ia berpendapat bahwa penurunan ini disebabkan oleh peluncuran aplikasi buku elektronik gratis milik pemerintah daerah.",
+    "stem": "Manakah pernyataan berikut yang, jika benar, paling memperkuat pendapat Kepala Perpustakaan Daerah Y?",
+    "proof": "Langkah 1: Penurunan kunjungan fisik terjadi dalam satu bulan terakhir.\nLangkah 2: Klaim sebabnya adalah peluncuran aplikasi buku elektronik gratis.\nLangkah 3: Bukti bahwa lonjakan peminjaman buku melalui aplikasi tersebut terjadi secara drastis pada bulan yang sama langsung memperkuat hubungan sebab-akibat tersebut.",
+    "options": [
+      {
+        "text": "Perpustakaan di kabupaten tetangga belum meluncurkan aplikasi buku elektronik.",
+        "isCorrect": false,
+        "reason": "Salah. Kondisi kabupaten lain tidak membuktikan penyebab penurunan kunjungan di Daerah Y."
+      },
+      {
+        "text": "Tidak semua warga Daerah Y memiliki gawai untuk mengakses aplikasi buku elektronik.",
+        "isCorrect": false,
+        "reason": "Salah. Fakta ini tidak menjelaskan mengapa kunjungan fisik turun tajam bulan ini."
+      },
+      {
+        "text": "Jumlah peminjaman buku melalui aplikasi elektronik gratis meningkat tajam pada bulan yang sama.",
+        "isCorrect": true,
+        "reason": "Benar. Memperlihatkan pergeseran aktivitas membaca ke aplikasi pada periode waktu yang tepat sama dengan turunnya kunjungan fisik."
+      },
+      {
+        "text": "Aplikasi buku elektronik tersebut sebenarnya sudah lama diluncurkan dua tahun sebelumnya.",
+        "isCorrect": false,
+        "reason": "Salah. Jika sudah ada dua tahun lalu, hal itu justru memperlemah penjelasan atas penurunan tajam yang baru terjadi bulan ini."
+      },
+      {
+        "text": "Perpustakaan Daerah Y tutup setiap hari Minggu dan hari libur nasional.",
+        "isCorrect": false,
+        "reason": "Salah. Jadwal tutup rutin tidak menjelaskan perubahan tajam satu bulan terakhir."
+      }
+    ],
+    "moduleIdx": 10
+  },
+  {
+    "id": "IND-19",
+    "batch": 10,
+    "subtest": "induktif",
+    "scheme": "Kloning Sepola (IND-07 / Think Again III Lec. 04) — Bias Sampel & Generalisasi Tergesa-gesa",
+    "premise": "Sebuah lembaga survei ingin mengetahui tingkat kepuasan seluruh warga kota terhadap layanan transportasi umum. Petugas survei hanya mewawancarai 40 penumpang yang ditemui di halte bus eksekutif ber-AC pada pagi hari. Karena 38 responden menyatakan sangat puas, lembaga tersebut menyimpulkan bahwa hampir seluruh warga kota sangat puas dengan transportasi umum.",
+    "stem": "Kelemahan utama dari penalaran lembaga survei tersebut adalah ....",
+    "proof": "Langkah 1: Target populasi adalah 'seluruh warga kota' dan 'transportasi umum' secara keseluruhan.\nLangkah 2: Sampel hanya 40 orang dan hanya diambil di halte bus eksekutif ber-AC (bukan sampel representatif—mengabaikan pengguna angkutan reguler dan warga yang berhenti memakai transportasi umum karena kecewa).\nLangkah 3: Menurut Think Again III (Lec. 04), ini cacat sampel bias (tidak representatif) dan terlalu kecil untuk populasi seluruh kota.",
+    "options": [
+      {
+        "text": "lembaga survei tidak membandingkan tarif bus eksekutif dengan harga bahan bakar nasional.",
+        "isCorrect": false,
+        "reason": "Salah. Tarif dan harga bahan bakar bukan titik cacat utama metode penarikan generalisasi dari sampel ini."
+      },
+      {
+        "text": "pertanyaan survei seharusnya hanya diberikan kepada sopir bus, bukan penumpang.",
+        "isCorrect": false,
+        "reason": "Salah. Tingkat kepuasan layanan publik justru diukur dari pengguna/warga, bukan hanya pengemudi."
+      },
+      {
+        "text": "sampel yang diambil terlalu kecil dan tidak mewakili seluruh warga kota maupun seluruh jenis transportasi umum.",
+        "isCorrect": true,
+        "reason": "Benar. Mengambil 40 pengguna bus eksekutif ber-AC menimbulkan bias seleksi parah untuk menyimpulkan kepuasan seluruh warga kota."
+      },
+      {
+        "text": "survei seharusnya dilakukan pada malam hari ketika jumlah penumpang sedang sedikit.",
+        "isCorrect": false,
+        "reason": "Salah. Memindahkan waktu ke malam hari saat penumpang sedikit tidak menyelesaikan masalah representativitas jenis layanan dan populasi."
+      },
+      {
+        "text": "survei gagal membuktikan bahwa bus eksekutif memiliki pendingin udara yang berfungsi.",
+        "isCorrect": false,
+        "reason": "Salah. Teks sudah menyatakan halte tersebut adalah halte bus eksekutif ber-AC; cacatnya ada pada generalisasi sampel."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "IND-20",
+    "batch": 10,
+    "subtest": "induktif",
+    "scheme": "Kloning Sepola (IND-08 / Think Again III Lec. 08) — Penjelasan Terbaik atas Kontras Data (IBE)",
+    "premise": "Sebuah aplikasi pajak daerah dirancang dengan antarmuka yang sangat sederhana dan telah terbukti mempercepat pengisian formulir dalam uji coba laboratorium. Namun, pada minggu pertama peluncuran resmi ke masyarakat, ribuan wajib pajak mengeluh bahwa proses pelaporan pajak memakan waktu jauh lebih lama daripada cara manual.",
+    "stem": "Manakah pernyataan berikut yang, jika benar, paling membantu menjelaskan ketidaksesuaian kedua fakta tersebut?",
+    "proof": "Langkah 1: Kontras: antarmuka aplikasi terbukti cepat di uji coba lab, tetapi di minggu pertama peluncuran prosesnya jauh lebih lambat.\nLangkah 2: Penjelasan terbaik (IBE) harus menunjuk kondisi lapangan saat peluncuran massal yang tidak muncul di uji coba lab.\nLangkah 3: Kapasitas server yang tidak mampu menampung akses bersamaan ribuan pengguna menyebabkan waktu muat sangat lambat—menjelaskan kontras tanpa membantah kualitas antarmuka.",
+    "options": [
+      {
+        "text": "Kapasitas server aplikasi tidak memadai untuk menampung ribuan akses bersamaan pada minggu pertama sehingga halaman terus gagal dimuat.",
+        "isCorrect": true,
+        "reason": "Benar. Menjelaskan mengapa proses di lapangan lambat meski desain antarmukanya cepat pada uji coba skala kecil."
+      },
+      {
+        "text": "Sebagian wajib pajak tetap lebih menyukai menyimpan bukti pembayaran pajak dalam bentuk kertas cetak.",
+        "isCorrect": false,
+        "reason": "Salah. Preferensi bukti cetak tidak menjelaskan mengapa waktu pelaporan di aplikasi menjadi jauh lebih lama."
+      },
+      {
+        "text": "Persentase wajib pajak yang melapor tepat waktu pada tahun lalu meningkat sepuluh persen.",
+        "isCorrect": false,
+        "reason": "Salah. Data kepatuhan tahun lalu tidak menjelaskan kelambatan aplikasi pada minggu pertama peluncuran tahun ini."
+      },
+      {
+        "text": "Aplikasi pajak daerah di provinsi lain juga menggunakan warna tampilan yang hampir sama.",
+        "isCorrect": false,
+        "reason": "Salah. Kesamaan warna tampilan tidak relevan dengan kelambatan proses pelaporan."
+      },
+      {
+        "text": "Biaya pembuatan aplikasi pajak daerah tersebut lebih rendah dibandingkan anggaran tahun sebelumnya.",
+        "isCorrect": false,
+        "reason": "Salah. Efisiensi anggaran pembuatan tidak secara langsung menjelaskan lamanya waktu pelaporan."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "IND-21",
+    "batch": 10,
+    "subtest": "induktif",
+    "scheme": "Kloning Sepola (IND-09 / Think Again III Lec. 17) — Memperlemah Klaim Kausal (Variabel Perancu)",
+    "premise": "Sebuah penelitian mencatat bahwa sekolah-sekolah yang menyediakan tablet komputer untuk setiap siswa memiliki rata-rata nilai ujian matematika 15 poin lebih tinggi dibandingkan sekolah yang tidak menyediakan tablet. Berdasarkan data tersebut, peneliti menyimpulkan bahwa penggunaan tablet komputer secara langsung meningkatkan kemampuan matematika siswa.",
+    "stem": "Manakah pernyataan berikut yang, jika benar, paling memperlemah kesimpulan peneliti?",
+    "proof": "Langkah 1: Peneliti menyimpulkan korelasi (punya tablet <-> nilai matematika tinggi) sebagai hubungan sebab-akibat langsung.\nLangkah 2: Dalam Think Again III (Lec. 17: Correlation vs. Causation), cara paling kuat melemahkan klaim kausal dari data korelasi adalah menunjukkan variabel ketiga (common cause / confounding variable) yang menjelaskan keduanya.\nLangkah 3: Jika sekolah penyedia tablet adalah sekolah berdana besar dengan rasio guru lebih baik dan jam tambahan matematika, maka faktor anggaran dan kualitas pengajaran itulah yang menjadi variabel perancu.",
+    "options": [
+      {
+        "text": "Sekolah yang mampu menyediakan tablet umumnya adalah sekolah beranggaran besar yang juga memiliki rasio guru lebih ideal dan jam bimbingan matematika tambahan.",
+        "isCorrect": true,
+        "reason": "Benar. Mengungkap variabel perancu (anggaran besar & kualitas pengajaran) yang dapat menjelaskan tingginya nilai tanpa harus disebabkan oleh tablet."
+      },
+      {
+        "text": "Nilai mata pelajaran seni rupa di sekolah penyedia tablet tidak jauh berbeda dengan sekolah lain.",
+        "isCorrect": false,
+        "reason": "Salah. Kesimpulan peneliti hanya membahas nilai matematika, bukan seni rupa."
+      },
+      {
+        "text": "Beberapa guru masih memerlukan waktu dua minggu untuk terbiasa mengoperasikan tablet.",
+        "isCorrect": false,
+        "reason": "Salah. Masa adaptasi singkat guru tidak membantah peningkatan nilai sebesar 15 poin."
+      },
+      {
+        "text": "Harga tablet komputer pendidikan cenderung mengalami penurunan dalam tiga tahun terakhir.",
+        "isCorrect": false,
+        "reason": "Salah. Tren harga perangkat tidak melemahkan klaim apakah tablet meningkatkan nilai matematika."
+      },
+      {
+        "text": "Sebagian siswa juga menggunakan tablet komputer di rumah untuk membaca buku cerita.",
+        "isCorrect": false,
+        "reason": "Salah. Penggunaan tambahan di rumah tidak membantah pengaruh tablet terhadap nilai matematika."
+      }
+    ],
+    "moduleIdx": 10
+  },
+  {
+    "id": "IND-22",
+    "batch": 10,
+    "subtest": "induktif",
+    "scheme": "Kloning Sepola (IND-10 / Think Again III Lec. 18) — Falasi Kausal Post Hoc",
+    "premise": "Manajer proyek berkata: 'Dua hari setelah kami mengganti warna dinding ruang kerja menjadi biru muda, tingkat kesalahan input data tim langsung turun 30 persen. Jelas sekali bahwa cat dinding biru muda itulah yang menyebabkan ketelitian tim meningkat.'",
+    "stem": "Kelemahan logika utama pada pernyataan manajer proyek tersebut adalah ....",
+    "proof": "Langkah 1: Manajer menyimpulkan bahwa karena penurunan kesalahan terjadi setelah pengecatan dinding, maka pengecatan dinding pasti penyebabnya.\nLangkah 2: Dalam Think Again III (Lec. 18: Causal Fallacies), menyimpulkan hubungan sebab-akibat semata-mata karena urutan waktu (A terjadi sebelum B) tanpa menguji faktor lain adalah falasi post hoc ergo propter hoc.",
+    "options": [
+      {
+        "text": "tidak membandingkan warna dinding ruang kerja dengan warna seragam pegawai.",
+        "isCorrect": false,
+        "reason": "Salah. Perbandingan dengan seragam tidak relevan dengan kelemahan argumen kausal."
+      },
+      {
+        "text": "hanya mengukur penurunan kesalahan sebesar 30 persen dan bukan 100 persen.",
+        "isCorrect": false,
+        "reason": "Salah. Besaran persentase tidak mengubah fakta bahwa hubungan kausalnya belum terbukti."
+      },
+      {
+        "text": "menyimpulkan hubungan sebab-akibat hanya karena satu peristiwa terjadi setelah peristiwa lain tanpa menyingkirkan faktor penyebab lain.",
+        "isCorrect": true,
+        "reason": "Benar. Ini merupakan cacat penalaran kausal post hoc (mengira urutan waktu otomatis berarti sebab-akibat)."
+      },
+      {
+        "text": "tidak menghitung total biaya pengecatan ulang ruang kerja dibandingkan gaji pegawai.",
+        "isCorrect": false,
+        "reason": "Salah. Perhitungan biaya tidak relevan terhadap sah-tidaknya klaim sebab-akibat."
+      },
+      {
+        "text": "menggunakan warna biru muda yang tidak disukai oleh sebagian besar pekerja kantoran.",
+        "isCorrect": false,
+        "reason": "Salah. Selera warna tidak menyentuh cacat struktur penalaran kausal manajer."
+      }
+    ],
+    "moduleIdx": 10
+  },
+  {
+    "id": "IND-23",
+    "batch": 10,
+    "subtest": "induktif",
+    "scheme": "Kloning Sepola (Think Again III Lec. 10) — Argumen dari Analogi Relevan",
+    "premise": "Pemerintah Kota S berencana menerapkan jalur khusus sepeda yang terpisah pembatas fisik dari jalur mobil. Sebelumnya, Kota R berhasil menurunkan kecelakaan pesepeda sebesar 45 persen setelah membangun jalur sepeda berpembatas fisik. Oleh karena itu, Kota S diperkirakan akan mengalami penurunan kecelakaan pesepeda yang serupa apabila menerapkan kebijakan tersebut.",
+    "stem": "Manakah pernyataan berikut yang, jika benar, paling memperkuat argumen analogi tersebut?",
+    "proof": "Langkah 1: Argumen analogi (Think Again III Lec. 10) menjadi semakin kuat apabila kedua kasus memiliki kemiripan pada aspek yang relevan secara kausal terhadap hasilnya.\nLangkah 2: Aspek relevan untuk efektivitas jalur sepeda adalah kepadatan lalu lintas, lebar jalan, dan proporsi pengguna sepeda.\nLangkah 3: Opsi yang menyebut Kota S dan Kota R memiliki kepadatan lalu lintas, lebar jalan utama, dan proporsi pengguna sepeda yang serupa memperkuat analogi secara langsung.",
+    "options": [
+      {
+        "text": "Kota S dan Kota R sama-sama memiliki nama wali kota yang berawalan huruf yang sama.",
+        "isCorrect": false,
+        "reason": "Salah. Kemiripan dangkal yang sama sekali tidak relevan terhadap keselamatan lalu lintas."
+      },
+      {
+        "text": "Kota S dan Kota R memiliki tingkat kepadatan lalu lintas, lebar jalan utama, serta proporsi pengguna sepeda yang hampir sama.",
+        "isCorrect": true,
+        "reason": "Benar. Menunjukkan kemiripan pada variabel-variabel yang secara kausal relevan dengan keselamatan pesepeda."
+      },
+      {
+        "text": "Penduduk Kota R lebih banyak mengonsumsi makanan laut dibandingkan penduduk Kota S.",
+        "isCorrect": false,
+        "reason": "Salah. Pola konsumsi makanan tidak memiliki kaitan kausal dengan keselamatan jalur sepeda."
+      },
+      {
+        "text": "Kota S memiliki jumlah pabrik sepeda lokal yang lebih banyak daripada Kota R.",
+        "isCorrect": false,
+        "reason": "Salah. Jumlah pabrik sepeda tidak secara langsung menentukan tingkat kecelakaan di jalan raya."
+      },
+      {
+        "text": "Kota S dan Kota R sama-sama berdiri pada abad ke-19 dan memiliki taman kota di pusat pemerintahan.",
+        "isCorrect": false,
+        "reason": "Salah. Sejarah pendirian kota dan taman kota tidak relevan secara kausal terhadap kecelakaan pesepeda."
+      }
+    ],
+    "moduleIdx": 10
+  },
+  {
+    "id": "IND-24",
+    "batch": 10,
+    "subtest": "induktif",
+    "scheme": "Kloning Sepola (IND-12 / Think Again III Lec. 08) — Melengkapi Penjelasan Paling Didukung Data",
+    "premise": "Tim arkeolog menemukan sisa-sisa saluran irigasi batu kuno di kawasan lembah yang saat ini sepenuhnya berupa padang tandus kering. Uji karbon menunjukkan saluran itu digunakan sekitar 1.500 tahun lalu. Saat ini, sungai terdekat berada 15 kilometer dari lembah tersebut dan alirannya tidak pernah mencapai lembah itu. Oleh karena itu, lembah tersebut kemungkinan besar memiliki sumber air permukaan yang melimpah pada 1.500 tahun lalu, sebab ....",
+    "stem": "Kesimpulan argumen tersebut paling kuat didukung apabila kalimat di atas dilengkapi dengan pernyataan ....",
+    "proof": "Langkah 1: Fakta: ada saluran irigasi kuno 1.500 tahun lalu di lembah yang kini kering, sementara sungai terdekat kini 15 km jauhnya.\nLangkah 2: Kesimpulan: 1.500 tahun lalu lembah itu punya sumber air permukaan melimpah.\nLangkah 3: Inferensi ini paling kuat jika saluran irigasi batu tipe tersebut hanya dibangun dan dapat berfungsi apabila terhubung langsung dengan sumber air permukaan di dekatnya (bukan air hujan tadah atau pengangkutan manual dari 15 km).",
+    "options": [
+      {
+        "text": "padang tandus di lembah tersebut kini sering dikunjungi peneliti geologi dari berbagai universitas.",
+        "isCorrect": false,
+        "reason": "Salah. Kunjungan peneliti masa kini tidak mendukung keberadaan sumber air 1.500 tahun lalu."
+      },
+      {
+        "text": "saluran irigasi batu tersebut dibangun menggunakan batuan lokal yang banyak ditemukan di lereng bukit.",
+        "isCorrect": false,
+        "reason": "Salah. Asal bahan batu hanya menjelaskan cara membangun, bukan keberadaan sumber air permukaan."
+      },
+      {
+        "text": "penduduk modern di sekitar lembah tersebut menggunakan sumur bor dalam untuk kebutuhan sehari-hari.",
+        "isCorrect": false,
+        "reason": "Salah. Penggunaan sumur bor modern tidak membuktikan keberadaan sumber air permukaan 1.500 tahun lalu."
+      },
+      {
+        "text": "saluran irigasi batu jenis tersebut hanya dapat berfungsi jika dialiri langsung oleh sumber air permukaan di lokasi terdekat.",
+        "isCorrect": true,
+        "reason": "Benar. Menghubungkan keberadaan artefak saluran irigasi langsung dengan keharusan adanya sumber air permukaan pada masa itu."
+      },
+      {
+        "text": "sungai yang berjarak 15 kilometer tersebut memiliki beberapa jenis ikan air tawar khas daerah pegunungan.",
+        "isCorrect": false,
+        "reason": "Salah. Jenis ikan di sungai masa kini tidak membuktikan adanya sumber air di lembah 1.500 tahun lalu."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "SRC-IND-01",
+    "batch": 13,
+    "subtest": "induktif",
+    "scheme": "Sumber Terverifikasi (LSAT 2024 LR Q2) — Metode Penalaran (Analogi Pembantahan)",
+    "premise": "Sebagian pihak berpendapat bahwa menggunakan tanaman pangan untuk memproduksi bahan bakar merupakan serangan yang belum pernah terjadi sebelumnya terhadap pasokan pangan. Tampaknya tidak bermoral mengalihkan tanaman dari pasokan pangan ketika manusia masih membutuhkan pangan. Namun, saat ini kita juga sudah mengalihkan tanaman pangan dari pasokan pangan manusia untuk pakan ternak. Jadi, pengalihan pangan untuk bahan bakar sebenarnya bukanlah perubahan radikal dari praktik tradisional.",
+    "stem": "Argumen di atas disusun dengan cara ....",
+    "proof": "Langkah 1: Tuduhan lawan menyebut pengalihan pangan ke bahan bakar sebagai tindakan 'belum pernah terjadi sebelumnya / radikal'.\nLangkah 2: Penulis membantah sifat 'radikal' tersebut dengan membandingkannya (analogi) pada praktik yang sudah berjalan lama, yaitu mengalihkan tanaman pangan untuk pakan ternak.",
+    "options": [
+      {
+        "text": "membantah tuduhan bahwa suatu praktik bersifat radikal dengan menunjukkan bahwa praktik tersebut analog dengan praktik yang sudah ada.",
+        "isCorrect": true,
+        "reason": "Benar. Penulis membandingkan pengalihan pangan ke bahan bakar dengan praktik pakan ternak yang sudah berjalan untuk menolak klaim 'radikal'."
+      },
+      {
+        "text": "berargumen bahwa dampak buruk suatu praktik tertutupi oleh dampak baiknya.",
+        "isCorrect": false,
+        "reason": "Salah. Penulis tidak membandingkan besarnya manfaat bahan bakar dengan kerugian pangan."
+      },
+      {
+        "text": "membantah tuduhan dampak buruk suatu praktik dengan membuktikan bahwa dampak buruk itu tidak terjadi.",
+        "isCorrect": false,
+        "reason": "Salah. Penulis tidak membantah bahwa pengalihan tanaman mengurangi pasokan pangan manusia."
+      },
+      {
+        "text": "mendukung keberatan moral terhadap suatu praktik dengan menunjukkan perbedaannya dari praktik serupa.",
+        "isCorrect": false,
+        "reason": "Salah. Penulis justru membantah tuduhan lawan, bukan mendukung keberatan moral."
+      },
+      {
+        "text": "menolak tuduhan bahwa suatu praktik tidak bermoral dengan meruntuhkan dasar moral tuduhan itu.",
+        "isCorrect": false,
+        "reason": "Salah. Kesimpulan penulis fokus menolak klaim 'perubahan radikal', bukan membuktikan bahwa pakan ternak atau bahan bakar pasti bermoral."
+      }
+    ],
+    "moduleIdx": 10
+  },
+  {
+    "id": "SRC-IND-02",
+    "batch": 13,
+    "subtest": "induktif",
+    "scheme": "Sumber Terverifikasi (LSAT 2024 LR Q3) — Titik Ketidaksepakatan Dua Pihak",
+    "premise": "Hendra: Pernyataan publik para selebritas dapat membelokkan arah perdebatan karena masyarakat memberi bobot lebih besar pada opini selebritas daripada opini warga biasa. Oleh karena itu, selebritas sebaiknya menghindari berbicara di ruang publik mengenai isu kontroversial di luar bidang keahliannya.\nLina: Namun, selebritas adalah anggota penuh masyarakat. Bukan salah mereka jika publik memberi kepercayaan berlebihan pada opini mereka. Jadi, tidak masuk akal jika mereka tidak merasa bebas ikut serta dalam perdebatan isu kontroversial.",
+    "stem": "Hendra dan Lina secara langsung tidak sepakat mengenai ....",
+    "proof": "Langkah 1: Hendra menyimpulkan selebritas sebaiknya menghindari berbicara di ruang publik soal isu kontroversial di luar keahliannya.\nLangkah 2: Lina tidak menyangkal bahwa publik memberi bobot lebih besar pada selebritas, tetapi ia menolak kesimpulan Hendra dengan menyatakan tidak masuk akal jika selebritas tidak bebas ikut berdebat.",
+    "options": [
+      {
+        "text": "apakah selebritas adalah pihak yang bertanggung jawab atas kepercayaan berlebih dari publik.",
+        "isCorrect": false,
+        "reason": "Salah. Hendra tidak pernah menyatakan bahwa selebritas bersalah atas sikap publik; ia hanya melihat dampaknya pada debat."
+      },
+      {
+        "text": "apakah masyarakat memberi bobot lebih besar pada opini selebritas daripada opini warga biasa.",
+        "isCorrect": false,
+        "reason": "Salah. Lina justru mengiyakan adanya kepercayaan berlebih dari publik ('jika publik memberi kepercayaan berlebihan'), bukan membantahnya."
+      },
+      {
+        "text": "apakah pernyataan selebritas tentang isu kontroversial dapat membelokkan arah perdebatan.",
+        "isCorrect": false,
+        "reason": "Salah. Lina tidak pernah membantah bahwa pernyataan selebritas dapat memengaruhi arah debat."
+      },
+      {
+        "text": "apakah masyarakat seharusnya mengabaikan semua pernyataan selebritas mengenai isu kontroversial.",
+        "isCorrect": false,
+        "reason": "Salah. Keduanya tidak memperdebatkan kewajiban masyarakat untuk mengabaikan selebritas."
+      },
+      {
+        "text": "apakah selebritas sebaiknya menghindari berbicara di ruang publik mengenai isu kontroversial di luar bidang keahliannya.",
+        "isCorrect": true,
+        "reason": "Benar. Hendra menyatakan 'ya' (sebaiknya menghindari), sedangkan Lina menyatakan 'tidak' (tidak masuk akal jika mereka tidak bebas ikut berdebat)."
+      }
+    ],
+    "moduleIdx": 10
+  },
+  {
+    "id": "SRC-IND-03",
+    "batch": 13,
+    "subtest": "induktif",
+    "scheme": "Sumber Terverifikasi (LSAT 2024 LR Q10) — Pelengkap Inferensi Statistik Logis",
+    "premise": "Sebuah studi terbaru menemukan bahwa sebagian besar individu meyakini bahwa waktu tidur mereka lebih sedikit daripada waktu tidur sebagian besar orang lain. Namun, secara matematis jelas tidak mungkin sebagian besar orang tidur lebih sedikit daripada sebagian besar orang lain. Oleh karena itu, ....",
+    "stem": "Pernyataan manakah yang paling logis melengkapi argumen tersebut?",
+    "proof": "Langkah 1: Premis 1: Mayoritas orang (>50%) meyakini proposisi P ('saya tidur lebih sedikit daripada mayoritas orang lain').\nLangkah 2: Premis 2: Tidak mungkin mayoritas orang benar-benar tidur lebih sedikit daripada mayoritas orang lain (paling banyak <50% yang bisa demikian).\nLangkah 3: Kesimpulan yang paling sah dan tidak berlebihan: sebagian orang meyakini secara keliru bahwa mereka tidur lebih sedikit daripada sebagian besar orang lain.",
+    "options": [
+      {
+        "text": "sebagian orang secara keliru meyakini bahwa mereka tidur lebih sedikit daripada sebagian besar orang lain.",
+        "isCorrect": true,
+        "reason": "Benar. Karena mayoritas meyakini hal tersebut padahal tidak mungkin mayoritas benar, pasti ada sebagian orang yang keyakinannya keliru."
+      },
+      {
+        "text": "sebagian orang meyakini hal-hal yang bahkan secara prinsip mustahil terjadi pada individu.",
+        "isCorrect": false,
+        "reason": "Salah. Secara individu, mungkin saja satu orang tidur lebih sedikit dari mayoritas; yang mustahil adalah jika itu benar untuk mayoritas sekaligus."
+      },
+      {
+        "text": "sebagian besar orang meremehkan jumlah jam tidur mereka dibandingkan orang lain.",
+        "isCorrect": false,
+        "reason": "Salah. Klaim 'sebagian besar' terlalu kuat; cukup sebagian kecil saja yang keliru agar mayoritas (>50%) meyakininya."
+      },
+      {
+        "text": "sebagian besar orang merasa waktu tidur mereka kurang dari kebutuhan ideal.",
+        "isCorrect": false,
+        "reason": "Salah. Teks membandingkan tidur dengan orang lain, bukan dengan kebutuhan ideal."
+      },
+      {
+        "text": "sebagian besar orang tidak menyadari berapa jam mereka tidur setiap malam.",
+        "isCorrect": false,
+        "reason": "Salah. Mereka mungkin tahu jam tidur sendiri, tetapi keliru menaksir jam tidur orang lain."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "SRC-IND-04",
+    "batch": 13,
+    "subtest": "induktif",
+    "scheme": "Sumber Terverifikasi (LSAT 2024 LR Q11) — Memperlemah Strategi Kebijakan",
+    "premise": "Roni: Banyak pemerintah mencoba mengatur secara ketat atau melarang teater karena daya kritiknya. Strategi itu jarang berhasil karena masyarakat sangat menyukai teater sebagai hiburan dan para penulis naskah selalu menemukan cara halus untuk mengkritik penguasa yang memperlakukan mereka secara keras. Karena penulis naskah tidak akan mengkritik pemerintah yang mengangkat mereka sebagai pegawai terhormat, strategi yang efektif untuk mengendalikan teater sekaligus memuaskan publik adalah mengangkat para penulis naskah dan aktor menjadi pegawai terhormat pemerintah.",
+    "stem": "Manakah pernyataan berikut yang, jika benar, paling memperlemah argumen Roni?",
+    "proof": "Langkah 1: Strategi Roni menargetkan DUA tujuan sekaligus: (a) mengendalikan kritik teater, dan (b) tetap memuaskan publik.\nLangkah 2: Jika masyarakat pada umumnya tidak menyukai pertunjukan teater yang ditulis atau dimainkan oleh pegawai pemerintah, maka tujuan 'memuaskan publik' gagal total.",
+    "options": [
+      {
+        "text": "Hanya sedikit pemerintah yang bersedia menanggung biaya gaji para penulis naskah dan aktor.",
+        "isCorrect": false,
+        "reason": "Salah. Keengganan membayar biaya tidak membuktikan bahwa strategi tersebut tidak efektif bila dijalankan."
+      },
+      {
+        "text": "Masyarakat pada umumnya tidak menyukai pertunjukan teater yang ditulis atau dimainkan oleh pegawai pemerintah.",
+        "isCorrect": true,
+        "reason": "Benar. Secara langsung menggagalkan salah satu tujuan utama strategi Roni, yaitu tetap memuaskan publik."
+      },
+      {
+        "text": "Bahkan ketika tidak diatur sama sekali, teater jarang menyebabkan jatuhnya suatu pemerintahan.",
+        "isCorrect": false,
+        "reason": "Salah. Argumen membahas pengendalian kritik teater, bukan hanya pencegahan kudeta."
+      },
+      {
+        "text": "Sebagian penulis naskah tetap mengkritik pemerintah meskipun tidak diperlakukan secara keras.",
+        "isCorrect": false,
+        "reason": "Salah. Tidak memperlakukan secara keras berbeda dengan mengangkat mereka sebagai pegawai terhormat."
+      },
+      {
+        "text": "Sebagian besar pementasan teater tidak mengkritik maupun mendukung pemerintah.",
+        "isCorrect": false,
+        "reason": "Salah. Tidak membantah efektivitas strategi Roni terhadap pementasan yang memang kritis."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "SRC-IND-05",
+    "batch": 13,
+    "subtest": "induktif",
+    "scheme": "Sumber Terverifikasi (LSAT 2024 LR Q12) — Inferensi Paling Kuat Didukung Data",
+    "premise": "Banyak pendaki gunung kini membawa telepon seluler untuk meminta bantuan darurat dari daerah terpencil. Banyak pula yang menggunakannya untuk menghubungi petugas satwa liar ketika melihat pemburu liar melanggar hukum, sehingga petugas dapat tiba sebelum pelanggar kabur. Namun, para pemburu liar selalu menghindari daerah yang mereka ketahui sering dikunjungi pendaki.",
+    "stem": "Manakah pernyataan berikut yang paling kuat didukung oleh informasi di atas?",
+    "proof": "Langkah 1: Fakta 1: Banyak pendaki pernah melihat pemburu liar di lapangan (dan melaporkannya lewat ponsel).\nLangkah 2: Fakta 2: Pemburu liar selalu menghindari daerah yang mereka ketahui sering dikunjungi pendaki.\nLangkah 3: Agar kedua fakta itu bisa terjadi bersamaan, sebagian pendaki pasti mendaki di daerah yang tidak diketahui oleh para pemburu liar sebagai daerah yang sering dikunjungi pendaki.",
+    "options": [
+      {
+        "text": "Sebagian besar pendaki mampu membeli telepon seluler.",
+        "isCorrect": false,
+        "reason": "Salah. Kata 'banyak' tidak otomatis berarti 'sebagian besar' (>50%)."
+      },
+      {
+        "text": "Petugas satwa liar biasanya tidak membawa telepon seluler saat bertugas.",
+        "isCorrect": false,
+        "reason": "Salah. Tidak ada informasi apa pun tentang kepemilikan ponsel petugas."
+      },
+      {
+        "text": "Tingkat perburuan liar telah menurun seiring meningkatnya penggunaan telepon seluler.",
+        "isCorrect": false,
+        "reason": "Salah. Data hanya menyebut petugas bisa tiba sebelum pelanggar kabur, tidak ada data tren penurunan total perburuan liar."
+      },
+      {
+        "text": "Sebagian pendaki mendaki di daerah yang tidak diketahui oleh para pemburu liar sebagai daerah yang sering dikunjungi pendaki.",
+        "isCorrect": true,
+        "reason": "Benar. Satu-satunya cara pendaki dapat memergoki pemburu liar padahal pemburu liar menghindari area yang diketahui ramai pendaki."
+      },
+      {
+        "text": "Telepon seluler telah menjadi salah satu alat paling efektif untuk melindungi satwa liar dari pemburu.",
+        "isCorrect": false,
+        "reason": "Salah. Klaim perbandingan 'paling efektif' melampaui informasi teks."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "SRC-IND-06",
+    "batch": 13,
+    "subtest": "induktif",
+    "scheme": "Sumber Terverifikasi (LSAT 2024 LR Q13) — Kritik Definisi via Kasus Hipotetis",
+    "premise": "Seorang psikolog kognitif mendefinisikan kecerdasan sebagai kemampuan memahami cara kerja sesuatu demi mengatasi hambatan. Namun, seandainya kita yakin bahwa suatu makhluk telah memperoleh pemahaman tentang cara kerja sesuatu, kita pasti tetap mengakui bahwa makhluk itu memiliki kecerdasan, meskipun kita yakin pemahaman itu tidak dipicu oleh keinginan mengatasi hambatan tertentu. Maka, definisi psikolog kognitif tersebut tidak memadai.",
+    "stem": "Dalam paragraf tersebut, penulis melakukan tindakan penalaran berupa ....",
+    "proof": "Langkah 1: Psikolog menetapkan syarat definisi: 'demi mengatasi hambatan'.\nLangkah 2: Penulis menyajikan skenario hipotetis ('seandainya suatu makhluk memahami cara kerja sesuatu tanpa motif mengatasi hambatan') yang menurut intuisi umum tetap tergolong cerdas—menunjukkan konsekuensi definisi tersebut berlawanan dengan intuisi yang wajar.",
+    "options": [
+      {
+        "text": "menolak suatu definisi dengan alasan istilah-istilahnya tidak praktis untuk diterapkan.",
+        "isCorrect": false,
+        "reason": "Salah. Penulis tidak mengkritik kepraktisan istilah, melainkan ketepatan cakupannya."
+      },
+      {
+        "text": "menolak suatu definisi karena definisi itu akan mencakup hal-hal yang biasanya tidak termasuk dalam konsep tersebut.",
+        "isCorrect": false,
+        "reason": "Salah. Penulis tidak menunjukkan contoh non-cerdas yang salah masuk, melainkan contoh cerdas yang salah tersingkir."
+      },
+      {
+        "text": "menentang definisi yang diusulkan karena pendukungnya keliru mengandalkan otoritas.",
+        "isCorrect": false,
+        "reason": "Salah. Tidak ada kritik terhadap argumen otoritas dalam paragraf."
+      },
+      {
+        "text": "berargumen bahwa definisi yang diusulkan tidak mempersempit makna konsep secara cukup ketat.",
+        "isCorrect": false,
+        "reason": "Salah. Justru sebaliknya—definisi itu dikritik karena terlalu sempit (menyingkirkan makhluk yang seharusnya dianggap cerdas)."
+      },
+      {
+        "text": "menggunakan penerapan hipotetis suatu definisi untuk menunjukkan bahwa definisi tersebut menghasilkan konsekuensi yang berlawanan dengan intuisi yang dapat diterima.",
+        "isCorrect": true,
+        "reason": "Benar. Penulis memakai kasus hipotetis makhluk berpemahaman tanpa motif hambatan untuk menunjukkan definisi itu terlalu sempit secara counterintuitive."
+      }
+    ],
+    "moduleIdx": 10
+  },
+  {
+    "id": "SRC-IND-07",
+    "batch": 13,
+    "subtest": "induktif",
+    "scheme": "Sumber Terverifikasi (LSAT 2024 LR Q14) — Prinsip Pembenar Kebijakan",
+    "premise": "Aktivis lingkungan: Adopsi tanaman rekayasa genetika dalam pertanian berlangsung terlalu cepat dan pengawasannya longgar sehingga menimbulkan risiko signifikan merusak ekosistem yang rentan. Salah satu tanaman semacam itu bahkan sudah ditanam secara luas ketika sebuah studi menemukan bahwa tanaman itu dapat mengancam kupu-kupu raja. Oleh karena itu, sebelum tanaman rekayasa genetika baru mana pun diproduksi untuk pertanian, uji keamanan yang ketat wajib diberlakukan.",
+    "stem": "Prinsip manakah berikut ini yang, jika sah, paling kuat membenarkan penalaran aktivis lingkungan tersebut?",
+    "proof": "Langkah 1: Premis: tanaman rekayasa genetika berpotensi menimbulkan risiko bagi ekosistem/lingkungan.\nLangkah 2: Kesimpulan: sebelum diproduksi, uji keamanan ketat wajib dilakukan.\nLangkah 3: Prinsip penghubung yang tepat: tidak boleh ada tanaman yang berpotensi menimbulkan risiko lingkungan yang diizinkan masuk produksi pertanian kecuali keamanannya telah diuji secara menyeluruh.",
+    "options": [
+      {
+        "text": "Tanaman rekayasa genetika tidak boleh diproduksi jika uji ketat telah membuktikan bahwa tanaman itu berisiko.",
+        "isCorrect": false,
+        "reason": "Salah. Ini mengatur tindakan SETELAH uji membuktikan risiko, bukan mewajibkan uji SEBELUM produksi."
+      },
+      {
+        "text": "Tidak ada tanaman yang berpotensi menimbulkan risiko bagi lingkungan yang boleh diizinkan masuk produksi pertanian kecuali keamanannya telah diuji secara menyeluruh.",
+        "isCorrect": true,
+        "reason": "Benar. Secara langsung menjembatani fakta adanya potensi risiko lingkungan dengan kewajiban uji keamanan menyeluruh sebelum produksi."
+      },
+      {
+        "text": "Jika suatu tanaman tidak berpotensi menimbulkan risiko lingkungan, tanaman itu boleh diproduksi tanpa uji keamanan.",
+        "isCorrect": false,
+        "reason": "Salah. Prinsip ini hanya membebaskan tanaman tanpa risiko, tidak mewajibkan pengujian bagi tanaman berisiko."
+      },
+      {
+        "text": "Jika studi ketat tidak menemukan bukti risiko pada suatu tanaman, tidak diperlukan uji keamanan lanjutan.",
+        "isCorrect": false,
+        "reason": "Salah. Tidak membenarkan kewajiban melakukan uji keamanan sejak awal."
+      },
+      {
+        "text": "Jika uji ketat atas tanaman yang sudah diproduksi menemukan risiko lingkungan, produksinya harus dihentikan.",
+        "isCorrect": false,
+        "reason": "Salah. Ini mengatur penghentian setelah terlanjur diproduksi, bukan pencegahan sebelum produksi."
+      }
+    ],
+    "moduleIdx": 10
+  },
+  {
+    "id": "SRC-IND-08",
+    "batch": 13,
+    "subtest": "induktif",
+    "scheme": "Sumber Terverifikasi (LSAT 2024 LR Q15) — Cacat Menolak Klaim Karena Alasan Lawan Lemah",
+    "premise": "Anggota senat dosen: Rektor berpandangan bahwa beberapa program studi harus dihapus karena tidak memenuhi permintaan mahasiswa. Menurut rektor, universitas adalah bisnis dan mahasiswa adalah konsumen, sehingga universitas wajib memenuhi permintaan konsumen. Namun, pendidikan mahasiswa tidak sama dengan penyediaan barang konsumsi. Oleh karena itu, rektor keliru dalam menyatakan bahwa program studi harus disesuaikan dengan permintaan mahasiswa.",
+    "stem": "Argumen anggota senat dosen tersebut paling rentan dikritik karena ....",
+    "proof": "Langkah 1: Rektor punya kesimpulan (prodi harus sesuai permintaan mahasiswa) berdasarkan satu alasan (analogi universitas = bisnis).\nLangkah 2: Dosen meruntuhkan analogi itu, lalu langsung menyimpulkan bahwa kesimpulan rektor PASTI keliru.\nLangkah 3: Ini cacat logika klasik (fallacy fallacy): rusaknya satu alasan pendukung tidak otomatis membuktikan kesimpulannya salah—bisa saja ada alasan lain yang sah.",
+    "options": [
+      {
+        "text": "memperlakukan dua hal yang sekadar analog seolah-olah identik.",
+        "isCorrect": false,
+        "reason": "Salah. Itu justru tuduhan dosen terhadap rektor, bukan kesalahan penalaran dosen sendiri."
+      },
+      {
+        "text": "mendukung suatu pandangan tanpa menunjukkan kegagalan argumen yang menentangnya.",
+        "isCorrect": false,
+        "reason": "Salah. Dosen justru berusaha menunjukkan kegagalan analogi rektor."
+      },
+      {
+        "text": "menyerang karakter moral rektor secara tidak patut.",
+        "isCorrect": false,
+        "reason": "Salah. Dosen mengkritik analogi rektor, bukan karakter moral pribadinya."
+      },
+      {
+        "text": "menolak suatu pandangan hanya berdasarkan kenyataan bahwa seseorang memberikan alasan yang tidak memadai untuk mendukung pandangan tersebut.",
+        "isCorrect": true,
+        "reason": "Benar. Membantah analogi bisnis tidak otomatis membuktikan klaim penyesuaian prodi salah, sebab mungkin ada alasan akademis lain."
+      },
+      {
+        "text": "mengandalkan opini mayoritas untuk membenarkan kesimpulannya.",
+        "isCorrect": false,
+        "reason": "Salah. Tidak ada rujukan pada opini mayoritas dalam paragraf."
+      }
+    ],
+    "moduleIdx": 10
+  },
+  {
+    "id": "SRC-IND-09",
+    "batch": 13,
+    "subtest": "induktif",
+    "scheme": "Sumber Terverifikasi (LSAT 2024 LR Q16) — Memperkuat Hipotesis Budaya vs. Genetika",
+    "premise": "Sebuah penelitian mengamati perilaku spesifik lima kelompok simpanse Afrika Timur dari satu subspesies dan dua kelompok simpanse Afrika Barat dari subspesies lain, seperti cara merawat bulu dan mencari makan. Hasilnya, salah satu kelompok Afrika Timur memiliki perilaku yang lebih mirip dengan kelompok Afrika Barat dibandingkan dengan sesama kelompok Afrika Timur. Oleh karena itu, perilaku-perilaku tersebut kemungkinan besar ditentukan oleh faktor budaya, bukan genetika.",
+    "stem": "Manakah pernyataan berikut yang, jika benar, paling kuat mendukung argumen tersebut?",
+    "proof": "Langkah 1: Argumen menyimpulkan bahwa kemiripan perilaku lintas subspesies disebabkan oleh faktor budaya (pembelajaran sosial), bukan genetika.\nLangkah 2: Bukti bahwa simpanse memang kadang meniru perilaku simpanse lain terlepas dari kedekatan genetiknya menyediakan mekanisme nyata terjadinya transmisi budaya tersebut.",
+    "options": [
+      {
+        "text": "Kelima kelompok simpanse Afrika Timur hidup lebih berdekatan satu sama lain dibandingkan kedua kelompok Afrika Barat.",
+        "isCorrect": false,
+        "reason": "Salah. Jarak geografis tidak menjelaskan mengapa satu kelompok Timur justru mirip kelompok Barat secara budaya."
+      },
+      {
+        "text": "Simpanse pendatang baru di suatu kelompok terkadang membawa perilaku baru sekaligus ciri genetik baru.",
+        "isCorrect": false,
+        "reason": "Salah. Jika perilaku baru datang bersama ciri genetik baru, ini justru mengaburkan pemisahan antara budaya dan genetika."
+      },
+      {
+        "text": "Simpanse terkadang meniru perilaku simpanse lain, terlepas dari apakah mereka memiliki kedekatan genetik atau tidak.",
+        "isCorrect": true,
+        "reason": "Benar. Menunjukkan mekanisme pembelajaran sosial/budaya yang mampu menghasilkan kemiripan perilaku meski berbeda subspesies genetik."
+      },
+      {
+        "text": "Perbedaan perilaku di antara kelompok simpanse yang diteliti cukup jelas untuk membedakan tiap kelompok.",
+        "isCorrect": false,
+        "reason": "Salah. Hanya mengulang adanya perbedaan, tidak membuktikan bahwa penyebabnya budaya alih-alih genetika."
+      },
+      {
+        "text": "Kelompok-kelompok simpanse yang diteliti menghadapi tantangan lingkungan yang berbeda karena perbedaan lokasi geografis.",
+        "isCorrect": false,
+        "reason": "Salah. Ini justru membuka penjelasan alternatif berupa adaptasi lingkungan, bukan budaya."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "SRC-IND-10",
+    "batch": 13,
+    "subtest": "induktif",
+    "scheme": "Sumber Terverifikasi (LSAT 2025 LR Q1) — Prinsip Pembenar Evaluasi Karya",
+    "premise": "Kritikus sastra: Meskipun pesan politik dalam cerita pendek ini cukup menarik untuk dijadikan dasar sebuah esai atau cerita pendek lain, pesan tersebut seharusnya tidak dimasukkan ke dalam cerita ini. Fokus utama cerita ini adalah humor, dan pesan politik tersebut mengganggu efek humornya.",
+    "stem": "Prinsip manakah berikut ini yang, jika sah, paling kuat mendukung penalaran kritikus sastra tersebut?",
+    "proof": "Langkah 1: Premis 1: Fokus utama cerita pendek adalah humor. Premis 2: Pesan politik mengganggu efek humor.\nLangkah 2: Kesimpulan: Pesan politik seharusnya tidak dimasukkan ke cerita ini.\nLangkah 3: Prinsip paling tepat yang mengikat premis ke kesimpulan: tidak boleh ada unsur dalam sebuah cerita pendek yang mengganggu fokus utama cerita tersebut.",
+    "options": [
+      {
+        "text": "Pesan politik perlu dikembangkan secara berbeda di dalam esai dibandingkan di dalam cerita pendek.",
+        "isCorrect": false,
+        "reason": "Salah. Tidak menjelaskan mengapa pesan politik harus dibuang dari cerita pendek humor ini."
+      },
+      {
+        "text": "Pesan politik dalam cerita pendek tidak relevan terhadap nilai artistik cerita.",
+        "isCorrect": false,
+        "reason": "Salah. Jika tidak relevan, seharusnya tidak mengganggu efek humor cerita."
+      },
+      {
+        "text": "Penulis tidak boleh mengambil risiko menjauhkan pembaca yang berbeda pandangan politik.",
+        "isCorrect": false,
+        "reason": "Salah. Kritikus tidak membahas penolakan pembaca karena perbedaan pandangan politik."
+      },
+      {
+        "text": "Tidak boleh ada satu pun unsur dalam sebuah cerita pendek yang mengganggu fokus utama cerita tersebut.",
+        "isCorrect": true,
+        "reason": "Benar. Menghubungkan langsung fakta 'mengganggu fokus utama' dengan kesimpulan 'seharusnya tidak dimasukkan'."
+      },
+      {
+        "text": "Penulis tidak boleh menyampaikan pesan politik di dalam cerita pendek mana pun.",
+        "isCorrect": false,
+        "reason": "Salah. Terlalu ekstrem dan bertentangan dengan kritikus yang mengakui pesan politik boleh dijadikan cerita pendek lain."
+      }
+    ],
+    "moduleIdx": 10
+  },
+  {
+    "id": "SRC-IND-11",
+    "batch": 13,
+    "subtest": "induktif",
+    "scheme": "Sumber Terverifikasi (LSAT 2025 LR Q2) — Asumsi Tersirat Keputusan Bisnis",
+    "premise": "Reporter hiburan: Tidak seperti kebanyakan film besar, perilisan film 'Petualangan II' tidak didahului oleh penayangan awal gratis bagi penonton terbatas untuk promosi. Karena survei menunjukkan 96 persen penonton sudah mengetahui film ini dan sekitar 60 persen menyatakan minat pasti untuk menonton, pihak distributor pasti memutuskan untuk tidak melakukan tindakan apa pun yang dapat menurunkan minat terhadap film tersebut.",
+    "stem": "Penjelasan reporter hiburan tentang tidak adanya penayangan awal gratis tersebut bergantung pada asumsi bahwa pihak distributor meyakini ....",
+    "proof": "Langkah 1: Fakta: Tidak ada penayangan awal gratis. Penjelasan reporter: Distributor tidak mau melakukan hal yang bisa menurunkan minat menonton.\nLangkah 2: Agar penjelasan itu nyambung dengan tidak adanya penayangan awal gratis, distributor harus mengira bahwa penayangan awal gratis berpotensi meredam/menurunkan antusiasme calon penonton.",
+    "options": [
+      {
+        "text": "film tersebut kemungkinan besar akan ditonton sekitar 60 persen publik bila tanpa penayangan awal.",
+        "isCorrect": false,
+        "reason": "Salah. Tidak menjelaskan mengapa penayangan awal gratis dianggap berisiko menurunkan minat."
+      },
+      {
+        "text": "penayangan awal gratis memakan biaya sangat besar yang lebih efektif dialihkan ke iklan.",
+        "isCorrect": false,
+        "reason": "Salah. Reporter tidak menjelaskan keputusan distributor berdasarkan efisiensi biaya, melainkan risiko penurunan minat."
+      },
+      {
+        "text": "penayangan awal gratis film tersebut berpotensi meredam antusiasme penonton yang sebelumnya berminat menonton.",
+        "isCorrect": true,
+        "reason": "Benar. Menjembatani alasan 'tidak mau menurunkan minat' dengan keputusan meniadakan penayangan awal gratis."
+      },
+      {
+        "text": "jika 96 persen publik mengetahui perilisan film, 96 persen publik kemungkinan akan menontonnya.",
+        "isCorrect": false,
+        "reason": "Salah. Teks jelas membedakan 96% kesadaran dengan 60% minat pasti."
+      },
+      {
+        "text": "penonton terbatas yang biasa diundang ke penayangan awal kemungkinan besar tidak menyukai genre film aksi.",
+        "isCorrect": false,
+        "reason": "Salah. Terlalu sempit dan spesifik soal genre; yang dibutuhkan adalah keyakinan bahwa penayangan awal bisa menurunkan minat publik luas."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "SRC-IND-12",
+    "batch": 13,
+    "subtest": "induktif",
+    "scheme": "Sumber Terverifikasi (UTBK-SNBT 2025 B-15) — Memperkuat Keputusan Trade-off",
+    "premise": "Bapak A sedang mempertimbangkan membeli kursi tamu merek X yang nyaman, tetapi tidak dapat menahan beban berlebihan. Ia juga mempertimbangkan membeli kursi tamu merek Y yang kurang nyaman, tetapi kuat menahan beban berlebihan. Ia akhirnya memutuskan membeli kursi tamu merek Y untuk menghindari kerusakan ketika diduduki.",
+    "stem": "Manakah pernyataan berikut yang paling memperkuat keputusan Bapak A?",
+    "proof": "Langkah 1: Bapak A mengorbankan kenyamanan demi daya tahan terhadap beban berlebihan.\nLangkah 2: Keputusan ini paling kuat didukung apabila kebutuhan nyata Bapak A memang menuntut kursi mampu menahan beban berat sekaligus (diduduki beberapa orang sekaligus).",
+    "options": [
+      {
+        "text": "Kursi tamu merek Y kurang laris di pasaran karena dinilai kurang nyaman dipakai.",
+        "isCorrect": false,
+        "reason": "Salah. Fakta ini justru menyoroti kelemahan merek Y, bukan memperkuat keputusan Bapak A."
+      },
+      {
+        "text": "Bapak A menginginkan kursinya dapat diduduki beberapa orang sekaligus.",
+        "isCorrect": true,
+        "reason": "Benar. Memberi alasan kebutuhan nyata mengapa kekuatan menahan beban berlebih jauh lebih krusial daripada sekadar kenyamanan."
+      },
+      {
+        "text": "Tidak banyak toko yang menjual kursi tamu merek X dalam jumlah besar.",
+        "isCorrect": false,
+        "reason": "Salah. Bapak A hanya membeli untuk keperluan tamu pribadi, bukan dalam jumlah besar."
+      },
+      {
+        "text": "Bapak A menyiapkan anggaran yang cukup besar untuk membeli kursi tamu.",
+        "isCorrect": false,
+        "reason": "Salah. Besarnya anggaran tidak mendukung keunggulan spesifik merek Y dibanding merek X."
+      },
+      {
+        "text": "Kursi tamu merek X sering dipakai untuk mendukung berbagai keperluan rumah tangga.",
+        "isCorrect": false,
+        "reason": "Salah. Ini justru menonjolkan kelebihan merek X, bukan memperkuat pilihan merek Y."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "SRC-IND-13",
+    "batch": 14,
+    "subtest": "induktif",
+    "scheme": "Sumber Terverifikasi (LSAT 2024 LR Q19) — Cacat Penalaran Sirkular (Circular Reasoning)",
+    "premise": "Juru bicara perusahaan berkata: 'Meskipun produk kami adalah yang paling mahal di industri ini, produk kami juga yang terbaik di pasaran. Lagi pula, coba lihat produk pesaing mana pun yang lebih murah. Seandainya produk pesaing itu sama bagusnya atau lebih bagus daripada produk kami, harganya pasti sama mahal atau lebih mahal lagi.'",
+    "stem": "Penalaran juru bicara perusahaan tersebut cacat karena ....",
+    "proof": "Langkah 1: Kesimpulan yang ingin dibuktikan adalah 'produk paling mahal = kualitas terbaik'.\nLangkah 2: Premis pembenarnya berbunyi 'jika produk lain sama bagusnya, harganya pasti sama mahal atau lebih mahal'—yang secara diam-diam sudah mengasumsikan bahwa kualitas tinggi selalu sebanding dengan harga mahal (yaitu kesimpulan itu sendiri).",
+    "options": [
+      {
+        "text": "memperlakukan penyebab mahalnya produk sebagai akibat dari mahalnya produk.",
+        "isCorrect": false,
+        "reason": "Salah. Pembicara tidak membalik sebab dan akibat harga."
+      },
+      {
+        "text": "mendasarkan kesimpulan pada dua pernyataan yang saling bertentangan.",
+        "isCorrect": false,
+        "reason": "Salah. Premis-premisnya konsisten secara internal, hanya saja melingkar."
+      },
+      {
+        "text": "menggunakan premis yang diam-diam sudah mengandaikan kebenaran kesimpulannya sendiri.",
+        "isCorrect": true,
+        "reason": "Benar. Ini adalah penalaran sirkular (begging the question): membuktikan 'termahal = terbaik' dengan mengasumsikan 'yang terbaik pasti termahal'."
+      },
+      {
+        "text": "gagal membedakan antara produk terbaik yang tersedia saat ini dan produk terbaik yang mungkin dibuat.",
+        "isCorrect": false,
+        "reason": "Salah. Klaim pembicara memang hanya membandingkan produk yang tersedia di pasaran saat ini."
+      },
+      {
+        "text": "mengira bahwa sesuatu yang berlaku bagi tiap produk pasti berlaku bagi perusahaan secara keseluruhan.",
+        "isCorrect": false,
+        "reason": "Salah. Tidak ada lompatan dari bagian ke keseluruhan (composition fallacy)."
+      }
+    ],
+    "moduleIdx": 10
+  },
+  {
+    "id": "SRC-IND-14",
+    "batch": 14,
+    "subtest": "induktif",
+    "scheme": "Sumber Terverifikasi (LSAT 2024 LR Q23) — Penalaran Paralel (Generalisasi ke Kasus Baru)",
+    "premise": "Selama musim flu tahun lalu, tidak ada seorang pun yang sudah divaksin yang tertular flu. Tahun ini, seluruh siswa di SMA Selatan telah divaksin. Jadi, pada musim flu tahun ini, tidak ada siswa SMA Selatan yang akan tertular flu.",
+    "stem": "Argumen manakah berikut ini yang memiliki pola penalaran paling serupa dengan argumen di atas?",
+    "proof": "Langkah 1: Struktur argumen asal: 'Pada periode lalu, tidak ada anggota yang memakai X mengalami Y -> Pada periode ini, semua anggota kelompok Z sudah memakai X -> Jadi pada periode ini, tidak ada anggota Z yang mengalami Y.'\nLangkah 2: Opsi A memiliki struktur persis sama (pendaki bulan lalu memakai losion antinyamuk -> tidak digigit; semua di perkemahan malam ini memakai losion -> tidak ada yang digigit malam ini).",
+    "options": [
+      {
+        "text": "Tahun lalu tidak ada siswa berabsensi sempurna yang tidak lulus, dan semua siswa kelas sejarah lanjutan tahun lalu memiliki absensi sempurna. Jadi, tidak ada siswa kelas sejarah lanjutan tahun lalu yang tidak lulus.",
+        "isCorrect": false,
+        "reason": "Salah. Ini deduktif murni pada periode waktu yang sama (sama-sama tahun lalu), bukan proyeksi induktif ke periode baru."
+      },
+      {
+        "text": "Tahun lalu Mira membeli mobil yang dirawat dengan baik. Karena Mira pasti akan terus merawat mobilnya tahun ini, mobil itu kecil kemungkinannya mengalami kerusakan mesin tahun ini.",
+        "isCorrect": false,
+        "reason": "Salah. Melibatkan satu objek yang sama dan kesimpulan probabilistik ('kecil kemungkinan'), bukan kuantifier universal 'tidak ada satu pun'."
+      },
+      {
+        "text": "Bulan lalu tidak ada pendaki yang memakai losion antinyamuk yang digigit nyamuk. Karena semua peserta perkemahan malam ini sudah memakai losion antinyamuk, tidak ada satu pun dari kita yang akan digigit nyamuk malam ini.",
+        "isCorrect": true,
+        "reason": "Benar. Sama persis: memproyeksikan catatan nihil kejadian pada kelompok pengguna perlindungan di masa lalu ke seluruh anggota kelompok pada periode baru."
+      },
+      {
+        "text": "Semua buah yang kita beli kemarin masih segar, dan semua buah yang kita beli kemarin ada di kulkas. Jadi, semua buah yang ada di kulkas masih segar.",
+        "isCorrect": false,
+        "reason": "Salah. Mengandung cacat komposisi himpunan (kulkas mungkin berisi buah lain), bukan pola proyeksi antarwaktu."
+      },
+      {
+        "text": "Tidak ada burung pipit yang memakan biji bercangkang keras. Semua biji pohon ini bercangkang keras. Jadi, tidak ada burung pipit yang akan memakan biji pohon ini.",
+        "isCorrect": false,
+        "reason": "Salah. Premis pertama adalah aturan umum tak berwaktu, bukan pengamatan periode lampau yang diproyeksikan ke periode baru."
+      }
+    ],
+    "moduleIdx": 10
+  },
+  {
+    "id": "SRC-IND-15",
+    "batch": 14,
+    "subtest": "induktif",
+    "scheme": "Sumber Terverifikasi (LSAT 2024 LR Q25) — Pola Cacat Penalaran Paralel (Parallel Flaw)",
+    "premise": "Seniman: Saya tidak pernah menang di Lomba Seni Rupa, padahal beberapa lukisan saya sangat populer dan terjual ribuan kopi sebagai poster. Saya juga mengenal enam seniman populer lain yang ikut lomba itu dan bernasib sama. Jadi, menang di Lomba Seni Rupa membuktikan bahwa seorang seniman tidak bermutu.",
+    "stem": "Pola cacat penalaran yang paling mirip dengan argumen seniman tersebut terdapat pada argumen ....",
+    "proof": "Langkah 1: Cacat argumen asal: (a) penulis + beberapa orang lain punya ciri positif X (populer/bermutu), (b) mereka semua DITOLAK/KALAH oleh juri Z, (c) disimpulkan secara keliru bahwa semua yang DITERIMA/MENANG oleh juri Z pasti buruk (negasi X).\nLangkah 2: Opsi tentang mahasiswa (usulannya bagus & didukung mayoritas, tapi ditolak badan mahasiswa, lalu menyimpulkan badan mahasiswa HANYA menanggapi usulan buruk) memiliki pola cacat pembalikan yang persis sama.",
+    "options": [
+      {
+        "text": "Peneliti: Saya belum pernah menang Lomba Sains meski sudah memiliki beberapa paten yang sangat menguntungkan. Ilmuwan lain mengalami hal serupa. Jadi, juri menggunakan kriteria lain selain nilai komersial.",
+        "isCorrect": false,
+        "reason": "Salah. Kesimpulan peneliti ini justru wajar dan tidak cacat."
+      },
+      {
+        "text": "Dosen: Esai yang sama yang pernah kalah di suatu tahun pernah menjadi juara utama di tahun lain. Jadi, esai tidak dinilai sepenuhnya berdasarkan mutu.",
+        "isCorrect": false,
+        "reason": "Salah. Argumen dosen ini sah dan tidak mengandung pembalikan cacat."
+      },
+      {
+        "text": "Agen perjalanan: Ketika saya bekerja tekun, maskapai memotong komisi saya; ketika saya bekerja tergesa-gesa, mereka mengirim parsel. Jadi, maskapai ingin melemahkan kerja keras.",
+        "isCorrect": false,
+        "reason": "Salah. Membandingkan dua kondisi perlakuan berbeda terhadap satu orang, bukan pola 'kalahnya pihak baik -> pemenang pasti buruk'."
+      },
+      {
+        "text": "Mahasiswa: Pengurus mahasiswa tidak pernah menanggapi usulan saya secara serius, padahal usulan saya didukung sebagian besar mahasiswa. Mahasiswa lain yang mengajukan usulan populer juga diabaikan. Jadi, pengurus mahasiswa hanya menanggapi usulan yang buruk.",
+        "isCorrect": true,
+        "reason": "Benar. Persis sama: dari fakta 'yang baik ditolak oleh X', melompat ke kesimpulan keliru 'yang diterima oleh X pasti buruk'."
+      },
+      {
+        "text": "Koki: Saya selalu menang Lomba Masak meski masakan saya dianggap aneh oleh masyarakat umum. Koki lain mengalami hal serupa. Jadi, menang lomba membuktikan masakan tidak sesuai selera umum.",
+        "isCorrect": false,
+        "reason": "Salah. Premisnya membahas pihak yang MENANG (bukan yang kalah), dan kesimpulannya tidak membalik status seperti argumen asal."
+      }
+    ],
+    "moduleIdx": 10
+  },
+  {
+    "id": "SRC-IND-16",
+    "batch": 14,
+    "subtest": "induktif",
+    "scheme": "Sumber Terverifikasi (LSAT 2025 LR Q4) — Cacat Ad Hominem / Tu Quoque",
+    "premise": "Produsen mainan: Pesaing kami menuntut agar kami menarik mainan 'Klopper' dari toko dengan alasan beberapa anak diduga terluka oleh mainan tersebut dan produsen wajib menarik mainan yang berisiko melukai. Namun, tuduhan itu belum terbukti. Lagi pula, seandainya pun terbukti, argumen pesaing itu tetap tidak layak diperhatikan karena mainan buatan mereka sendiri juga pernah melukai anak dan mereka tidak menariknya dari toko.",
+    "stem": "Argumen produsen mainan tersebut paling rentan dikritik karena ....",
+    "proof": "Langkah 1: Produsen menyatakan argumen pesaing 'tidak layak diperhatikan' dengan alasan pesaing sendiri melakukan hal yang sama (hipokrisi / tu quoque).\nLangkah 2: Ketidakkonsistenan perilaku pihak yang berargumen tidak membatalkan kebenaran atau kekuatan logis isi argumennya.",
+    "options": [
+      {
+        "text": "menolak sebuah argumen hanya karena pihak yang menyampaikannya tidak mempraktikkan apa yang direkomendasikan argumen itu.",
+        "isCorrect": true,
+        "reason": "Benar. Ini adalah cacat tu quoque: menganggap argumen salah semata-mata karena pengucapnya sendiri melanggar prinsip yang ia kemukakan."
+      },
+      {
+        "text": "menganggap syarat perlu dari mainan tidak aman sebagai syarat cukupnya.",
+        "isCorrect": false,
+        "reason": "Salah. Tidak ada kekeliruan syarat perlu dan syarat cukup dalam argumen."
+      },
+      {
+        "text": "mencoba membenarkan kesimpulan dengan dua alasan yang saling bertentangan.",
+        "isCorrect": false,
+        "reason": "Salah. Alasan 'belum terbukti' dan 'seandainya terbukti, pengucapnya hipokrit' tidak saling bertentangan."
+      },
+      {
+        "text": "menganggap bahwa sesuatu yang belum terbukti pasti salah.",
+        "isCorrect": false,
+        "reason": "Salah. Produsen memang menyebut dugaan belum terbukti, tetapi cacat utama yang disorot pada kalimat kedua adalah penolakan karena hipokrisi pesaing."
+      },
+      {
+        "text": "menolak argumen semata-mata karena pengucapnya punya kepentingan pribadi.",
+        "isCorrect": false,
+        "reason": "Salah. Produsen tidak menuduh motif keuntungan pesaing, melainkan ketidakkonsistenan tindakan pesaing."
+      }
+    ],
+    "moduleIdx": 10
+  },
+  {
+    "id": "SRC-IND-17",
+    "batch": 14,
+    "subtest": "induktif",
+    "scheme": "Sumber Terverifikasi (LSAT 2025 LR Q5) — Asumsi Penghubung Fakta Kunci",
+    "premise": "Peneliti: Sebagian sejarawan berpendapat bahwa pemerintah pertama di luar Tiongkok yang menerbitkan uang kertas adalah Koloni Massachusetts pada tahun 1690. Namun, pendapat itu keliru. Saat terjadi kelangkaan koin di New France pada tahun 1685, pemerintahnya menggunakan kartu remi yang diberi nilai resmi sebagai gaji tentara di Quebec, dan kartu tersebut dapat digunakan untuk membeli barang serta ditukar dengan koin.",
+    "stem": "Kesimpulan peneliti tersebut sah ditarik apabila diasumsikan bahwa ....",
+    "proof": "Langkah 1: Peneliti membantah klaim tentang 'uang kertas' (1690) dengan bukti 'kartu remi bernilai resmi' (1685).\nLangkah 2: Agar kartu remi di Quebec (1685) terhitung sebagai bentuk uang kertas, wajib diasumsikan bahwa kartu remi yang digunakan di Quebec pada akhir abad ke-17 tersebut terbuat dari bahan kertas.",
+    "options": [
+      {
+        "text": "setiap pemerintah yang menerbitkan uang kertas pada tahun 1600-an meninggalkan arsip tertulis.",
+        "isCorrect": false,
+        "reason": "Salah. Arsip di Quebec sudah ada; tidak perlu asumsi universal tentang semua pemerintah lain."
+      },
+      {
+        "text": "kartu remi yang digunakan di Quebec pada akhir tahun 1600-an terbuat dari kertas.",
+        "isCorrect": true,
+        "reason": "Benar. Tanpa asumsi bahwa kartu remi itu terbuat dari kertas, bukti 1685 tidak membantah rekor 'uang kertas' pertama di luar Tiongkok."
+      },
+      {
+        "text": "pemerintah Tiongkok tidak menerbitkan uang kertas selama abad ke-17.",
+        "isCorrect": false,
+        "reason": "Salah. Klaim yang dibantah memang sudah mengecualikan Tiongkok ('pertama di luar Tiongkok')."
+      },
+      {
+        "text": "penerbitan uang kertas di Massachusetts tidak dipicu oleh kelangkaan koin.",
+        "isCorrect": false,
+        "reason": "Salah. Penyebab penerbitan uang di Massachusetts tidak relevan dengan penentuan tahun paling awal."
+      },
+      {
+        "text": "kartu remi belum tersedia bagi penduduk Koloni Massachusetts sebelum tahun 1690.",
+        "isCorrect": false,
+        "reason": "Salah. Ketersediaan kartu remi di Massachusetts tidak memengaruhi apakah kartu remi Quebec tahun 1685 adalah uang kertas."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "SRC-IND-18",
+    "batch": 14,
+    "subtest": "induktif",
+    "scheme": "Sumber Terverifikasi (LSAT 2025 LR Q6) — Memperlemah Penjelasan Fungsi Adaptasi",
+    "premise": "Seekor kepiting kecil yang hidup 550 meter di bawah permukaan Teluk Meksiko memiliki mata yang peka terhadap cahaya ultraviolet (UV). Namun, cahaya UV matahari tidak dapat menembus hingga kedalaman tersebut. Jika reseptor UV kepiting itu berkembang sebagai adaptasi terhadap laut dalam, reseptor itu kemungkinan besar berfungsi mendeteksi cahaya dari organisme bioluminesen. Karena kepiting itu sendiri tidak memancarkan bioluminesensi, ia kemungkinan besar berburu mangsa bioluminesen.",
+    "stem": "Manakah pernyataan berikut yang, jika benar, paling memperlemah argumen tersebut?",
+    "proof": "Langkah 1: Argumen menyimpulkan fungsi reseptor UV bioluminesen adalah untuk 'berburu mangsa' karena kepiting itu sendiri tidak bioluminesen.\nLangkah 2: Jika predator paling berbahaya bagi kepiting tersebut justru bersifat bioluminesen, maka reseptor UV tersebut sangat mungkin berfungsi untuk menghindari predator, bukan berburu mangsa.",
+    "options": [
+      {
+        "text": "Predator paling berbahaya bagi kepiting tersebut bersifat bioluminesen.",
+        "isCorrect": true,
+        "reason": "Benar. Memberikan penjelasan alternatif yang kuat untuk fungsi reseptor UV (menghindari predator alih-alih berburu mangsa)."
+      },
+      {
+        "text": "Dibutuhkan banyak generasi untuk mengembangkan kepekaan terhadap cahaya ultraviolet.",
+        "isCorrect": false,
+        "reason": "Salah. Durasi evolusi tidak membantah fungsi reseptor tersebut saat ini."
+      },
+      {
+        "text": "Kepiting-kepiting tersebut dapat saling mendeteksi satu sama lain tanpa menggunakan penglihatan.",
+        "isCorrect": false,
+        "reason": "Salah. Sudah sejalan dengan argumen bahwa reseptor bukan untuk mendeteksi sesama kepiting."
+      },
+      {
+        "text": "Mangsa tidak melimpah pada kedalaman tempat kepiting tersebut ditemukan.",
+        "isCorrect": false,
+        "reason": "Salah. Kelangkaan mangsa justru dapat menjelaskan mengapa kepiting butuh penglihatan khusus untuk mencarinya."
+      },
+      {
+        "text": "Sifat biologis yang tidak memiliki fungsi cenderung hilang seiring berjalannya waktu.",
+        "isCorrect": false,
+        "reason": "Salah. Ini justru mendukung bahwa reseptor UV tersebut memang punya fungsi di laut dalam."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "SRC-IND-19",
+    "batch": 14,
+    "subtest": "induktif",
+    "scheme": "Sumber Terverifikasi (LSAT 2025 LR Q7) — Penjelasan Paradoks Data (IBE)",
+    "premise": "Tahun lalu sebuah biro iklan lokal memproduksi banyak iklan televisi di studio dengan peralatan yang pemasangannya keliru. Akibatnya, suara dan gambar pada iklan tersebut tidak sinkron sehingga memicu keluhan dari sebagian penonton. Meski demikian, dealer mobil lokal yang memakai iklan televisi dari biro iklan tersebut justru mencatat kenaikan penjualan lebih besar pada periode itu dibandingkan dealer yang memakai iklan dari biro lain.",
+    "stem": "Manakah pernyataan berikut yang, jika benar, paling membantu menjelaskan ketidaksesuaian hasil penjualan tersebut?",
+    "proof": "Langkah 1: Paradoks: iklan cacat (suara-gambar tidak sinkron + dikeluhkan penonton), tetapi penjualan justru naik lebih tinggi.\nLangkah 2: Penjelasan terbaik (IBE) harus menghubungkan ketidaksinkronan suara-gambar dengan peningkatan efektivitas iklan dalam mendorong pembelian.\nLangkah 3: Jika ketidaksinkronan suara-gambar membuat penonton lebih mudah mengingat iklan yang mereka tonton (karena menonjol/mengganggu perhatian), paradoks terjawab tuntas.",
+    "options": [
+      {
+        "text": "Sebagian besar dealer mobil lokal pada periode tersebut tidak terlalu mengandalkan iklan televisi.",
+        "isCorrect": false,
+        "reason": "Salah. Tidak menjelaskan keunggulan penjualan dealer yang memakai biro iklan bermasalah tersebut."
+      },
+      {
+        "text": "Sebagian besar penonton mematikan suara televisi saat iklan dealer mobil lokal ditayangkan pada periode tersebut.",
+        "isCorrect": false,
+        "reason": "Salah. Jika suara dimatikan, ketidaksinkronan tidak terasa, dan tidak menjelaskan mengapa penjualan dealer ini lebih tinggi dari biro lain."
+      },
+      {
+        "text": "Sebagian besar pengiklan yang memakai studio bermasalah tersebut adalah dealer mobil.",
+        "isCorrect": false,
+        "reason": "Salah. Hanya menyebut siapa klien studio itu, tidak menjelaskan mengapa penjualannya naik lebih tinggi."
+      },
+      {
+        "text": "Tidak semua iklan dealer mobil dari studio tersebut menampilkan adegan orang berbicara.",
+        "isCorrect": false,
+        "reason": "Salah. Ini hanya mengurangi keluhan pada sebagian iklan, tidak menjelaskan mengapa penjualannya justru mengungguli biro lain."
+      },
+      {
+        "text": "Penonton lebih mudah mengingat iklan televisi yang pernah mereka tonton apabila suara dan gambarnya tidak sinkron.",
+        "isCorrect": true,
+        "reason": "Benar. Menjelaskan langsung mengapa cacat teknis yang memicu keluhan justru meningkatkan daya ingat merek dan mendorong penjualan."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "IND-25",
+    "batch": 15,
+    "subtest": "induktif",
+    "scheme": "Kloning Sepola (SRC-IND-01) — Metode Penalaran (Analogi Pembantahan)",
+    "premise": "Sebagian pengamat menilai rencana penggunaan gedung sekolah negeri pada sore hari untuk kelas keterampilan warga sebagai kebijakan yang belum pernah terjadi sebelumnya. Mereka beranggapan fasilitas pendidikan tidak pantas dipakai untuk kegiatan warga umum. Namun, saat ini aula dan lapangan sekolah negeri sudah rutin disewakan pada akhir pekan untuk kegiatan olahraga dan acara warga. Jadi, pemanfaatan gedung sekolah untuk kelas warga pada sore hari bukanlah terobosan radikal yang memutus tradisi.",
+    "stem": "Argumen di atas disusun dengan cara ....",
+    "proof": "Langkah 1: Tuduhan lawan menyebut penggunaan gedung sekolah untuk warga sebagai 'belum pernah terjadi sebelumnya / radikal'.\nLangkah 2: Penulis membantah sifat 'radikal' tersebut dengan membandingkannya pada praktik serupa yang sudah berjalan (aula & lapangan sekolah sudah rutin dipakai warga di akhir pekan).",
+    "options": [
+      {
+        "text": "mendukung larangan pemakaian fasilitas sekolah dengan membedakan kelas sore dan akhir pekan.",
+        "isCorrect": false,
+        "reason": "Salah. Penulis justru membela kebijakan tersebut, bukan mendukung larangannya."
+      },
+      {
+        "text": "berargumen bahwa manfaat ekonomi kebijakan lebih besar daripada biaya perawatannya.",
+        "isCorrect": false,
+        "reason": "Salah. Penulis tidak membahas biaya perawatan maupun manfaat ekonomi."
+      },
+      {
+        "text": "membantah tuduhan kerusakan fasilitas dengan membuktikan bahwa warga selalu menjaga kebersihan.",
+        "isCorrect": false,
+        "reason": "Salah. Penulis tidak membahas soal kebersihan atau kerusakan fasilitas."
+      },
+      {
+        "text": "menolak keberatan etis dengan membuktikan bahwa kegiatan olahraga warga pasti bermoral.",
+        "isCorrect": false,
+        "reason": "Salah. Kesimpulan penulis berfokus pada penolakan klaim 'terobosan radikal', bukan pembuktian moral."
+      },
+      {
+        "text": "membantah klaim bahwa suatu kebijakan bersifat radikal dengan menunjukkan kemiripannya dengan praktik yang sudah berjalan.",
+        "isCorrect": true,
+        "reason": "Benar. Penulis memakai analogi pemakaian aula/lapangan sekolah oleh warga untuk menolak klaim bahwa kebijakan baru ini radikal."
+      }
+    ],
+    "moduleIdx": 10
+  },
+  {
+    "id": "IND-26",
+    "batch": 15,
+    "subtest": "induktif",
+    "scheme": "Kloning Sepola (SRC-IND-02) — Titik Ketidaksepakatan Dua Pihak",
+    "premise": "Budi: Rekomendasi produk oleh dokter di media sosial dapat menyesatkan pasien karena masyarakat cenderung menganggap setiap ucapan dokter sebagai saran medis resmi. Oleh karena itu, dokter sebaiknya tidak mempromosikan produk komersial di media sosial.\nSinta: Namun, dokter juga memiliki hak sebagai warga untuk bekerja sama dengan merek kesehatan. Bukan salah dokter jika pengikutnya tidak membedakan iklan dan konsultasi medis. Jadi, tidak adil jika dokter dilarang mempromosikan produk di media sosial.",
+    "stem": "Budi dan Sinta secara langsung tidak sepakat mengenai ....",
+    "proof": "Langkah 1: Budi berpendapat dokter sebaiknya tidak mempromosikan produk komersial di media sosial.\nLangkah 2: Sinta tidak membantah bahwa masyarakat bisa salah mengira iklan sebagai saran medis, tetapi ia menolak kesimpulan Budi tentang pelarangan/penghindaran promosi tersebut.",
+    "options": [
+      {
+        "text": "apakah dokter sebaiknya menghindari promosi produk komersial di media sosial.",
+        "isCorrect": true,
+        "reason": "Benar. Budi menyatakan dokter sebaiknya tidak melakukannya, sedangkan Sinta menilai pelarangan tersebut tidak adil."
+      },
+      {
+        "text": "apakah semua produk kesehatan yang dipromosikan di media sosial berbahaya.",
+        "isCorrect": false,
+        "reason": "Salah. Keduanya tidak membahas bahaya fisik produknya."
+      },
+      {
+        "text": "apakah dokter sengaja menipu pengikutnya agar membeli produk.",
+        "isCorrect": false,
+        "reason": "Salah. Budi tidak menuduh niat menipu, melainkan risiko kesalahpahaman publik."
+      },
+      {
+        "text": "apakah masyarakat cenderung menganggap ucapan dokter sebagai saran medis resmi.",
+        "isCorrect": false,
+        "reason": "Salah. Sinta mengakui adanya potensi salah paham pengikut ('jika pengikutnya tidak membedakan iklan dan konsultasi medis')."
+      },
+      {
+        "text": "apakah dokter memiliki hak yang sama dengan warga negara biasa.",
+        "isCorrect": false,
+        "reason": "Salah. Budi tidak membantah hak dokter sebagai warga, ia hanya menekankan dampak pada pasien."
+      }
+    ],
+    "moduleIdx": 10
+  },
+  {
+    "id": "IND-27",
+    "batch": 15,
+    "subtest": "induktif",
+    "scheme": "Kloning Sepola (SRC-IND-03) — Pelengkap Inferensi Statistik Logis",
+    "premise": "Sebuah survei terhadap pegawai kantoran menunjukkan bahwa sebagian besar responden menilai kemampuan mengetik mereka lebih cepat daripada kemampuan mengetik sebagian besar rekan sekantornya. Namun, secara matematis tidak mungkin mayoritas pegawai lebih cepat daripada mayoritas rekan sekantornya. Oleh karena itu, ....",
+    "stem": "Pernyataan manakah yang paling logis melengkapi argumen tersebut?",
+    "proof": "Langkah 1: Mayoritas pegawai (>50%) meyakini diri mereka lebih cepat dari mayoritas rekannya.\nLangkah 2: Tidak mungkin >50% pegawai benar-benar berada di atas median kecepatan kantor.\nLangkah 3: Kesimpulan paling presisi: sebagian pegawai secara keliru menilai bahwa kemampuan mengetik mereka lebih cepat daripada sebagian besar rekan sekantornya.",
+    "options": [
+      {
+        "text": "sebagian besar pegawai mengetik jauh lebih lambat daripada standar minimal kantor.",
+        "isCorrect": false,
+        "reason": "Salah. Tidak ada data tentang standar minimal kantor."
+      },
+      {
+        "text": "sebagian besar pegawai merasa beban kerja pengetikan mereka lebih berat daripada rekan lain.",
+        "isCorrect": false,
+        "reason": "Salah. Survei menanyakan kecepatan mengetik, bukan berat beban kerja."
+      },
+      {
+        "text": "sebagian pegawai secara keliru menilai bahwa kemampuan mengetik mereka lebih cepat daripada sebagian besar rekan sekantornya.",
+        "isCorrect": true,
+        "reason": "Benar. Karena lebih dari separuh pegawai meyakini hal yang mustahil benar bagi lebih dari separuh kelompok, pasti ada sebagian yang penilaiannya keliru."
+      },
+      {
+        "text": "sebagian pegawai meyakini hal yang secara prinsip mustahil dicapai oleh siapa pun.",
+        "isCorrect": false,
+        "reason": "Salah. Secara individu, satu pegawai sangat mungkin lebih cepat dari mayoritas; yang mustahil adalah jika mayoritas sekaligus demikian."
+      },
+      {
+        "text": "sebagian besar pegawai tidak mengetahui kecepatan mengetik mereka sendiri sama sekali.",
+        "isCorrect": false,
+        "reason": "Salah. Mereka bisa saja tahu kecepatan sendiri, tetapi keliru menaksir kecepatan rekan lainnya."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "IND-28",
+    "batch": 15,
+    "subtest": "induktif",
+    "scheme": "Kloning Sepola (SRC-IND-05) — Inferensi Paling Kuat Didukung Data",
+    "premise": "Banyak petugas patroli kehutanan kini memasang kamera pengawas tersembunyi untuk merekam aktivitas penebangan liar di area terlarang. Kamera tersebut sering berhasil merekam wajah pelaku saat menebang kayu. Namun, para penebang liar selalu menghindari zona yang mereka ketahui diawasi oleh petugas patroli.",
+    "stem": "Manakah pernyataan berikut yang paling kuat didukung oleh informasi di atas?",
+    "proof": "Langkah 1: Fakta 1: Kamera petugas sering merekam penebang liar beraksi.\nLangkah 2: Fakta 2: Penebang liar selalu menghindari zona yang mereka ketahui diawasi petugas.\nLangkah 3: Agar terekam, sebagian penebang liar pasti beroperasi di zona yang tidak mereka ketahui sedang diawasi petugas.",
+    "options": [
+      {
+        "text": "Kamera pengawas tersembunyi merupakan alat paling efektif untuk menghentikan penebangan liar.",
+        "isCorrect": false,
+        "reason": "Salah. Klaim perbandingan 'paling efektif' melampaui fakta yang tersedia."
+      },
+      {
+        "text": "Sebagian besar anggaran patroli kehutanan digunakan untuk membeli kamera pengawas.",
+        "isCorrect": false,
+        "reason": "Salah. Tidak ada informasi mengenai porsi anggaran kehutanan."
+      },
+      {
+        "text": "Penebang liar selalu menebang kayu pada malam hari agar tidak terlihat petugas.",
+        "isCorrect": false,
+        "reason": "Salah. Tidak ada informasi tentang waktu penebangan."
+      },
+      {
+        "text": "Sebagian penebang liar beroperasi di zona yang tidak mereka ketahui sedang diawasi oleh petugas patroli.",
+        "isCorrect": true,
+        "reason": "Benar. Satu-satunya kondisi agar penebang liar terekam kamera petugas meski mereka selalu menghindari zona yang mereka ketahui diawasi."
+      },
+      {
+        "text": "Angka penebangan liar telah turun drastis sejak kamera pengawas dipasang.",
+        "isCorrect": false,
+        "reason": "Salah. Teks hanya menyebut kamera sering merekam pelaku, bukan data penurunan total penebangan liar."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "IND-29",
+    "batch": 15,
+    "subtest": "induktif",
+    "scheme": "Kloning Sepola (SRC-IND-08) — Cacat Fallacy Fallacy",
+    "premise": "Kepala divisi: Manajer keuangan mengusulkan pemangkasan anggaran perjalanan dinas dengan alasan bahwa anggaran perusahaan seperti anggaran rumah tangga yang harus segera dihemat saat pendapatan turun. Padahal, keuangan perusahaan berskala besar tidak sama dengan keuangan rumah tangga. Oleh karena itu, manajer keuangan keliru dalam mengusulkan pemangkasan anggaran perjalanan dinas.",
+    "stem": "Argumen kepala divisi tersebut paling rentan dikritik karena ....",
+    "proof": "Langkah 1: Manajer keuangan mengajukan usulan (pangkas perjalanan dinas) memakai analogi rumah tangga.\nLangkah 2: Kepala divisi membantah analoginya, lalu langsung menyimpulkan usulannya pasti keliru—mengabaikan kemungkinan bahwa usulan pemangkasan itu tetap tepat atas dasar alasan bisnis lain.",
+    "options": [
+      {
+        "text": "mendukung kebijakan perusahaan tanpa membuktikan bahwa kondisi pendapatan sedang menurun.",
+        "isCorrect": false,
+        "reason": "Salah. Kepala divisi justru menolak usulan manajer keuangan."
+      },
+      {
+        "text": "menolak suatu usulan semata-mata karena pihak pengusul memberikan alasan analogi yang lemah untuk mendukung usulan tersebut.",
+        "isCorrect": true,
+        "reason": "Benar. Meruntuhkan satu alasan pendukung (analogi rumah tangga) tidak otomatis membuktikan usulan pemangkasan anggarannya salah."
+      },
+      {
+        "text": "mengandalkan suara terbanyak pegawai untuk menolak usulan manajer keuangan.",
+        "isCorrect": false,
+        "reason": "Salah. Tidak ada rujukan pada suara terbanyak pegawai."
+      },
+      {
+        "text": "menyerang integritas pribadi manajer keuangan.",
+        "isCorrect": false,
+        "reason": "Salah. Kritik ditujukan pada analogi manajer, bukan integritas pribadinya."
+      },
+      {
+        "text": "memperlakukan dua hal yang berbeda seolah-olah persis sama.",
+        "isCorrect": false,
+        "reason": "Salah. Kepala divisi justru membedakan perusahaan dengan rumah tangga, bukan menyamakannya."
+      }
+    ],
+    "moduleIdx": 10
+  },
+  {
+    "id": "IND-30",
+    "batch": 15,
+    "subtest": "induktif",
+    "scheme": "Kloning Sepola (SRC-IND-13) — Cacat Penalaran Sirkular (Circular Reasoning)",
+    "premise": "Pengelola kursus berkata: 'Meskipun biaya kursus kami paling tinggi di kota ini, kualitas pengajaran kami juga yang paling unggul. Coba saja perhatikan lembaga kursus lain yang biayanya lebih murah. Seandainya pengajaran mereka sama baiknya atau lebih baik daripada kami, biayanya pasti sama mahal atau lebih mahal lagi.'",
+    "stem": "Penalaran pengelola kursus tersebut cacat karena ....",
+    "proof": "Langkah 1: Kesimpulan yang ingin dibuktikan: 'biaya paling tinggi = kualitas paling unggul'.\nLangkah 2: Premis pembenarnya mengasumsikan 'jika sama baiknya, biayanya pasti sama mahal'—yang artinya sudah mengandaikan kebenaran kesimpulannya sendiri.",
+    "options": [
+      {
+        "text": "menggunakan dua data biaya kursus yang saling bertentangan.",
+        "isCorrect": false,
+        "reason": "Salah. Tidak ada data angka biaya yang bertentangan."
+      },
+      {
+        "text": "gagal membedakan antara jumlah siswa dan kualitas pengajaran di kelas.",
+        "isCorrect": false,
+        "reason": "Salah. Argumen sama sekali tidak menyinggung jumlah siswa."
+      },
+      {
+        "text": "menggunakan premis yang diam-diam sudah mengandaikan kebenaran kesimpulannya sendiri.",
+        "isCorrect": true,
+        "reason": "Benar. Ini penalaran melingkar (circular reasoning): membuktikan 'termahal = terbaik' dengan mengasumsikan 'yang terbaik pasti termahal'."
+      },
+      {
+        "text": "menyimpulkan sifat lembaga secara umum hanya dari satu kelas percontohan.",
+        "isCorrect": false,
+        "reason": "Salah. Tidak ada sampel satu kelas percontohan dalam teks."
+      },
+      {
+        "text": "mengira bahwa kualitas pengajaran disebabkan oleh besarnya gaji pengajar.",
+        "isCorrect": false,
+        "reason": "Salah. Tidak ada pembahasan mengenai gaji pengajar."
+      }
+    ],
+    "moduleIdx": 10
+  },
+  {
+    "id": "IND-31",
+    "batch": 15,
+    "subtest": "induktif",
+    "scheme": "Kloning Sepola (SRC-IND-16) — Cacat Tu Quoque",
+    "premise": "Direktur pabrik tekstil: Kelompok aktivis mendesak kami mengganti sistem filtrasi cerobong karena asap pabrik diduga memicu polusi udara dan industri wajib mengurangi emisi. Namun, dugaan itu belum terbukti. Lagi pula, seandainya pun terbukti, desakan aktivis itu tetap tidak perlu digubris karena para aktivis itu sendiri datang ke lokasi aksi menggunakan mobil berbahan bakar bensin yang juga mengeluarkan emisi.",
+    "stem": "Argumen direktur pabrik tekstil tersebut paling rentan dikritik karena ....",
+    "proof": "Langkah 1: Direktur menolak desakan pengurangan emisi hanya dengan menuding perilaku para aktivis yang memakai mobil bensin (tu quoque).\nLangkah 2: Konsistensi pribadi pengkritik tidak mengubah benar-tidaknya argumen tentang emisi cerobong pabrik.",
+    "options": [
+      {
+        "text": "menolak sebuah argumen hanya karena pihak yang menyampaikannya tidak mempraktikkan prinsip yang mereka suarakan.",
+        "isCorrect": true,
+        "reason": "Benar. Ini adalah cacat tu quoque: menolak argumen semata-mata karena pengucapnya dinilai tidak konsisten dalam kehidupan pribadi."
+      },
+      {
+        "text": "menolak argumen aktivis karena mereka bekerja untuk perusahaan pesaing.",
+        "isCorrect": false,
+        "reason": "Salah. Tidak ada tuduhan bahwa aktivis dibayar oleh pesaing."
+      },
+      {
+        "text": "mencampuradukkan antara polusi udara dan polusi air limbah tekstil.",
+        "isCorrect": false,
+        "reason": "Salah. Teks hanya membahas polusi udara dan emisi."
+      },
+      {
+        "text": "mengira syarat perlu dari pengurangan emisi sebagai syarat cukupnya.",
+        "isCorrect": false,
+        "reason": "Salah. Tidak ada kekeliruan logika syarat perlu vs. syarat cukup."
+      },
+      {
+        "text": "menganggap bahwa penggunaan mobil bensin lebih berbahaya daripada cerobong pabrik.",
+        "isCorrect": false,
+        "reason": "Salah. Direktur tidak membandingkan tingkat bahaya keduanya, ia hanya menuding ketidakkonsistenan aktivis."
+      }
+    ],
+    "moduleIdx": 10
+  },
+  {
+    "id": "IND-32",
+    "batch": 15,
+    "subtest": "induktif",
+    "scheme": "Kloning Sepola (SRC-IND-19) — Penjelasan Paradoks Data (IBE)",
+    "premise": "Bulan lalu sebuah penerbit mencetak buku panduan belajar dengan kesalahan tata letak yang membuat teks pada halaman genap tercetak sedikit miring. Akibatnya, sejumlah pembeli awal menulis ulasan mengeluhkan cacat cetak tersebut. Namun, buku panduan itu justru terjual jauh lebih laris dibandingkan edisi sebelumnya yang tercetak rapi.",
+    "stem": "Manakah pernyataan berikut yang, jika benar, paling membantu menjelaskan ketidaksesuaian hasil penjualan tersebut?",
+    "proof": "Langkah 1: Paradoks yang perlu dijelaskan adalah adanya cacat cetak yang dikeluhkan pembeli awal, tetapi penjualan justru jauh lebih laris daripada edisi yang tercetak rapi.\nLangkah 2: Penjelasan terbaik harus menunjuk faktor positif yang muncul dari atau bersamaan dengan cacat cetak tersebut dan mendorong lonjakan penjualan.\nLangkah 3: Jika kesalahan cetak itu memicu perbincangan viral di media sosial yang membuat buku tersebut dikenal luas oleh calon pembeli baru, paradoks tersebut terjawab tuntas.",
+    "options": [
+      {
+        "text": "Penerbit tersebut juga menjual alat tulis di toko buku daring yang sama.",
+        "isCorrect": false,
+        "reason": "Salah. Penjualan alat tulis tidak menjelaskan lonjakan penjualan buku panduan itu."
+      },
+      {
+        "text": "Biaya cetak edisi terbaru sedikit lebih murah karena memakai kertas daur ulang.",
+        "isCorrect": false,
+        "reason": "Salah. Biaya produksi lebih murah tidak menjelaskan mengapa minat beli melonjak jauh lebih laris."
+      },
+      {
+        "text": "Sebagian besar pembeli awal mengembalikan buku tersebut ke toko buku untuk ditukar.",
+        "isCorrect": false,
+        "reason": "Salah. Pengembalian buku justru menurunkan penjualan bersih, bukan membuatnya jauh lebih laris."
+      },
+      {
+        "text": "Tidak semua halaman di dalam buku panduan tersebut tercetak miring.",
+        "isCorrect": false,
+        "reason": "Salah. Hanya mengurangi cakupan cacat, tidak menjelaskan mengapa penjualan melampaui edisi yang sepenuhnya rapi."
+      },
+      {
+        "text": "Keluhan dan foto halaman miring tersebut menjadi perbincangan viral di media sosial sehingga membuat buku itu dikenal luas oleh calon pembeli baru.",
+        "isCorrect": true,
+        "reason": "Benar. Menjelaskan langsung bagaimana cacat cetak yang memicu keluhan justru menghasilkan promosi organik masif yang mendongkrak penjualan."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "IND-33",
+    "batch": 16,
+    "subtest": "induktif",
+    "scheme": "Kloning Sepola (SRC-IND-04) — Memperlemah Strategi Kebijakan",
+    "premise": "Analis kebijakan: Banyak pemerintah kota mencoba melarang atau mendenda pedagang kaki lima (PKL) demi menertibkan trotoar. Cara itu jarang berhasil karena warga membutuhkan makanan murah yang mudah dijangkau dan PKL selalu kembali saat petugas pergi. Karena PKL yang diberi gerai resmi di dalam gedung pasar bertingkat tidak akan berjualan di trotoar, strategi yang efektif untuk menertibkan trotoar sekaligus memenuhi kebutuhan warga adalah memindahkan seluruh PKL ke lantai atas gedung pasar bertingkat.",
+    "stem": "Manakah pernyataan berikut yang, jika benar, paling memperlemah argumen analis kebijakan tersebut?",
+    "proof": "Langkah 1: Strategi analis kebijakan menargetkan dua tujuan sekaligus, yaitu menertibkan trotoar dan memenuhi kebutuhan warga akan makanan murah yang mudah dijangkau.\nLangkah 2: Jika warga pada umumnya enggan naik ke lantai atas gedung pasar bertingkat untuk membeli makanan harian, maka tujuan memenuhi kebutuhan warga gagal tercapai (dan PKL pun berisiko kehilangan pembeli).",
+    "options": [
+      {
+        "text": "Keberadaan PKL di trotoar jarang menyebabkan kecelakaan lalu lintas yang fatal.",
+        "isCorrect": false,
+        "reason": "Salah. Argumen membahas penertiban trotoar, bukan hanya pencegahan kecelakaan fatal."
+      },
+      {
+        "text": "Warga pada umumnya enggan naik ke lantai atas gedung pasar bertingkat untuk membeli makanan harian.",
+        "isCorrect": true,
+        "reason": "Benar. Menggagalkan langsung salah satu tujuan utama strategi tersebut, yaitu memenuhi kebutuhan warga akan makanan yang mudah dijangkau."
+      },
+      {
+        "text": "Hanya sedikit pemerintah kota yang memiliki anggaran cukup untuk membangun gedung pasar bertingkat.",
+        "isCorrect": false,
+        "reason": "Salah. Kendala anggaran di kota lain tidak membuktikan bahwa strategi tersebut tidak efektif bila dijalankan."
+      },
+      {
+        "text": "Sebagian besar warga kota tidak makan di warung PKL setiap hari.",
+        "isCorrect": false,
+        "reason": "Salah. Tidak membantah bahwa strategi ini efektif bagi warga yang memang membutuhkan makanan murah."
+      },
+      {
+        "text": "Sebagian PKL tetap berjualan di trotoar meskipun tidak didenda oleh petugas.",
+        "isCorrect": false,
+        "reason": "Salah. Tidak didenda berbeda dengan diberi gerai resmi di dalam gedung pasar."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "IND-34",
+    "batch": 16,
+    "subtest": "induktif",
+    "scheme": "Kloning Sepola (SRC-IND-06) — Kritik Definisi via Kasus Hipotetis",
+    "premise": "Seorang pakar manajemen mendefinisikan kepemimpinan sebagai kemampuan mengarahkan orang lain demi mencapai target keuntungan finansial. Namun, bayangkan seseorang mampu mengarahkan tim sukarelawan secara efektif dalam misi penyelamatan bencana. Kita pasti tetap mengakui bahwa orang tersebut memiliki kepemimpinan, meskipun tindakannya sama sekali tidak bertujuan mencapai keuntungan finansial. Maka, definisi pakar manajemen tersebut tidak memadai.",
+    "stem": "Dalam paragraf tersebut, penulis melakukan tindakan penalaran berupa ....",
+    "proof": "Langkah 1: Pakar menetapkan syarat definisi kepemimpinan berupa tujuan mencapai keuntungan finansial.\nLangkah 2: Penulis menyajikan kasus hipotetis (seseorang yang mengarahkan tim sukarelawan dalam misi penyelamatan bencana tanpa tujuan keuntungan finansial) yang secara wajar tetap diakui sebagai kepemimpinan, sehingga definisi pakar menghasilkan konsekuensi yang berlawanan dengan intuisi yang dapat diterima.",
+    "options": [
+      {
+        "text": "menolak suatu definisi karena pakar manajemen tersebut tidak memiliki pengalaman dalam misi penyelamatan bencana.",
+        "isCorrect": false,
+        "reason": "Salah. Penulis tidak menyerang latar belakang atau pengalaman pribadi pakar manajemen."
+      },
+      {
+        "text": "menentang definisi yang diusulkan karena pendukungnya hanya mengandalkan opini mayoritas.",
+        "isCorrect": false,
+        "reason": "Salah. Tidak ada rujukan pada opini mayoritas dalam paragraf."
+      },
+      {
+        "text": "menolak suatu definisi dengan alasan istilah-istilah yang dipakai sulit diukur di lapangan.",
+        "isCorrect": false,
+        "reason": "Salah. Penulis tidak mengkritik kesulitan pengukuran istilah keuntungan finansial, melainkan ketepatan cakupannya."
+      },
+      {
+        "text": "menggunakan penerapan hipotetis suatu definisi untuk menunjukkan bahwa definisi tersebut menghasilkan konsekuensi yang berlawanan dengan intuisi yang dapat diterima.",
+        "isCorrect": true,
+        "reason": "Benar. Penulis mengajukan skenario hipotetis pemimpin sukarelawan bencana untuk menunjukkan definisi tersebut terlalu sempit secara tidak masuk akal."
+      },
+      {
+        "text": "berargumen bahwa definisi yang diusulkan terlalu longgar sehingga mencakup hal-hal yang bukan kepemimpinan.",
+        "isCorrect": false,
+        "reason": "Salah. Sebaliknya, definisi tersebut dikritik karena terlalu sempit sehingga menyingkirkan contoh yang seharusnya termasuk kepemimpinan."
+      }
+    ],
+    "moduleIdx": 10
+  },
+  {
+    "id": "IND-35",
+    "batch": 16,
+    "subtest": "induktif",
+    "scheme": "Kloning Sepola (SRC-IND-07) — Prinsip Pembenar Kebijakan",
+    "premise": "Pengamat teknologi kesehatan: Penerapan perangkat lunak diagnosis medis berbasis kecerdasan buatan di klinik berlangsung terlalu cepat dan pengawasannya longgar sehingga menimbulkan risiko signifikan kesalahan diagnosis pada pasien. Salah satu perangkat lunak semacam itu bahkan sudah digunakan luas ketika sebuah kajian menemukan bias kesalahan pada kelompok pasien lanjut usia. Oleh karena itu, sebelum perangkat lunak diagnosis baru mana pun digunakan di klinik, uji validasi klinis yang ketat wajib diberlakukan.",
+    "stem": "Prinsip manakah berikut ini yang, jika sah, paling kuat membenarkan penalaran pengamat teknologi kesehatan tersebut?",
+    "proof": "Langkah 1: Premis menyebut perangkat lunak diagnosis berpotensi menimbulkan risiko kesalahan diagnosis bagi pasien.\nLangkah 2: Kesimpulan mewajibkan uji validasi klinis ketat sebelum digunakan di klinik.\nLangkah 3: Prinsip penghubung yang tepat adalah tidak ada perangkat lunak medis berpotensi menimbulkan risiko bagi pasien yang boleh digunakan di klinik kecuali keamanannya telah diuji secara menyeluruh.",
+    "options": [
+      {
+        "text": "Jika suatu perangkat lunak medis tidak berpotensi menimbulkan risiko bagi pasien, perangkat itu boleh digunakan tanpa uji validasi.",
+        "isCorrect": false,
+        "reason": "Salah. Hanya membebaskan perangkat tanpa risiko, tidak mewajibkan pengujian bagi perangkat yang berisiko."
+      },
+      {
+        "text": "Jika uji ketat pada perangkat lunak yang sudah dipakai di klinik menemukan risiko kesalahan, pemakaiannya harus dihentikan.",
+        "isCorrect": false,
+        "reason": "Salah. Mengatur penghentian setelah terlanjur dipakai, bukan pencegahan sebelum dipakai."
+      },
+      {
+        "text": "Tidak ada perangkat lunak medis yang berpotensi menimbulkan risiko bagi pasien yang boleh digunakan di klinik kecuali keamanannya telah diuji secara menyeluruh.",
+        "isCorrect": true,
+        "reason": "Benar. Menjembatani langsung fakta potensi risiko kesalahan diagnosis dengan kewajiban uji validasi ketat sebelum digunakan."
+      },
+      {
+        "text": "Jika kajian ketat tidak menemukan bukti risiko pada suatu perangkat lunak medis, tidak diperlukan pengujian lanjutan.",
+        "isCorrect": false,
+        "reason": "Salah. Tidak membenarkan kewajiban uji validasi sejak awal sebelum pemakaian."
+      },
+      {
+        "text": "Perangkat lunak medis tidak boleh digunakan jika uji validasi ketat telah membuktikan bahwa perangkat itu berbahaya.",
+        "isCorrect": false,
+        "reason": "Salah. Hanya mengatur larangan setelah hasil uji keluar, bukan mewajibkan pengujian sebelum pemakaian."
+      }
+    ],
+    "moduleIdx": 10
+  },
+  {
+    "id": "IND-36",
+    "batch": 16,
+    "subtest": "induktif",
+    "scheme": "Kloning Sepola (SRC-IND-09) — Memperkuat Hipotesis Budaya vs. Genetika",
+    "premise": "Sebuah penelitian mengamati pola nyanyian lima koloni burung penyanyi di Pulau Timur dari satu subspesies dan dua koloni di Pulau Barat dari subspesies berbeda. Hasilnya, salah satu koloni di Pulau Timur memiliki pola nyanyian yang lebih mirip dengan koloni di Pulau Barat dibandingkan dengan sesama koloni di Pulau Timur. Oleh karena itu, pola nyanyian burung tersebut kemungkinan besar ditentukan oleh pembelajaran sosial, bukan faktor genetik.",
+    "stem": "Manakah pernyataan berikut yang, jika benar, paling kuat mendukung argumen tersebut?",
+    "proof": "Langkah 1: Argumen menyimpulkan kemiripan nyanyian lintas subspesies disebabkan oleh pembelajaran sosial, bukan genetika.\nLangkah 2: Bukti bahwa burung penyanyi tersebut memang kadang meniru pola nyanyian burung lain tanpa bergantung pada kedekatan genetiknya menyediakan mekanisme langsung terjadinya pembelajaran sosial tersebut.",
+    "options": [
+      {
+        "text": "Burung penyanyi tersebut terkadang meniru pola nyanyian burung lain, terlepas dari apakah mereka memiliki kedekatan genetik atau tidak.",
+        "isCorrect": true,
+        "reason": "Benar. Memberikan mekanisme nyata bagaimana pembelajaran sosial dapat menghasilkan kemiripan nyanyian meski berbeda subspesies genetik."
+      },
+      {
+        "text": "Koloni-koloni burung yang diteliti hidup di jenis pepohonan dengan tingkat kebisingan angin yang berbeda.",
+        "isCorrect": false,
+        "reason": "Salah. Membuka penjelasan alternatif berupa adaptasi akustik lingkungan, bukan pembelajaran sosial."
+      },
+      {
+        "text": "Burung pendatang baru di suatu koloni terkadang membawa pola nyanyian baru sekaligus membawa sifat genetik baru.",
+        "isCorrect": false,
+        "reason": "Salah. Jika nyanyian baru datang bersamaan dengan sifat genetik baru, hal ini justru menyulitkan pemisahan antara pembelajaran sosial dan genetika."
+      },
+      {
+        "text": "Kelima koloni di Pulau Timur hidup lebih berdekatan satu sama lain dibandingkan kedua koloni di Pulau Barat.",
+        "isCorrect": false,
+        "reason": "Salah. Jarak geografis tidak membuktikan bahwa kemiripan lintas pulau berasal dari pembelajaran sosial."
+      },
+      {
+        "text": "Perbedaan pola nyanyian di antara koloni burung yang diteliti cukup jelas untuk membedakan tiap koloni.",
+        "isCorrect": false,
+        "reason": "Salah. Hanya menegaskan adanya perbedaan antar koloni, tidak membuktikan penyebabnya pembelajaran sosial."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "IND-37",
+    "batch": 16,
+    "subtest": "induktif",
+    "scheme": "Kloning Sepola (SRC-IND-10) — Prinsip Pembenar Evaluasi Dokumen",
+    "premise": "Editor panduan kerja: Meskipun kisah sejarah panjang berdirinya instansi dalam buku saku ini cukup menarik untuk dimuat dalam buletin tahunan, bagian sejarah itu seharusnya tidak dimasukkan ke dalam buku saku prosedur darurat ini. Fokus utama buku saku ini adalah kecepatan penanganan darurat, dan uraian sejarah panjang tersebut mengganggu kecepatan pegawai menemukan langkah penyelamatan.",
+    "stem": "Prinsip manakah berikut ini yang, jika sah, paling kuat mendukung penalaran editor panduan kerja tersebut?",
+    "proof": "Langkah 1: Fokus utama buku saku adalah kecepatan penanganan darurat, sedangkan uraian sejarah panjang mengganggu fokus utama tersebut.\nLangkah 2: Kesimpulannya adalah bagian sejarah itu seharusnya tidak dimasukkan ke buku saku.\nLangkah 3: Prinsip paling tepat adalah tidak boleh ada satu pun bagian dalam buku saku prosedur darurat yang mengganggu fokus utama buku saku tersebut.",
+    "options": [
+      {
+        "text": "Uraian sejarah dalam buku saku prosedur darurat tidak relevan terhadap akurasi prosedur penyelamatan.",
+        "isCorrect": false,
+        "reason": "Salah. Jika sekadar tidak relevan tanpa mengganggu, tidak sekuat prinsip larangan atas unsur yang mengganggu fokus utama."
+      },
+      {
+        "text": "Tidak boleh ada satu pun bagian dalam buku saku prosedur darurat yang mengganggu fokus utama buku saku tersebut.",
+        "isCorrect": true,
+        "reason": "Benar. Menghubungkan langsung fakta bahwa uraian sejarah mengganggu fokus utama dengan kesimpulan untuk tidak memasukkannya."
+      },
+      {
+        "text": "Sejarah instansi harus ditulis dengan gaya bahasa yang berbeda pada buletin dibandingkan pada laporan keuangan.",
+        "isCorrect": false,
+        "reason": "Salah. Tidak menjelaskan mengapa uraian sejarah harus dikeluarkan dari buku saku prosedur darurat."
+      },
+      {
+        "text": "Instansi tidak boleh menuliskan sejarah berdirinya instansi di dalam terbitan mana pun.",
+        "isCorrect": false,
+        "reason": "Salah. Terlalu ekstrem dan bertentangan dengan pernyataan editor bahwa sejarah tersebut menarik untuk buletin tahunan."
+      },
+      {
+        "text": "Pegawai baru tidak perlu mengetahui sejarah berdirinya instansi tempat mereka bekerja.",
+        "isCorrect": false,
+        "reason": "Salah. Editor tidak menolak pentingnya sejarah secara umum, hanya penempatannya di buku saku darurat."
+      }
+    ],
+    "moduleIdx": 10
+  },
+  {
+    "id": "IND-38",
+    "batch": 16,
+    "subtest": "induktif",
+    "scheme": "Kloning Sepola (SRC-IND-11) — Asumsi Tersirat Keputusan Layanan",
+    "premise": "Pengamat aplikasi digital: Tidak seperti kebanyakan peluncuran gim besar, peluncuran gim 'Nusantara II' tidak didahului oleh uji coba gratis bagi pemain terpilih untuk promosi. Survei menunjukkan 94 persen pemain sudah mengetahui gim ini dan sekitar 65 persen menyatakan niat pasti untuk membelinya. Oleh karena itu, pihak pengembang pasti memutuskan untuk tidak melakukan tindakan apa pun yang dapat menurunkan minat beli terhadap gim tersebut.",
+    "stem": "Penjelasan pengamat aplikasi digital tentang tidak adanya uji coba gratis tersebut bergantung pada asumsi bahwa pihak pengembang meyakini ....",
+    "proof": "Langkah 1: Fakta: tidak ada uji coba gratis. Penjelasan pengamat: pengembang tidak mau mengambil tindakan yang dapat menurunkan minat beli.\nLangkah 2: Agar penjelasan itu logis, pengembang wajib berasumsi bahwa uji coba gratis berpotensi menurunkan minat beli pemain yang sebelumnya berminat membeli gim tersebut.",
+    "options": [
+      {
+        "text": "pemain terpilih yang biasa diundang ke uji coba gratis kemungkinan besar tidak menyukai gim bertema sejarah.",
+        "isCorrect": false,
+        "reason": "Salah. Terlalu sempit dan tidak disebut dalam teks; asumsi yang dibutuhkan adalah risiko turunnya antusiasme calon pembeli secara umum."
+      },
+      {
+        "text": "gim tersebut kemungkinan besar akan dibeli sekitar 65 persen pemain bila tanpa uji coba gratis.",
+        "isCorrect": false,
+        "reason": "Salah. Tidak menjelaskan mengapa uji coba gratis dipandang berisiko menurunkan minat beli."
+      },
+      {
+        "text": "jika 94 persen pemain mengetahui perilisan gim, 94 persen pemain pasti akan membelinya.",
+        "isCorrect": false,
+        "reason": "Salah. Teks jelas membedakan 94 persen kesadaran dengan 65 persen niat pasti membeli."
+      },
+      {
+        "text": "uji coba gratis memakan biaya server sangat besar yang lebih efektif dialihkan ke potongan harga.",
+        "isCorrect": false,
+        "reason": "Salah. Pengamat menjelaskan keputusan berdasarkan risiko penurunan minat, bukan penghematan biaya server."
+      },
+      {
+        "text": "uji coba gratis gim tersebut berpotensi menurunkan minat beli pemain yang sebelumnya berminat membelinya.",
+        "isCorrect": true,
+        "reason": "Benar. Menjembatani alasan menghindari penurunan minat beli dengan keputusan meniadakan uji coba gratis."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "IND-39",
+    "batch": 16,
+    "subtest": "induktif",
+    "scheme": "Kloning Sepola (SRC-IND-14) — Penalaran Paralel (Generalisasi ke Periode Baru)",
+    "premise": "Selama musim hujan tahun lalu, tidak ada satu pun bangunan yang menggunakan cat pelapis antiair yang mengalami kebocoran atap. Tahun ini, seluruh gedung sekolah di Kecamatan Barat telah dilapisi cat antiair. Jadi, pada musim hujan tahun ini, tidak ada gedung sekolah di Kecamatan Barat yang akan mengalami kebocoran atap.",
+    "stem": "Argumen manakah berikut ini yang memiliki pola penalaran paling serupa dengan argumen di atas?",
+    "proof": "Langkah 1: Struktur argumen asal terdiri atas tiga bagian: Premis 1 menyatakan pada periode lalu tidak ada anggota yang memakai perlindungan X mengalami kejadian buruk Y; Premis 2 menyatakan pada periode ini semua anggota kelompok Z sudah memakai perlindungan X; Kesimpulan menyatakan pada periode ini tidak ada anggota kelompok Z yang akan mengalami kejadian buruk Y.\nLangkah 2: Pilihan tentang pemakaian sarung tangan pengaman pada proyek bulan lalu yang diproyeksikan ke seluruh pekerja proyek minggu ini memiliki struktur penalaran yang persis sama.",
+    "options": [
+      {
+        "text": "Tahun lalu Sinta membeli sepeda motor yang diservis rutin. Karena Sinta pasti akan terus menyervis motornya tahun ini, motor itu kecil kemungkinannya mogok di jalan tahun ini.",
+        "isCorrect": false,
+        "reason": "Salah. Membahas satu objek tunggal dan kesimpulan probabilistik ('kecil kemungkinannya'), bukan kuantor universal 'tidak ada satu pun'."
+      },
+      {
+        "text": "Bulan lalu tidak ada peserta pelatihan hadir penuh yang gagal ujian, dan semua peserta kelas akuntansi bulan lalu hadir penuh. Jadi, tidak ada peserta kelas akuntansi bulan lalu yang gagal ujian.",
+        "isCorrect": false,
+        "reason": "Salah. Ini penalaran deduktif pada periode waktu yang sama (sama-sama bulan lalu), bukan proyeksi induktif ke periode baru."
+      },
+      {
+        "text": "Tidak ada kendaraan listrik yang mengeluarkan asap knalpot. Semua bus baru milik kota ini adalah kendaraan listrik. Jadi, tidak ada bus baru milik kota ini yang mengeluarkan asap knalpot.",
+        "isCorrect": false,
+        "reason": "Salah. Premis pertama adalah definisi umum tak berwaktu, bukan pengamatan periode lampau yang diproyeksikan ke periode baru."
+      },
+      {
+        "text": "Bulan lalu tidak ada pekerja yang memakai sarung tangan pengaman yang mengalami luka gores. Karena semua pekerja di proyek minggu ini sudah memakai sarung tangan pengaman, tidak ada satu pun pekerja di proyek minggu ini yang akan mengalami luka gores.",
+        "isCorrect": true,
+        "reason": "Benar. Struktur sama persis: memproyeksikan catatan nihil kejadian pada pengguna perlindungan di periode lalu ke seluruh kelompok pada periode baru."
+      },
+      {
+        "text": "Semua dokumen yang kita cetak kemarin sudah diperiksa, dan semua dokumen yang kita cetak kemarin ada di lemari besi. Jadi, semua dokumen di lemari besi sudah diperiksa.",
+        "isCorrect": false,
+        "reason": "Salah. Mengandung lompatan himpunan pada waktu yang sama (lemari besi mungkin berisi dokumen lain), bukan proyeksi antarwaktu."
+      }
+    ],
+    "moduleIdx": 10
+  },
+  {
+    "id": "IND-40",
+    "batch": 17,
+    "subtest": "induktif",
+    "scheme": "Kloning Sepola (SRC-IND-12) — Memperkuat Keputusan Trade-off",
+    "premise": "Kepala sekolah sedang mempertimbangkan membeli mesin fotokopi merek P yang mencetak cepat, tetapi komponennya mudah rusak jika dipakai terus-menerus. Ia juga mempertimbangkan membeli mesin fotokopi merek Q yang mencetak lebih lambat, tetapi tahan dipakai terus-menerus tanpa mudah rusak. Ia akhirnya memutuskan membeli merek Q untuk menghindari gangguan operasional.",
+    "stem": "Manakah pernyataan berikut yang paling memperkuat keputusan kepala sekolah tersebut?",
+    "proof": "Langkah 1: Kepala sekolah mengorbankan kecepatan cetak demi daya tahan pemakaian terus-menerus.\nLangkah 2: Keputusan tersebut paling kuat didukung apabila kebutuhan nyata sekolah memang menuntut mesin fotokopi beroperasi terus-menerus dalam durasi panjang.",
+    "options": [
+      {
+        "text": "Mesin fotokopi merek P banyak dipakai oleh usaha percetakan kecil di dekat sekolah.",
+        "isCorrect": false,
+        "reason": "Salah. Fakta ini justru menonjolkan keunggulan merek P, bukan memperkuat pilihan merek Q."
+      },
+      {
+        "text": "Sekolah tersebut sering menggandakan ribuan lembar soal ujian secara terus-menerus selama beberapa jam setiap hari.",
+        "isCorrect": true,
+        "reason": "Benar. Menunjukkan kebutuhan nyata yang membuat daya tahan pemakaian terus-menerus jauh lebih penting daripada kecepatan sesaat."
+      },
+      {
+        "text": "Tidak banyak toko di kota tersebut yang menjual mesin fotokopi merek P dalam jumlah grosir.",
+        "isCorrect": false,
+        "reason": "Salah. Kepala sekolah membeli untuk kebutuhan satu sekolah, bukan dalam jumlah grosir."
+      },
+      {
+        "text": "Mesin fotokopi merek Q kurang diminati kantor swasta karena kecepatan cetaknya lebih lambat.",
+        "isCorrect": false,
+        "reason": "Salah. Fakta ini justru menyoroti kelemahan merek Q, bukan memperkuat keputusan kepala sekolah."
+      },
+      {
+        "text": "Kepala sekolah menyiapkan anggaran khusus untuk pengadaan perlengkapan ruang tata usaha.",
+        "isCorrect": false,
+        "reason": "Salah. Ketersediaan anggaran tidak mendukung keunggulan spesifik merek Q dibandingkan merek P."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "IND-41",
+    "batch": 17,
+    "subtest": "induktif",
+    "scheme": "Kloning Sepola (SRC-IND-15) — Pola Cacat Penalaran Paralel",
+    "premise": "Penulis novel: Naskah saya tidak pernah menang dalam Sayembara Sastra Nasional, padahal beberapa novel saya sangat digemari pembaca dan terjual puluhan ribu eksemplar. Saya juga mengenal lima penulis terlaris lain yang ikut sayembara itu dan tidak pernah menang. Jadi, menang dalam Sayembara Sastra Nasional membuktikan bahwa karya seorang penulis tidak bermutu.",
+    "stem": "Pola cacat penalaran yang paling mirip dengan argumen penulis novel tersebut terdapat pada argumen ....",
+    "proof": "Langkah 1: Pola cacat argumen asal adalah sebagai berikut: penulis dan beberapa pihak lain memiliki ciri positif (laris), mereka semua kalah dalam seleksi juri, lalu disimpulkan secara keliru bahwa semua yang menang dalam seleksi juri pasti tidak bermutu.\nLangkah 2: Argumen koki tentang resep andalan yang populer dan tidak pernah menang dalam Festival Kuliner Kota lalu menyimpulkan bahwa menang dalam festival tersebut membuktikan masakan tidak enak memiliki pola pembalikan cacat yang persis sama.",
+    "options": [
+      {
+        "text": "Desainer: Saat saya merancang dengan teliti, klien menunda pembayaran; saat saya bekerja terburu-buru, klien langsung membayar bonus. Jadi, klien tidak menghargai ketelitian.",
+        "isCorrect": false,
+        "reason": "Salah. Membandingkan dua perlakuan terhadap satu orang, bukan pola kekalahan pihak populer lalu menyimpulkan pemenang pasti buruk."
+      },
+      {
+        "text": "Arsitek: Desain saya belum pernah menang dalam Lomba Bangunan Hijau meski sangat diminati pengembang properti. Arsitek lain mengalami hal serupa. Jadi, dewan juri memakai kriteria lain selain daya jual komersial.",
+        "isCorrect": false,
+        "reason": "Salah. Kesimpulan arsitek ini wajar dan tidak mengandung cacat pembalikan."
+      },
+      {
+        "text": "Sutradara: Film saya selalu menang dalam Festival Film Daerah meski jarang ditonton masyarakat umum. Sutradara lain mengalami hal serupa. Jadi, menang festival menunjukkan film tidak mengikuti selera pasar.",
+        "isCorrect": false,
+        "reason": "Salah. Premisnya membahas pihak yang menang, bukan pihak populer yang kalah lalu menyimpulkan pemenang pasti buruk."
+      },
+      {
+        "text": "Koki: Resep andalan saya tidak pernah menang dalam Festival Kuliner Kota, padahal menu itu paling disukai pelanggan restoran saya. Empat koki dengan menu populer lain juga selalu kalah di sana. Jadi, menang dalam Festival Kuliner Kota membuktikan bahwa masakan itu tidak enak.",
+        "isCorrect": true,
+        "reason": "Benar. Memiliki pola cacat yang persis sama: dari fakta bahwa karya populer kalah dalam seleksi, pembicara langsung menarik kesimpulan keliru tanpa dasar yang sah bahwa pemenang seleksi pasti buruk."
+      },
+      {
+        "text": "Fotografer: Foto yang sama yang pernah gagal pada suatu tahun justru menang juara utama pada tahun berikutnya. Jadi, penilaian lomba tidak sepenuhnya konsisten.",
+        "isCorrect": false,
+        "reason": "Salah. Penalaran fotografer ini sah dan tidak cacat."
+      }
+    ],
+    "moduleIdx": 10
+  },
+  {
+    "id": "IND-42",
+    "batch": 17,
+    "subtest": "induktif",
+    "scheme": "Kloning Sepola (SRC-IND-17) — Asumsi Penghubung Fakta Kunci",
+    "premise": "Sejarawan maritim: Sebagian peneliti menyatakan bahwa pelabuhan pertama di Nusantara yang menerapkan tarif sandar tertulis adalah Pelabuhan X pada tahun 1720. Namun, pernyataan itu keliru. Pada tahun 1705, penguasa Pelabuhan Y sudah menetapkan besaran pungutan sandar yang dipahat resmi pada lempeng tembaga di dermaga dan digunakan sebagai acuan penagihan kapal dagang.",
+    "stem": "Kesimpulan sejarawan maritim tersebut sah ditarik apabila diasumsikan bahwa ....",
+    "proof": "Langkah 1: Sejarawan membantah klaim mengenai \"tarif sandar tertulis\" pertama (1720) menggunakan bukti \"pungutan yang dipahat pada lempeng tembaga\" (1705).\nLangkah 2: Agar bukti tahun 1705 tersebut sah membantah klaim tahun 1720, wajib diasumsikan bahwa ketentuan yang dipahat pada lempeng tembaga tersebut tergolong bentuk tarif sandar tertulis.",
+    "options": [
+      {
+        "text": "ketentuan pungutan sandar yang dipahat pada lempeng tembaga di Pelabuhan Y tergolong sebagai tarif sandar tertulis.",
+        "isCorrect": true,
+        "reason": "Benar. Tanpa asumsi bahwa pahatan lempeng tembaga termasuk bentuk tertulis, bukti 1705 tidak membantah rekor tarif tertulis tahun 1720."
+      },
+      {
+        "text": "penerapan tarif sandar di Pelabuhan X pada tahun 1720 dipicu oleh meningkatnya jumlah kapal asing.",
+        "isCorrect": false,
+        "reason": "Salah. Alasan penerapan di Pelabuhan X tidak relevan terhadap penentuan tahun paling awal."
+      },
+      {
+        "text": "setiap pelabuhan di Nusantara pada abad ke-18 menyimpan catatan pajak di dermaga.",
+        "isCorrect": false,
+        "reason": "Salah. Tidak dibutuhkan asumsi universal tentang seluruh pelabuhan lain untuk membandingkan Pelabuhan X dan Pelabuhan Y."
+      },
+      {
+        "text": "semua kapal dagang yang singgah di Pelabuhan Y pada tahun 1705 selalu membayar pungutan tepat waktu.",
+        "isCorrect": false,
+        "reason": "Salah. Tingkat kepatuhan pembayaran kapal tidak menentukan apakah tarif tertulis sudah diterapkan."
+      },
+      {
+        "text": "Pelabuhan X tidak pernah menggunakan lempeng tembaga untuk mencatat tarif perdagangan sebelum tahun 1720.",
+        "isCorrect": false,
+        "reason": "Salah. Media pencatatan di Pelabuhan X tidak memengaruhi apakah bukti 1705 di Pelabuhan Y termasuk tarif tertulis."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "IND-43",
+    "batch": 17,
+    "subtest": "induktif",
+    "scheme": "Kloning Sepola (SRC-IND-18) — Memperlemah Penjelasan Fungsi Adaptasi",
+    "premise": "Seekor kelelawar gua yang hidup di lorong gelap total memiliki selaput telinga yang sangat peka terhadap getaran suara berfrekuensi rendah. Suara angin dari luar tidak dapat mencapai lorong sedalam itu. Jika kepekaan tersebut berkembang sebagai adaptasi terhadap gua gelap, kemampuan itu kemungkinan besar berfungsi mendeteksi getaran dari hewan lain di dalam gua. Karena kelelawar itu tidak menggunakan suara frekuensi rendah untuk berkomunikasi dengan sesamanya, kemampuan itu kemungkinan besar berfungsi untuk melacak serangga mangsa.",
+    "stem": "Manakah pernyataan berikut yang, jika benar, paling memperlemah argumen tersebut?",
+    "proof": "Langkah 1: Argumen menyimpulkan fungsi kepekaan getaran suara frekuensi rendah adalah untuk melacak serangga mangsa.\nLangkah 2: Jika pemangsa paling berbahaya bagi kelelawar tersebut di dalam gua menghasilkan getaran suara berfrekuensi rendah saat bergerak, kepekaan tersebut sangat mungkin berfungsi untuk menghindari pemangsa, bukan melacak mangsa.",
+    "options": [
+      {
+        "text": "Kelelawar gua saling mengenali sesamanya melalui penciuman saat bertengger di langit-langit gua.",
+        "isCorrect": false,
+        "reason": "Salah. Sudah sejalan dengan premis bahwa kepekaan frekuensi rendah bukan untuk komunikasi antarkelelawar."
+      },
+      {
+        "text": "Kemampuan indra yang tidak berguna bagi kelangsungan hidup cenderung menghilang seiring waktu.",
+        "isCorrect": false,
+        "reason": "Salah. Pernyataan ini justru memperkuat bahwa kepekaan tersebut memang memiliki fungsi adaptif."
+      },
+      {
+        "text": "Pemangsa paling berbahaya bagi kelelawar tersebut di dalam gua menghasilkan getaran suara berfrekuensi rendah saat bergerak.",
+        "isCorrect": true,
+        "reason": "Benar. Memberikan penjelasan alternatif yang kuat bagi fungsi kepekaan tersebut, yaitu mendeteksi pemangsa alih-alih melacak mangsa."
+      },
+      {
+        "text": "Proses evolusi kepekaan pendengaran memerlukan waktu ratusan generasi.",
+        "isCorrect": false,
+        "reason": "Salah. Lamanya proses evolusi tidak membantah fungsi indra tersebut saat ini."
+      },
+      {
+        "text": "Jumlah serangga di lorong gua bagian dalam lebih sedikit dibandingkan di dekat mulut gua.",
+        "isCorrect": false,
+        "reason": "Salah. Kelangkaan serangga justru dapat mendukung alasan mengapa kelelawar memerlukan indra khusus untuk melacaknya."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "IND-44",
+    "batch": 17,
+    "subtest": "induktif",
+    "scheme": "Kloning Sepola (IND-01) — Penjelasan Terbaik atas Perubahan Kondisi",
+    "premise": "Perpustakaan Kecamatan S sebelumnya selalu ramai dikunjungi pelajar setiap sore selama tiga tahun terakhir. Sebulan setelah perpustakaan menerapkan aturan pendaftaran anggota baru, jumlah pengunjung pelajar pada sore hari menurun tajam.",
+    "stem": "Manakah pernyataan berikut yang paling mungkin menjelaskan penurunan jumlah pengunjung tersebut?",
+    "proof": "Langkah 1: Perubahan yang harus dijelaskan adalah penurunan tajam pengunjung pelajar tepat setelah aturan pendaftaran baru diberlakukan.\nLangkah 2: Penjelasan terbaik harus menunjuk hambatan baru yang muncul dari aturan pendaftaran tersebut dan menghalangi pelajar berkunjung.",
+    "options": [
+      {
+        "text": "Perpustakaan Kecamatan S tetap buka hingga pukul 17.00 setiap hari kerja.",
+        "isCorrect": false,
+        "reason": "Salah. Jam operasional yang tetap tidak menjelaskan penurunan jumlah pengunjung pada sore hari."
+      },
+      {
+        "text": "Jumlah koleksi buku pelajaran di perpustakaan tidak mengalami perubahan sebelum dan sesudah aturan baru berlaku.",
+        "isCorrect": false,
+        "reason": "Salah. Faktor yang tidak berubah tidak dapat menjelaskan penurunan tajam pengunjung."
+      },
+      {
+        "text": "Aturan pendaftaran baru mewajibkan pelajar membawa surat pengantar dari sekolah dan membayar biaya administrasi kartu anggota.",
+        "isCorrect": true,
+        "reason": "Benar. Menjelaskan secara langsung hambatan baru dari aturan pendaftaran yang membuat pelajar enggan berkunjung."
+      },
+      {
+        "text": "Pada minggu pertama aturan baru diterapkan, pustakawan menempelkan poster pengumuman berwarna cerah di pintu masuk.",
+        "isCorrect": false,
+        "reason": "Salah. Penempelan poster pengumuman tidak menjelaskan mengapa pelajar berhenti berkunjung selama sebulan."
+      },
+      {
+        "text": "Sejak tiga tahun lalu, ruang baca perpustakaan tidak menyediakan layanan penjualan makanan ringan.",
+        "isCorrect": false,
+        "reason": "Salah. Kondisi yang sudah konstan sejak tiga tahun lalu tidak menjelaskan perubahan yang baru terjadi sebulan terakhir."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "IND-45",
+    "batch": 17,
+    "subtest": "induktif",
+    "scheme": "Kloning Sepola (IND-04) — Memperlemah Pernyataan Pakar",
+    "premise": "Pakar 1 menyatakan bahwa kualitas pengelolaan sampah di Kota M lebih baik dibandingkan dengan Kota N. Pakar 2 menyatakan bahwa Kota N kurang menggencarkan kampanye pemilahan sampah di sekolah. Data kementerian lingkungan hidup menunjukkan bahwa persentase sampah yang berhasil didaur ulang di Kota N jauh lebih tinggi dibandingkan dengan Kota M.",
+    "stem": "Manakah pernyataan yang paling tepat mengenai data kementerian lingkungan hidup tersebut?",
+    "proof": "Langkah 1: Pakar 1 mengklaim kualitas pengelolaan sampah di Kota M lebih baik daripada Kota N.\nLangkah 2: Persentase sampah yang didaur ulang merupakan indikator langsung kualitas pengelolaan sampah. Karena persentase daur ulang di Kota N jauh lebih tinggi daripada Kota M, data tersebut memperlemah pernyataan Pakar 1.",
+    "options": [
+      {
+        "text": "Tidak relevan dengan pernyataan Pakar 1 dan Pakar 2.",
+        "isCorrect": false,
+        "reason": "Salah. Persentase daur ulang relevan langsung dengan kualitas pengelolaan sampah yang dibahas Pakar 1."
+      },
+      {
+        "text": "Memperlemah pernyataan Pakar 1.",
+        "isCorrect": true,
+        "reason": "Benar. Persentase daur ulang yang jauh lebih tinggi di Kota N bertentangan langsung dengan klaim Pakar 1."
+      },
+      {
+        "text": "Memperkuat pernyataan Pakar 2.",
+        "isCorrect": false,
+        "reason": "Salah. Data persentase daur ulang kota tidak mengukur intensitas kampanye pemilahan sampah di sekolah."
+      },
+      {
+        "text": "Memperlemah pernyataan Pakar 2.",
+        "isCorrect": false,
+        "reason": "Salah. Tingginya daur ulang di Kota N bisa saja berasal dari fasilitas pengolahan di tempat pembuangan akhir tanpa kampanye sekolah."
+      },
+      {
+        "text": "Memperkuat pernyataan Pakar 1.",
+        "isCorrect": false,
+        "reason": "Salah. Data justru mengunggulkan Kota N, berlawanan dengan klaim Pakar 1."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "IND-46",
+    "batch": 17,
+    "subtest": "induktif",
+    "scheme": "Kloning Sepola (IND-07) — Cacat Bukti Anekdotal & Bias Sampel",
+    "premise": "Seorang penulis opini menyatakan: \"Peringatan dokter bahwa kebiasaan begadang menurunkan daya ingat terlalu dilebih-lebihkan. Kita sering membaca laporan bahwa kurang tidur merusak konsentrasi, padahal paman saya selalu tidur pukul dua pagi setiap hari dan tetap hafal seluruh nomor telepon keluarganya hingga usia 70 tahun.\"",
+    "stem": "Penalaran penulis opini tersebut paling rentan dikritik karena ....",
+    "proof": "Langkah 1: Peringatan dokter merupakan klaim umum berbasis kecenderungan populasi.\nLangkah 2: Penulis opini membantah klaim umum tersebut hanya dengan satu contoh pribadi (pamannya sendiri), yang merupakan cacat mengandalkan bukti anekdotal tunggal.",
+    "options": [
+      {
+        "text": "gagal membahas pengaruh pola makan terhadap daya ingat seseorang.",
+        "isCorrect": false,
+        "reason": "Salah. Kelemahan utamanya bukan mengabaikan faktor lain, melainkan menolak klaim umum memakai satu contoh tunggal."
+      },
+      {
+        "text": "hanya membahas kemampuan menghafal nomor telepon, bukan kesehatan fisik secara umum.",
+        "isCorrect": false,
+        "reason": "Salah. Peringatan dokter yang dibantah memang menyangkut daya ingat, sehingga cacat utamanya tetap pada bukti anekdotal tunggal."
+      },
+      {
+        "text": "membalikkan hubungan antara penyebab kurang tidur dan akibat kurang tidur.",
+        "isCorrect": false,
+        "reason": "Salah. Penulis tidak membalik sebab dan akibat, melainkan menolak hubungan sebab-akibat hanya dengan satu pengecualian."
+      },
+      {
+        "text": "tidak menjelaskan jenis pekerjaan yang dijalani pamannya sebelum usia 70 tahun.",
+        "isCorrect": false,
+        "reason": "Salah. Jenis pekerjaan bukan titik kelemahan utama struktur penalarannya."
+      },
+      {
+        "text": "hanya mengandalkan satu contoh anekdotal pribadi untuk membantah klaim kecenderungan umum.",
+        "isCorrect": true,
+        "reason": "Benar. Satu kasus individu tidak memadai untuk menyangkal temuan kecenderungan statistik pada populasi luas."
+      }
+    ],
+    "moduleIdx": 9
+  },
+  {
+    "id": "IND-47",
+    "batch": 17,
+    "subtest": "induktif",
+    "scheme": "Kloning Sepola (IND-09) — Memperlemah Klaim Kausal (Variabel Perancu)",
+    "premise": "Tim pengembang aplikasi menguji fitur pendeteksi kelelahan pengemudi pada 20 sukarelawan yang diminta menyetir dalam simulator setelah tidak tidur semalaman. Ketika sukarelawan mengantuk, kamera mendeteksi peningkatan frekuensi kedipan mata yang signifikan. Tim menyimpulkan bahwa sensor frekuensi kedipan mata dapat menjadi alat pendeteksi kantuk pengemudi yang andal.",
+    "stem": "Manakah pernyataan berikut yang, jika benar, paling memperlemah argumen tim pengembang tersebut?",
+    "proof": "Langkah 1: Agar sensor frekuensi kedipan mata andal mendeteksi kantuk, pola peningkatan kedipan mata harus membedakan pengemudi yang mengantuk dari pengemudi yang segar (tidak mengantuk).\nLangkah 2: Jika pengemudi yang segar dan tidak mengantuk juga mengalami peningkatan frekuensi kedipan mata yang serupa akibat paparan udara kering pendingin kabin atau cahaya silau, sensor tidak dapat membedakan kantuk dari kondisi normal.",
+    "options": [
+      {
+        "text": "Sebagian besar sukarelawan merasa tidak nyaman menyetir di dalam simulator setelah kurang tidur.",
+        "isCorrect": false,
+        "reason": "Salah. Rasa tidak nyaman sukarelawan tidak membatalkan kemampuan kamera mendeteksi pola kedipan."
+      },
+      {
+        "text": "Alat pendeteksi kantuk lain yang mengandalkan sensor detak jantung belum sepenuhnya akurat di jalan raya.",
+        "isCorrect": false,
+        "reason": "Salah. Kelemahan metode lain tidak melemahkan keandalan sensor kedipan mata."
+      },
+      {
+        "text": "Frekuensi kedipan mata saat mengantuk sedikit berbeda antara pengemudi berusia muda dan pengemudi lanjut usia.",
+        "isCorrect": false,
+        "reason": "Salah. Perbedaan kecil antarusia hanya memerlukan penyesuaian ambang batas, tidak sekuat bukti bahwa pengemudi segar menghasilkan sinyal serupa."
+      },
+      {
+        "text": "Mengantuk setelah menyetir di jalan tol menimbulkan kedipan mata lebih lambat daripada mengantuk karena kurang tidur.",
+        "isCorrect": false,
+        "reason": "Salah. Masih menunjukkan perubahan pola kedipan saat mengantuk, tidak membantah daya pembeda terhadap pengemudi yang segar."
+      },
+      {
+        "text": "Pengemudi yang segar dan tidak mengantuk menunjukkan peningkatan frekuensi kedipan mata yang serupa ketika terpapar udara kering pendingin kabin atau cahaya silau.",
+        "isCorrect": true,
+        "reason": "Benar. Jika sinyal kedipan tinggi juga muncul serupa pada pengemudi yang segar, sensor gagal membedakan kondisi mengantuk dari kondisi tidak mengantuk."
+      }
+    ],
+    "moduleIdx": 10
+  }
+]

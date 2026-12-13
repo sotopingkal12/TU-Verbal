@@ -1,0 +1,287 @@
+{
+  "source_batch": "bank_soal_kloning_terverifikasi_batch_17_15soal",
+  "subtest": "Penalaran Induktif",
+  "total": 8,
+  "questions": [
+    {
+      "id": "IND-40",
+      "batch": 17,
+      "scheme": "Kloning Sepola (SRC-IND-12) — Memperkuat Keputusan Trade-off",
+      "premise": "Kepala sekolah sedang mempertimbangkan membeli mesin fotokopi merek P yang mencetak cepat, tetapi komponennya mudah rusak jika dipakai terus-menerus. Ia juga mempertimbangkan membeli mesin fotokopi merek Q yang mencetak lebih lambat, tetapi tahan dipakai terus-menerus tanpa mudah rusak. Ia akhirnya memutuskan membeli merek Q untuk menghindari gangguan operasional.",
+      "stem": "Manakah pernyataan berikut yang paling memperkuat keputusan kepala sekolah tersebut?",
+      "proof": "Langkah 1: Kepala sekolah mengorbankan kecepatan cetak demi daya tahan pemakaian terus-menerus.\nLangkah 2: Keputusan tersebut paling kuat didukung apabila kebutuhan nyata sekolah memang menuntut mesin fotokopi beroperasi terus-menerus dalam durasi panjang.",
+      "options": [
+        {
+          "text": "Mesin fotokopi merek P banyak dipakai oleh usaha percetakan kecil di dekat sekolah.",
+          "isCorrect": false,
+          "reason": "Salah. Fakta ini justru menonjolkan keunggulan merek P, bukan memperkuat pilihan merek Q."
+        },
+        {
+          "text": "Sekolah tersebut sering menggandakan ribuan lembar soal ujian secara terus-menerus selama beberapa jam setiap hari.",
+          "isCorrect": true,
+          "reason": "Benar. Menunjukkan kebutuhan nyata yang membuat daya tahan pemakaian terus-menerus jauh lebih penting daripada kecepatan sesaat."
+        },
+        {
+          "text": "Tidak banyak toko di kota tersebut yang menjual mesin fotokopi merek P dalam jumlah grosir.",
+          "isCorrect": false,
+          "reason": "Salah. Kepala sekolah membeli untuk kebutuhan satu sekolah, bukan dalam jumlah grosir."
+        },
+        {
+          "text": "Mesin fotokopi merek Q kurang diminati kantor swasta karena kecepatan cetaknya lebih lambat.",
+          "isCorrect": false,
+          "reason": "Salah. Fakta ini justru menyoroti kelemahan merek Q, bukan memperkuat keputusan kepala sekolah."
+        },
+        {
+          "text": "Kepala sekolah menyiapkan anggaran khusus untuk pengadaan perlengkapan ruang tata usaha.",
+          "isCorrect": false,
+          "reason": "Salah. Ketersediaan anggaran tidak mendukung keunggulan spesifik merek Q dibandingkan merek P."
+        }
+      ]
+    },
+    {
+      "id": "IND-41",
+      "batch": 17,
+      "scheme": "Kloning Sepola (SRC-IND-15) — Pola Cacat Penalaran Paralel",
+      "premise": "Penulis novel: Naskah saya tidak pernah menang dalam Sayembara Sastra Nasional, padahal beberapa novel saya sangat digemari pembaca dan terjual puluhan ribu eksemplar. Saya juga mengenal lima penulis terlaris lain yang ikut sayembara itu dan tidak pernah menang. Jadi, menang dalam Sayembara Sastra Nasional membuktikan bahwa karya seorang penulis tidak bermutu.",
+      "stem": "Pola cacat penalaran yang paling mirip dengan argumen penulis novel tersebut terdapat pada argumen ....",
+      "proof": "Langkah 1: Pola cacat argumen asal adalah sebagai berikut: penulis dan beberapa pihak lain memiliki ciri positif (laris), mereka semua kalah dalam seleksi juri, lalu disimpulkan secara keliru bahwa semua yang menang dalam seleksi juri pasti tidak bermutu.\nLangkah 2: Argumen koki tentang resep andalan yang populer dan tidak pernah menang dalam Festival Kuliner Kota lalu menyimpulkan bahwa menang dalam festival tersebut membuktikan masakan tidak enak memiliki pola pembalikan cacat yang persis sama.",
+      "options": [
+        {
+          "text": "Desainer: Saat saya merancang dengan teliti, klien menunda pembayaran; saat saya bekerja terburu-buru, klien langsung membayar bonus. Jadi, klien tidak menghargai ketelitian.",
+          "isCorrect": false,
+          "reason": "Salah. Membandingkan dua perlakuan terhadap satu orang, bukan pola kekalahan pihak populer lalu menyimpulkan pemenang pasti buruk."
+        },
+        {
+          "text": "Arsitek: Desain saya belum pernah menang dalam Lomba Bangunan Hijau meski sangat diminati pengembang properti. Arsitek lain mengalami hal serupa. Jadi, dewan juri memakai kriteria lain selain daya jual komersial.",
+          "isCorrect": false,
+          "reason": "Salah. Kesimpulan arsitek ini wajar dan tidak mengandung cacat pembalikan."
+        },
+        {
+          "text": "Sutradara: Film saya selalu menang dalam Festival Film Daerah meski jarang ditonton masyarakat umum. Sutradara lain mengalami hal serupa. Jadi, menang festival menunjukkan film tidak mengikuti selera pasar.",
+          "isCorrect": false,
+          "reason": "Salah. Premisnya membahas pihak yang menang, bukan pihak populer yang kalah lalu menyimpulkan pemenang pasti buruk."
+        },
+        {
+          "text": "Koki: Resep andalan saya tidak pernah menang dalam Festival Kuliner Kota, padahal menu itu paling disukai pelanggan restoran saya. Empat koki dengan menu populer lain juga selalu kalah di sana. Jadi, menang dalam Festival Kuliner Kota membuktikan bahwa masakan itu tidak enak.",
+          "isCorrect": true,
+          "reason": "Benar. Memiliki pola cacat yang persis sama: dari fakta bahwa karya populer kalah dalam seleksi, pembicara langsung menarik kesimpulan keliru tanpa dasar yang sah bahwa pemenang seleksi pasti buruk."
+        },
+        {
+          "text": "Fotografer: Foto yang sama yang pernah gagal pada suatu tahun justru menang juara utama pada tahun berikutnya. Jadi, penilaian lomba tidak sepenuhnya konsisten.",
+          "isCorrect": false,
+          "reason": "Salah. Penalaran fotografer ini sah dan tidak cacat."
+        }
+      ]
+    },
+    {
+      "id": "IND-42",
+      "batch": 17,
+      "scheme": "Kloning Sepola (SRC-IND-17) — Asumsi Penghubung Fakta Kunci",
+      "premise": "Sejarawan maritim: Sebagian peneliti menyatakan bahwa pelabuhan pertama di Nusantara yang menerapkan tarif sandar tertulis adalah Pelabuhan X pada tahun 1720. Namun, pernyataan itu keliru. Pada tahun 1705, penguasa Pelabuhan Y sudah menetapkan besaran pungutan sandar yang dipahat resmi pada lempeng tembaga di dermaga dan digunakan sebagai acuan penagihan kapal dagang.",
+      "stem": "Kesimpulan sejarawan maritim tersebut sah ditarik apabila diasumsikan bahwa ....",
+      "proof": "Langkah 1: Sejarawan membantah klaim mengenai \"tarif sandar tertulis\" pertama (1720) menggunakan bukti \"pungutan yang dipahat pada lempeng tembaga\" (1705).\nLangkah 2: Agar bukti tahun 1705 tersebut sah membantah klaim tahun 1720, wajib diasumsikan bahwa ketentuan yang dipahat pada lempeng tembaga tersebut tergolong bentuk tarif sandar tertulis.",
+      "options": [
+        {
+          "text": "ketentuan pungutan sandar yang dipahat pada lempeng tembaga di Pelabuhan Y tergolong sebagai tarif sandar tertulis.",
+          "isCorrect": true,
+          "reason": "Benar. Tanpa asumsi bahwa pahatan lempeng tembaga termasuk bentuk tertulis, bukti 1705 tidak membantah rekor tarif tertulis tahun 1720."
+        },
+        {
+          "text": "penerapan tarif sandar di Pelabuhan X pada tahun 1720 dipicu oleh meningkatnya jumlah kapal asing.",
+          "isCorrect": false,
+          "reason": "Salah. Alasan penerapan di Pelabuhan X tidak relevan terhadap penentuan tahun paling awal."
+        },
+        {
+          "text": "setiap pelabuhan di Nusantara pada abad ke-18 menyimpan catatan pajak di dermaga.",
+          "isCorrect": false,
+          "reason": "Salah. Tidak dibutuhkan asumsi universal tentang seluruh pelabuhan lain untuk membandingkan Pelabuhan X dan Pelabuhan Y."
+        },
+        {
+          "text": "semua kapal dagang yang singgah di Pelabuhan Y pada tahun 1705 selalu membayar pungutan tepat waktu.",
+          "isCorrect": false,
+          "reason": "Salah. Tingkat kepatuhan pembayaran kapal tidak menentukan apakah tarif tertulis sudah diterapkan."
+        },
+        {
+          "text": "Pelabuhan X tidak pernah menggunakan lempeng tembaga untuk mencatat tarif perdagangan sebelum tahun 1720.",
+          "isCorrect": false,
+          "reason": "Salah. Media pencatatan di Pelabuhan X tidak memengaruhi apakah bukti 1705 di Pelabuhan Y termasuk tarif tertulis."
+        }
+      ]
+    },
+    {
+      "id": "IND-43",
+      "batch": 17,
+      "scheme": "Kloning Sepola (SRC-IND-18) — Memperlemah Penjelasan Fungsi Adaptasi",
+      "premise": "Seekor kelelawar gua yang hidup di lorong gelap total memiliki selaput telinga yang sangat peka terhadap getaran suara berfrekuensi rendah. Suara angin dari luar tidak dapat mencapai lorong sedalam itu. Jika kepekaan tersebut berkembang sebagai adaptasi terhadap gua gelap, kemampuan itu kemungkinan besar berfungsi mendeteksi getaran dari hewan lain di dalam gua. Karena kelelawar itu tidak menggunakan suara frekuensi rendah untuk berkomunikasi dengan sesamanya, kemampuan itu kemungkinan besar berfungsi untuk melacak serangga mangsa.",
+      "stem": "Manakah pernyataan berikut yang, jika benar, paling memperlemah argumen tersebut?",
+      "proof": "Langkah 1: Argumen menyimpulkan fungsi kepekaan getaran suara frekuensi rendah adalah untuk melacak serangga mangsa.\nLangkah 2: Jika pemangsa paling berbahaya bagi kelelawar tersebut di dalam gua menghasilkan getaran suara berfrekuensi rendah saat bergerak, kepekaan tersebut sangat mungkin berfungsi untuk menghindari pemangsa, bukan melacak mangsa.",
+      "options": [
+        {
+          "text": "Kelelawar gua saling mengenali sesamanya melalui penciuman saat bertengger di langit-langit gua.",
+          "isCorrect": false,
+          "reason": "Salah. Sudah sejalan dengan premis bahwa kepekaan frekuensi rendah bukan untuk komunikasi antarkelelawar."
+        },
+        {
+          "text": "Kemampuan indra yang tidak berguna bagi kelangsungan hidup cenderung menghilang seiring waktu.",
+          "isCorrect": false,
+          "reason": "Salah. Pernyataan ini justru memperkuat bahwa kepekaan tersebut memang memiliki fungsi adaptif."
+        },
+        {
+          "text": "Pemangsa paling berbahaya bagi kelelawar tersebut di dalam gua menghasilkan getaran suara berfrekuensi rendah saat bergerak.",
+          "isCorrect": true,
+          "reason": "Benar. Memberikan penjelasan alternatif yang kuat bagi fungsi kepekaan tersebut, yaitu mendeteksi pemangsa alih-alih melacak mangsa."
+        },
+        {
+          "text": "Proses evolusi kepekaan pendengaran memerlukan waktu ratusan generasi.",
+          "isCorrect": false,
+          "reason": "Salah. Lamanya proses evolusi tidak membantah fungsi indra tersebut saat ini."
+        },
+        {
+          "text": "Jumlah serangga di lorong gua bagian dalam lebih sedikit dibandingkan di dekat mulut gua.",
+          "isCorrect": false,
+          "reason": "Salah. Kelangkaan serangga justru dapat mendukung alasan mengapa kelelawar memerlukan indra khusus untuk melacaknya."
+        }
+      ]
+    },
+    {
+      "id": "IND-44",
+      "batch": 17,
+      "scheme": "Kloning Sepola (IND-01) — Penjelasan Terbaik atas Perubahan Kondisi",
+      "premise": "Perpustakaan Kecamatan S sebelumnya selalu ramai dikunjungi pelajar setiap sore selama tiga tahun terakhir. Sebulan setelah perpustakaan menerapkan aturan pendaftaran anggota baru, jumlah pengunjung pelajar pada sore hari menurun tajam.",
+      "stem": "Manakah pernyataan berikut yang paling mungkin menjelaskan penurunan jumlah pengunjung tersebut?",
+      "proof": "Langkah 1: Perubahan yang harus dijelaskan adalah penurunan tajam pengunjung pelajar tepat setelah aturan pendaftaran baru diberlakukan.\nLangkah 2: Penjelasan terbaik harus menunjuk hambatan baru yang muncul dari aturan pendaftaran tersebut dan menghalangi pelajar berkunjung.",
+      "options": [
+        {
+          "text": "Perpustakaan Kecamatan S tetap buka hingga pukul 17.00 setiap hari kerja.",
+          "isCorrect": false,
+          "reason": "Salah. Jam operasional yang tetap tidak menjelaskan penurunan jumlah pengunjung pada sore hari."
+        },
+        {
+          "text": "Jumlah koleksi buku pelajaran di perpustakaan tidak mengalami perubahan sebelum dan sesudah aturan baru berlaku.",
+          "isCorrect": false,
+          "reason": "Salah. Faktor yang tidak berubah tidak dapat menjelaskan penurunan tajam pengunjung."
+        },
+        {
+          "text": "Aturan pendaftaran baru mewajibkan pelajar membawa surat pengantar dari sekolah dan membayar biaya administrasi kartu anggota.",
+          "isCorrect": true,
+          "reason": "Benar. Menjelaskan secara langsung hambatan baru dari aturan pendaftaran yang membuat pelajar enggan berkunjung."
+        },
+        {
+          "text": "Pada minggu pertama aturan baru diterapkan, pustakawan menempelkan poster pengumuman berwarna cerah di pintu masuk.",
+          "isCorrect": false,
+          "reason": "Salah. Penempelan poster pengumuman tidak menjelaskan mengapa pelajar berhenti berkunjung selama sebulan."
+        },
+        {
+          "text": "Sejak tiga tahun lalu, ruang baca perpustakaan tidak menyediakan layanan penjualan makanan ringan.",
+          "isCorrect": false,
+          "reason": "Salah. Kondisi yang sudah konstan sejak tiga tahun lalu tidak menjelaskan perubahan yang baru terjadi sebulan terakhir."
+        }
+      ]
+    },
+    {
+      "id": "IND-45",
+      "batch": 17,
+      "scheme": "Kloning Sepola (IND-04) — Memperlemah Pernyataan Pakar",
+      "premise": "Pakar 1 menyatakan bahwa kualitas pengelolaan sampah di Kota M lebih baik dibandingkan dengan Kota N. Pakar 2 menyatakan bahwa Kota N kurang menggencarkan kampanye pemilahan sampah di sekolah. Data kementerian lingkungan hidup menunjukkan bahwa persentase sampah yang berhasil didaur ulang di Kota N jauh lebih tinggi dibandingkan dengan Kota M.",
+      "stem": "Manakah pernyataan yang paling tepat mengenai data kementerian lingkungan hidup tersebut?",
+      "proof": "Langkah 1: Pakar 1 mengklaim kualitas pengelolaan sampah di Kota M lebih baik daripada Kota N.\nLangkah 2: Persentase sampah yang didaur ulang merupakan indikator langsung kualitas pengelolaan sampah. Karena persentase daur ulang di Kota N jauh lebih tinggi daripada Kota M, data tersebut memperlemah pernyataan Pakar 1.",
+      "options": [
+        {
+          "text": "Tidak relevan dengan pernyataan Pakar 1 dan Pakar 2.",
+          "isCorrect": false,
+          "reason": "Salah. Persentase daur ulang relevan langsung dengan kualitas pengelolaan sampah yang dibahas Pakar 1."
+        },
+        {
+          "text": "Memperlemah pernyataan Pakar 1.",
+          "isCorrect": true,
+          "reason": "Benar. Persentase daur ulang yang jauh lebih tinggi di Kota N bertentangan langsung dengan klaim Pakar 1."
+        },
+        {
+          "text": "Memperkuat pernyataan Pakar 2.",
+          "isCorrect": false,
+          "reason": "Salah. Data persentase daur ulang kota tidak mengukur intensitas kampanye pemilahan sampah di sekolah."
+        },
+        {
+          "text": "Memperlemah pernyataan Pakar 2.",
+          "isCorrect": false,
+          "reason": "Salah. Tingginya daur ulang di Kota N bisa saja berasal dari fasilitas pengolahan di tempat pembuangan akhir tanpa kampanye sekolah."
+        },
+        {
+          "text": "Memperkuat pernyataan Pakar 1.",
+          "isCorrect": false,
+          "reason": "Salah. Data justru mengunggulkan Kota N, berlawanan dengan klaim Pakar 1."
+        }
+      ]
+    },
+    {
+      "id": "IND-46",
+      "batch": 17,
+      "scheme": "Kloning Sepola (IND-07) — Cacat Bukti Anekdotal & Bias Sampel",
+      "premise": "Seorang penulis opini menyatakan: \"Peringatan dokter bahwa kebiasaan begadang menurunkan daya ingat terlalu dilebih-lebihkan. Kita sering membaca laporan bahwa kurang tidur merusak konsentrasi, padahal paman saya selalu tidur pukul dua pagi setiap hari dan tetap hafal seluruh nomor telepon keluarganya hingga usia 70 tahun.\"",
+      "stem": "Penalaran penulis opini tersebut paling rentan dikritik karena ....",
+      "proof": "Langkah 1: Peringatan dokter merupakan klaim umum berbasis kecenderungan populasi.\nLangkah 2: Penulis opini membantah klaim umum tersebut hanya dengan satu contoh pribadi (pamannya sendiri), yang merupakan cacat mengandalkan bukti anekdotal tunggal.",
+      "options": [
+        {
+          "text": "gagal membahas pengaruh pola makan terhadap daya ingat seseorang.",
+          "isCorrect": false,
+          "reason": "Salah. Kelemahan utamanya bukan mengabaikan faktor lain, melainkan menolak klaim umum memakai satu contoh tunggal."
+        },
+        {
+          "text": "hanya membahas kemampuan menghafal nomor telepon, bukan kesehatan fisik secara umum.",
+          "isCorrect": false,
+          "reason": "Salah. Peringatan dokter yang dibantah memang menyangkut daya ingat, sehingga cacat utamanya tetap pada bukti anekdotal tunggal."
+        },
+        {
+          "text": "membalikkan hubungan antara penyebab kurang tidur dan akibat kurang tidur.",
+          "isCorrect": false,
+          "reason": "Salah. Penulis tidak membalik sebab dan akibat, melainkan menolak hubungan sebab-akibat hanya dengan satu pengecualian."
+        },
+        {
+          "text": "tidak menjelaskan jenis pekerjaan yang dijalani pamannya sebelum usia 70 tahun.",
+          "isCorrect": false,
+          "reason": "Salah. Jenis pekerjaan bukan titik kelemahan utama struktur penalarannya."
+        },
+        {
+          "text": "hanya mengandalkan satu contoh anekdotal pribadi untuk membantah klaim kecenderungan umum.",
+          "isCorrect": true,
+          "reason": "Benar. Satu kasus individu tidak memadai untuk menyangkal temuan kecenderungan statistik pada populasi luas."
+        }
+      ]
+    },
+    {
+      "id": "IND-47",
+      "batch": 17,
+      "scheme": "Kloning Sepola (IND-09) — Memperlemah Klaim Kausal (Variabel Perancu)",
+      "premise": "Tim pengembang aplikasi menguji fitur pendeteksi kelelahan pengemudi pada 20 sukarelawan yang diminta menyetir dalam simulator setelah tidak tidur semalaman. Ketika sukarelawan mengantuk, kamera mendeteksi peningkatan frekuensi kedipan mata yang signifikan. Tim menyimpulkan bahwa sensor frekuensi kedipan mata dapat menjadi alat pendeteksi kantuk pengemudi yang andal.",
+      "stem": "Manakah pernyataan berikut yang, jika benar, paling memperlemah argumen tim pengembang tersebut?",
+      "proof": "Langkah 1: Agar sensor frekuensi kedipan mata andal mendeteksi kantuk, pola peningkatan kedipan mata harus membedakan pengemudi yang mengantuk dari pengemudi yang segar (tidak mengantuk).\nLangkah 2: Jika pengemudi yang segar dan tidak mengantuk juga mengalami peningkatan frekuensi kedipan mata yang serupa akibat paparan udara kering pendingin kabin atau cahaya silau, sensor tidak dapat membedakan kantuk dari kondisi normal.",
+      "options": [
+        {
+          "text": "Sebagian besar sukarelawan merasa tidak nyaman menyetir di dalam simulator setelah kurang tidur.",
+          "isCorrect": false,
+          "reason": "Salah. Rasa tidak nyaman sukarelawan tidak membatalkan kemampuan kamera mendeteksi pola kedipan."
+        },
+        {
+          "text": "Alat pendeteksi kantuk lain yang mengandalkan sensor detak jantung belum sepenuhnya akurat di jalan raya.",
+          "isCorrect": false,
+          "reason": "Salah. Kelemahan metode lain tidak melemahkan keandalan sensor kedipan mata."
+        },
+        {
+          "text": "Frekuensi kedipan mata saat mengantuk sedikit berbeda antara pengemudi berusia muda dan pengemudi lanjut usia.",
+          "isCorrect": false,
+          "reason": "Salah. Perbedaan kecil antarusia hanya memerlukan penyesuaian ambang batas, tidak sekuat bukti bahwa pengemudi segar menghasilkan sinyal serupa."
+        },
+        {
+          "text": "Mengantuk setelah menyetir di jalan tol menimbulkan kedipan mata lebih lambat daripada mengantuk karena kurang tidur.",
+          "isCorrect": false,
+          "reason": "Salah. Masih menunjukkan perubahan pola kedipan saat mengantuk, tidak membantah daya pembeda terhadap pengemudi yang segar."
+        },
+        {
+          "text": "Pengemudi yang segar dan tidak mengantuk menunjukkan peningkatan frekuensi kedipan mata yang serupa ketika terpapar udara kering pendingin kabin atau cahaya silau.",
+          "isCorrect": true,
+          "reason": "Benar. Jika sinyal kedipan tinggi juga muncul serupa pada pengemudi yang segar, sensor gagal membedakan kondisi mengantuk dari kondisi tidak mengantuk."
+        }
+      ]
+    }
+  ]
+}

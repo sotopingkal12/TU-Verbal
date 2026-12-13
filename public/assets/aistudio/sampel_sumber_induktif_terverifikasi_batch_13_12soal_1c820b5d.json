@@ -1,0 +1,427 @@
+{
+  "source_batch": "sampel_sumber_induktif_terverifikasi_batch_13_12soal",
+  "subtest": "Penalaran Induktif",
+  "total": 12,
+  "questions": [
+    {
+      "id": "SRC-IND-01",
+      "batch": 13,
+      "scheme": "Sumber Terverifikasi (LSAT 2024 LR Q2) — Metode Penalaran (Analogi Pembantahan)",
+      "premise": "Sebagian pihak berpendapat bahwa menggunakan tanaman pangan untuk memproduksi bahan bakar merupakan serangan yang belum pernah terjadi sebelumnya terhadap pasokan pangan. Tampaknya tidak bermoral mengalihkan tanaman dari pasokan pangan ketika manusia masih membutuhkan pangan. Namun, saat ini kita juga sudah mengalihkan tanaman pangan dari pasokan pangan manusia untuk pakan ternak. Jadi, pengalihan pangan untuk bahan bakar sebenarnya bukanlah perubahan radikal dari praktik tradisional.",
+      "stem": "Argumen di atas disusun dengan cara ....",
+      "proof": "Langkah 1: Tuduhan lawan menyebut pengalihan pangan ke bahan bakar sebagai tindakan 'belum pernah terjadi sebelumnya / radikal'.\nLangkah 2: Penulis membantah sifat 'radikal' tersebut dengan membandingkannya (analogi) pada praktik yang sudah berjalan lama, yaitu mengalihkan tanaman pangan untuk pakan ternak.",
+      "options": [
+        {
+          "text": "membantah tuduhan bahwa suatu praktik bersifat radikal dengan menunjukkan bahwa praktik tersebut analog dengan praktik yang sudah ada.",
+          "isCorrect": true,
+          "reason": "Benar. Penulis membandingkan pengalihan pangan ke bahan bakar dengan praktik pakan ternak yang sudah berjalan untuk menolak klaim 'radikal'."
+        },
+        {
+          "text": "berargumen bahwa dampak buruk suatu praktik tertutupi oleh dampak baiknya.",
+          "isCorrect": false,
+          "reason": "Salah. Penulis tidak membandingkan besarnya manfaat bahan bakar dengan kerugian pangan."
+        },
+        {
+          "text": "membantah tuduhan dampak buruk suatu praktik dengan membuktikan bahwa dampak buruk itu tidak terjadi.",
+          "isCorrect": false,
+          "reason": "Salah. Penulis tidak membantah bahwa pengalihan tanaman mengurangi pasokan pangan manusia."
+        },
+        {
+          "text": "mendukung keberatan moral terhadap suatu praktik dengan menunjukkan perbedaannya dari praktik serupa.",
+          "isCorrect": false,
+          "reason": "Salah. Penulis justru membantah tuduhan lawan, bukan mendukung keberatan moral."
+        },
+        {
+          "text": "menolak tuduhan bahwa suatu praktik tidak bermoral dengan meruntuhkan dasar moral tuduhan itu.",
+          "isCorrect": false,
+          "reason": "Salah. Kesimpulan penulis fokus menolak klaim 'perubahan radikal', bukan membuktikan bahwa pakan ternak atau bahan bakar pasti bermoral."
+        }
+      ]
+    },
+    {
+      "id": "SRC-IND-02",
+      "batch": 13,
+      "scheme": "Sumber Terverifikasi (LSAT 2024 LR Q3) — Titik Ketidaksepakatan Dua Pihak",
+      "premise": "Hendra: Pernyataan publik para selebritas dapat membelokkan arah perdebatan karena masyarakat memberi bobot lebih besar pada opini selebritas daripada opini warga biasa. Oleh karena itu, selebritas sebaiknya menghindari berbicara di ruang publik mengenai isu kontroversial di luar bidang keahliannya.\nLina: Namun, selebritas adalah anggota penuh masyarakat. Bukan salah mereka jika publik memberi kepercayaan berlebihan pada opini mereka. Jadi, tidak masuk akal jika mereka tidak merasa bebas ikut serta dalam perdebatan isu kontroversial.",
+      "stem": "Hendra dan Lina secara langsung tidak sepakat mengenai ....",
+      "proof": "Langkah 1: Hendra menyimpulkan selebritas sebaiknya menghindari berbicara di ruang publik soal isu kontroversial di luar keahliannya.\nLangkah 2: Lina tidak menyangkal bahwa publik memberi bobot lebih besar pada selebritas, tetapi ia menolak kesimpulan Hendra dengan menyatakan tidak masuk akal jika selebritas tidak bebas ikut berdebat.",
+      "options": [
+        {
+          "text": "apakah selebritas adalah pihak yang bertanggung jawab atas kepercayaan berlebih dari publik.",
+          "isCorrect": false,
+          "reason": "Salah. Hendra tidak pernah menyatakan bahwa selebritas bersalah atas sikap publik; ia hanya melihat dampaknya pada debat."
+        },
+        {
+          "text": "apakah masyarakat memberi bobot lebih besar pada opini selebritas daripada opini warga biasa.",
+          "isCorrect": false,
+          "reason": "Salah. Lina justru mengiyakan adanya kepercayaan berlebih dari publik ('jika publik memberi kepercayaan berlebihan'), bukan membantahnya."
+        },
+        {
+          "text": "apakah pernyataan selebritas tentang isu kontroversial dapat membelokkan arah perdebatan.",
+          "isCorrect": false,
+          "reason": "Salah. Lina tidak pernah membantah bahwa pernyataan selebritas dapat memengaruhi arah debat."
+        },
+        {
+          "text": "apakah masyarakat seharusnya mengabaikan semua pernyataan selebritas mengenai isu kontroversial.",
+          "isCorrect": false,
+          "reason": "Salah. Keduanya tidak memperdebatkan kewajiban masyarakat untuk mengabaikan selebritas."
+        },
+        {
+          "text": "apakah selebritas sebaiknya menghindari berbicara di ruang publik mengenai isu kontroversial di luar bidang keahliannya.",
+          "isCorrect": true,
+          "reason": "Benar. Hendra menyatakan 'ya' (sebaiknya menghindari), sedangkan Lina menyatakan 'tidak' (tidak masuk akal jika mereka tidak bebas ikut berdebat)."
+        }
+      ]
+    },
+    {
+      "id": "SRC-IND-03",
+      "batch": 13,
+      "scheme": "Sumber Terverifikasi (LSAT 2024 LR Q10) — Pelengkap Inferensi Statistik Logis",
+      "premise": "Sebuah studi terbaru menemukan bahwa sebagian besar individu meyakini bahwa waktu tidur mereka lebih sedikit daripada waktu tidur sebagian besar orang lain. Namun, secara matematis jelas tidak mungkin sebagian besar orang tidur lebih sedikit daripada sebagian besar orang lain. Oleh karena itu, ....",
+      "stem": "Pernyataan manakah yang paling logis melengkapi argumen tersebut?",
+      "proof": "Langkah 1: Premis 1: Mayoritas orang (>50%) meyakini proposisi P ('saya tidur lebih sedikit daripada mayoritas orang lain').\nLangkah 2: Premis 2: Tidak mungkin mayoritas orang benar-benar tidur lebih sedikit daripada mayoritas orang lain (paling banyak <50% yang bisa demikian).\nLangkah 3: Kesimpulan yang paling sah dan tidak berlebihan: sebagian orang meyakini secara keliru bahwa mereka tidur lebih sedikit daripada sebagian besar orang lain.",
+      "options": [
+        {
+          "text": "sebagian orang secara keliru meyakini bahwa mereka tidur lebih sedikit daripada sebagian besar orang lain.",
+          "isCorrect": true,
+          "reason": "Benar. Karena mayoritas meyakini hal tersebut padahal tidak mungkin mayoritas benar, pasti ada sebagian orang yang keyakinannya keliru."
+        },
+        {
+          "text": "sebagian orang meyakini hal-hal yang bahkan secara prinsip mustahil terjadi pada individu.",
+          "isCorrect": false,
+          "reason": "Salah. Secara individu, mungkin saja satu orang tidur lebih sedikit dari mayoritas; yang mustahil adalah jika itu benar untuk mayoritas sekaligus."
+        },
+        {
+          "text": "sebagian besar orang meremehkan jumlah jam tidur mereka dibandingkan orang lain.",
+          "isCorrect": false,
+          "reason": "Salah. Klaim 'sebagian besar' terlalu kuat; cukup sebagian kecil saja yang keliru agar mayoritas (>50%) meyakininya."
+        },
+        {
+          "text": "sebagian besar orang merasa waktu tidur mereka kurang dari kebutuhan ideal.",
+          "isCorrect": false,
+          "reason": "Salah. Teks membandingkan tidur dengan orang lain, bukan dengan kebutuhan ideal."
+        },
+        {
+          "text": "sebagian besar orang tidak menyadari berapa jam mereka tidur setiap malam.",
+          "isCorrect": false,
+          "reason": "Salah. Mereka mungkin tahu jam tidur sendiri, tetapi keliru menaksir jam tidur orang lain."
+        }
+      ]
+    },
+    {
+      "id": "SRC-IND-04",
+      "batch": 13,
+      "scheme": "Sumber Terverifikasi (LSAT 2024 LR Q11) — Memperlemah Strategi Kebijakan",
+      "premise": "Roni: Banyak pemerintah mencoba mengatur secara ketat atau melarang teater karena daya kritiknya. Strategi itu jarang berhasil karena masyarakat sangat menyukai teater sebagai hiburan dan para penulis naskah selalu menemukan cara halus untuk mengkritik penguasa yang memperlakukan mereka secara keras. Karena penulis naskah tidak akan mengkritik pemerintah yang mengangkat mereka sebagai pegawai terhormat, strategi yang efektif untuk mengendalikan teater sekaligus memuaskan publik adalah mengangkat para penulis naskah dan aktor menjadi pegawai terhormat pemerintah.",
+      "stem": "Manakah pernyataan berikut yang, jika benar, paling memperlemah argumen Roni?",
+      "proof": "Langkah 1: Strategi Roni menargetkan DUA tujuan sekaligus: (a) mengendalikan kritik teater, dan (b) tetap memuaskan publik.\nLangkah 2: Jika masyarakat pada umumnya tidak menyukai pertunjukan teater yang ditulis atau dimainkan oleh pegawai pemerintah, maka tujuan 'memuaskan publik' gagal total.",
+      "options": [
+        {
+          "text": "Hanya sedikit pemerintah yang bersedia menanggung biaya gaji para penulis naskah dan aktor.",
+          "isCorrect": false,
+          "reason": "Salah. Keengganan membayar biaya tidak membuktikan bahwa strategi tersebut tidak efektif bila dijalankan."
+        },
+        {
+          "text": "Masyarakat pada umumnya tidak menyukai pertunjukan teater yang ditulis atau dimainkan oleh pegawai pemerintah.",
+          "isCorrect": true,
+          "reason": "Benar. Secara langsung menggagalkan salah satu tujuan utama strategi Roni, yaitu tetap memuaskan publik."
+        },
+        {
+          "text": "Bahkan ketika tidak diatur sama sekali, teater jarang menyebabkan jatuhnya suatu pemerintahan.",
+          "isCorrect": false,
+          "reason": "Salah. Argumen membahas pengendalian kritik teater, bukan hanya pencegahan kudeta."
+        },
+        {
+          "text": "Sebagian penulis naskah tetap mengkritik pemerintah meskipun tidak diperlakukan secara keras.",
+          "isCorrect": false,
+          "reason": "Salah. Tidak memperlakukan secara keras berbeda dengan mengangkat mereka sebagai pegawai terhormat."
+        },
+        {
+          "text": "Sebagian besar pementasan teater tidak mengkritik maupun mendukung pemerintah.",
+          "isCorrect": false,
+          "reason": "Salah. Tidak membantah efektivitas strategi Roni terhadap pementasan yang memang kritis."
+        }
+      ]
+    },
+    {
+      "id": "SRC-IND-05",
+      "batch": 13,
+      "scheme": "Sumber Terverifikasi (LSAT 2024 LR Q12) — Inferensi Paling Kuat Didukung Data",
+      "premise": "Banyak pendaki gunung kini membawa telepon seluler untuk meminta bantuan darurat dari daerah terpencil. Banyak pula yang menggunakannya untuk menghubungi petugas satwa liar ketika melihat pemburu liar melanggar hukum, sehingga petugas dapat tiba sebelum pelanggar kabur. Namun, para pemburu liar selalu menghindari daerah yang mereka ketahui sering dikunjungi pendaki.",
+      "stem": "Manakah pernyataan berikut yang paling kuat didukung oleh informasi di atas?",
+      "proof": "Langkah 1: Fakta 1: Banyak pendaki pernah melihat pemburu liar di lapangan (dan melaporkannya lewat ponsel).\nLangkah 2: Fakta 2: Pemburu liar selalu menghindari daerah yang mereka ketahui sering dikunjungi pendaki.\nLangkah 3: Agar kedua fakta itu bisa terjadi bersamaan, sebagian pendaki pasti mendaki di daerah yang tidak diketahui oleh para pemburu liar sebagai daerah yang sering dikunjungi pendaki.",
+      "options": [
+        {
+          "text": "Sebagian besar pendaki mampu membeli telepon seluler.",
+          "isCorrect": false,
+          "reason": "Salah. Kata 'banyak' tidak otomatis berarti 'sebagian besar' (>50%)."
+        },
+        {
+          "text": "Petugas satwa liar biasanya tidak membawa telepon seluler saat bertugas.",
+          "isCorrect": false,
+          "reason": "Salah. Tidak ada informasi apa pun tentang kepemilikan ponsel petugas."
+        },
+        {
+          "text": "Tingkat perburuan liar telah menurun seiring meningkatnya penggunaan telepon seluler.",
+          "isCorrect": false,
+          "reason": "Salah. Data hanya menyebut petugas bisa tiba sebelum pelanggar kabur, tidak ada data tren penurunan total perburuan liar."
+        },
+        {
+          "text": "Sebagian pendaki mendaki di daerah yang tidak diketahui oleh para pemburu liar sebagai daerah yang sering dikunjungi pendaki.",
+          "isCorrect": true,
+          "reason": "Benar. Satu-satunya cara pendaki dapat memergoki pemburu liar padahal pemburu liar menghindari area yang diketahui ramai pendaki."
+        },
+        {
+          "text": "Telepon seluler telah menjadi salah satu alat paling efektif untuk melindungi satwa liar dari pemburu.",
+          "isCorrect": false,
+          "reason": "Salah. Klaim perbandingan 'paling efektif' melampaui informasi teks."
+        }
+      ]
+    },
+    {
+      "id": "SRC-IND-06",
+      "batch": 13,
+      "scheme": "Sumber Terverifikasi (LSAT 2024 LR Q13) — Kritik Definisi via Kasus Hipotetis",
+      "premise": "Seorang psikolog kognitif mendefinisikan kecerdasan sebagai kemampuan memahami cara kerja sesuatu demi mengatasi hambatan. Namun, seandainya kita yakin bahwa suatu makhluk telah memperoleh pemahaman tentang cara kerja sesuatu, kita pasti tetap mengakui bahwa makhluk itu memiliki kecerdasan, meskipun kita yakin pemahaman itu tidak dipicu oleh keinginan mengatasi hambatan tertentu. Maka, definisi psikolog kognitif tersebut tidak memadai.",
+      "stem": "Dalam paragraf tersebut, penulis melakukan tindakan penalaran berupa ....",
+      "proof": "Langkah 1: Psikolog menetapkan syarat definisi: 'demi mengatasi hambatan'.\nLangkah 2: Penulis menyajikan skenario hipotetis ('seandainya suatu makhluk memahami cara kerja sesuatu tanpa motif mengatasi hambatan') yang menurut intuisi umum tetap tergolong cerdas—menunjukkan konsekuensi definisi tersebut berlawanan dengan intuisi yang wajar.",
+      "options": [
+        {
+          "text": "menolak suatu definisi dengan alasan istilah-istilahnya tidak praktis untuk diterapkan.",
+          "isCorrect": false,
+          "reason": "Salah. Penulis tidak mengkritik kepraktisan istilah, melainkan ketepatan cakupannya."
+        },
+        {
+          "text": "menolak suatu definisi karena definisi itu akan mencakup hal-hal yang biasanya tidak termasuk dalam konsep tersebut.",
+          "isCorrect": false,
+          "reason": "Salah. Penulis tidak menunjukkan contoh non-cerdas yang salah masuk, melainkan contoh cerdas yang salah tersingkir."
+        },
+        {
+          "text": "menentang definisi yang diusulkan karena pendukungnya keliru mengandalkan otoritas.",
+          "isCorrect": false,
+          "reason": "Salah. Tidak ada kritik terhadap argumen otoritas dalam paragraf."
+        },
+        {
+          "text": "berargumen bahwa definisi yang diusulkan tidak mempersempit makna konsep secara cukup ketat.",
+          "isCorrect": false,
+          "reason": "Salah. Justru sebaliknya—definisi itu dikritik karena terlalu sempit (menyingkirkan makhluk yang seharusnya dianggap cerdas)."
+        },
+        {
+          "text": "menggunakan penerapan hipotetis suatu definisi untuk menunjukkan bahwa definisi tersebut menghasilkan konsekuensi yang berlawanan dengan intuisi yang dapat diterima.",
+          "isCorrect": true,
+          "reason": "Benar. Penulis memakai kasus hipotetis makhluk berpemahaman tanpa motif hambatan untuk menunjukkan definisi itu terlalu sempit secara counterintuitive."
+        }
+      ]
+    },
+    {
+      "id": "SRC-IND-07",
+      "batch": 13,
+      "scheme": "Sumber Terverifikasi (LSAT 2024 LR Q14) — Prinsip Pembenar Kebijakan",
+      "premise": "Aktivis lingkungan: Adopsi tanaman rekayasa genetika dalam pertanian berlangsung terlalu cepat dan pengawasannya longgar sehingga menimbulkan risiko signifikan merusak ekosistem yang rentan. Salah satu tanaman semacam itu bahkan sudah ditanam secara luas ketika sebuah studi menemukan bahwa tanaman itu dapat mengancam kupu-kupu raja. Oleh karena itu, sebelum tanaman rekayasa genetika baru mana pun diproduksi untuk pertanian, uji keamanan yang ketat wajib diberlakukan.",
+      "stem": "Prinsip manakah berikut ini yang, jika sah, paling kuat membenarkan penalaran aktivis lingkungan tersebut?",
+      "proof": "Langkah 1: Premis: tanaman rekayasa genetika berpotensi menimbulkan risiko bagi ekosistem/lingkungan.\nLangkah 2: Kesimpulan: sebelum diproduksi, uji keamanan ketat wajib dilakukan.\nLangkah 3: Prinsip penghubung yang tepat: tidak boleh ada tanaman yang berpotensi menimbulkan risiko lingkungan yang diizinkan masuk produksi pertanian kecuali keamanannya telah diuji secara menyeluruh.",
+      "options": [
+        {
+          "text": "Tanaman rekayasa genetika tidak boleh diproduksi jika uji ketat telah membuktikan bahwa tanaman itu berisiko.",
+          "isCorrect": false,
+          "reason": "Salah. Ini mengatur tindakan SETELAH uji membuktikan risiko, bukan mewajibkan uji SEBELUM produksi."
+        },
+        {
+          "text": "Tidak ada tanaman yang berpotensi menimbulkan risiko bagi lingkungan yang boleh diizinkan masuk produksi pertanian kecuali keamanannya telah diuji secara menyeluruh.",
+          "isCorrect": true,
+          "reason": "Benar. Secara langsung menjembatani fakta adanya potensi risiko lingkungan dengan kewajiban uji keamanan menyeluruh sebelum produksi."
+        },
+        {
+          "text": "Jika suatu tanaman tidak berpotensi menimbulkan risiko lingkungan, tanaman itu boleh diproduksi tanpa uji keamanan.",
+          "isCorrect": false,
+          "reason": "Salah. Prinsip ini hanya membebaskan tanaman tanpa risiko, tidak mewajibkan pengujian bagi tanaman berisiko."
+        },
+        {
+          "text": "Jika studi ketat tidak menemukan bukti risiko pada suatu tanaman, tidak diperlukan uji keamanan lanjutan.",
+          "isCorrect": false,
+          "reason": "Salah. Tidak membenarkan kewajiban melakukan uji keamanan sejak awal."
+        },
+        {
+          "text": "Jika uji ketat atas tanaman yang sudah diproduksi menemukan risiko lingkungan, produksinya harus dihentikan.",
+          "isCorrect": false,
+          "reason": "Salah. Ini mengatur penghentian setelah terlanjur diproduksi, bukan pencegahan sebelum produksi."
+        }
+      ]
+    },
+    {
+      "id": "SRC-IND-08",
+      "batch": 13,
+      "scheme": "Sumber Terverifikasi (LSAT 2024 LR Q15) — Cacat Menolak Klaim Karena Alasan Lawan Lemah",
+      "premise": "Anggota senat dosen: Rektor berpandangan bahwa beberapa program studi harus dihapus karena tidak memenuhi permintaan mahasiswa. Menurut rektor, universitas adalah bisnis dan mahasiswa adalah konsumen, sehingga universitas wajib memenuhi permintaan konsumen. Namun, pendidikan mahasiswa tidak sama dengan penyediaan barang konsumsi. Oleh karena itu, rektor keliru dalam menyatakan bahwa program studi harus disesuaikan dengan permintaan mahasiswa.",
+      "stem": "Argumen anggota senat dosen tersebut paling rentan dikritik karena ....",
+      "proof": "Langkah 1: Rektor punya kesimpulan (prodi harus sesuai permintaan mahasiswa) berdasarkan satu alasan (analogi universitas = bisnis).\nLangkah 2: Dosen meruntuhkan analogi itu, lalu langsung menyimpulkan bahwa kesimpulan rektor PASTI keliru.\nLangkah 3: Ini cacat logika klasik (fallacy fallacy): rusaknya satu alasan pendukung tidak otomatis membuktikan kesimpulannya salah—bisa saja ada alasan lain yang sah.",
+      "options": [
+        {
+          "text": "memperlakukan dua hal yang sekadar analog seolah-olah identik.",
+          "isCorrect": false,
+          "reason": "Salah. Itu justru tuduhan dosen terhadap rektor, bukan kesalahan penalaran dosen sendiri."
+        },
+        {
+          "text": "mendukung suatu pandangan tanpa menunjukkan kegagalan argumen yang menentangnya.",
+          "isCorrect": false,
+          "reason": "Salah. Dosen justru berusaha menunjukkan kegagalan analogi rektor."
+        },
+        {
+          "text": "menyerang karakter moral rektor secara tidak patut.",
+          "isCorrect": false,
+          "reason": "Salah. Dosen mengkritik analogi rektor, bukan karakter moral pribadinya."
+        },
+        {
+          "text": "menolak suatu pandangan hanya berdasarkan kenyataan bahwa seseorang memberikan alasan yang tidak memadai untuk mendukung pandangan tersebut.",
+          "isCorrect": true,
+          "reason": "Benar. Membantah analogi bisnis tidak otomatis membuktikan klaim penyesuaian prodi salah, sebab mungkin ada alasan akademis lain."
+        },
+        {
+          "text": "mengandalkan opini mayoritas untuk membenarkan kesimpulannya.",
+          "isCorrect": false,
+          "reason": "Salah. Tidak ada rujukan pada opini mayoritas dalam paragraf."
+        }
+      ]
+    },
+    {
+      "id": "SRC-IND-09",
+      "batch": 13,
+      "scheme": "Sumber Terverifikasi (LSAT 2024 LR Q16) — Memperkuat Hipotesis Budaya vs. Genetika",
+      "premise": "Sebuah penelitian mengamati perilaku spesifik lima kelompok simpanse Afrika Timur dari satu subspesies dan dua kelompok simpanse Afrika Barat dari subspesies lain, seperti cara merawat bulu dan mencari makan. Hasilnya, salah satu kelompok Afrika Timur memiliki perilaku yang lebih mirip dengan kelompok Afrika Barat dibandingkan dengan sesama kelompok Afrika Timur. Oleh karena itu, perilaku-perilaku tersebut kemungkinan besar ditentukan oleh faktor budaya, bukan genetika.",
+      "stem": "Manakah pernyataan berikut yang, jika benar, paling kuat mendukung argumen tersebut?",
+      "proof": "Langkah 1: Argumen menyimpulkan bahwa kemiripan perilaku lintas subspesies disebabkan oleh faktor budaya (pembelajaran sosial), bukan genetika.\nLangkah 2: Bukti bahwa simpanse memang kadang meniru perilaku simpanse lain terlepas dari kedekatan genetiknya menyediakan mekanisme nyata terjadinya transmisi budaya tersebut.",
+      "options": [
+        {
+          "text": "Kelima kelompok simpanse Afrika Timur hidup lebih berdekatan satu sama lain dibandingkan kedua kelompok Afrika Barat.",
+          "isCorrect": false,
+          "reason": "Salah. Jarak geografis tidak menjelaskan mengapa satu kelompok Timur justru mirip kelompok Barat secara budaya."
+        },
+        {
+          "text": "Simpanse pendatang baru di suatu kelompok terkadang membawa perilaku baru sekaligus ciri genetik baru.",
+          "isCorrect": false,
+          "reason": "Salah. Jika perilaku baru datang bersama ciri genetik baru, ini justru mengaburkan pemisahan antara budaya dan genetika."
+        },
+        {
+          "text": "Simpanse terkadang meniru perilaku simpanse lain, terlepas dari apakah mereka memiliki kedekatan genetik atau tidak.",
+          "isCorrect": true,
+          "reason": "Benar. Menunjukkan mekanisme pembelajaran sosial/budaya yang mampu menghasilkan kemiripan perilaku meski berbeda subspesies genetik."
+        },
+        {
+          "text": "Perbedaan perilaku di antara kelompok simpanse yang diteliti cukup jelas untuk membedakan tiap kelompok.",
+          "isCorrect": false,
+          "reason": "Salah. Hanya mengulang adanya perbedaan, tidak membuktikan bahwa penyebabnya budaya alih-alih genetika."
+        },
+        {
+          "text": "Kelompok-kelompok simpanse yang diteliti menghadapi tantangan lingkungan yang berbeda karena perbedaan lokasi geografis.",
+          "isCorrect": false,
+          "reason": "Salah. Ini justru membuka penjelasan alternatif berupa adaptasi lingkungan, bukan budaya."
+        }
+      ]
+    },
+    {
+      "id": "SRC-IND-10",
+      "batch": 13,
+      "scheme": "Sumber Terverifikasi (LSAT 2025 LR Q1) — Prinsip Pembenar Evaluasi Karya",
+      "premise": "Kritikus sastra: Meskipun pesan politik dalam cerita pendek ini cukup menarik untuk dijadikan dasar sebuah esai atau cerita pendek lain, pesan tersebut seharusnya tidak dimasukkan ke dalam cerita ini. Fokus utama cerita ini adalah humor, dan pesan politik tersebut mengganggu efek humornya.",
+      "stem": "Prinsip manakah berikut ini yang, jika sah, paling kuat mendukung penalaran kritikus sastra tersebut?",
+      "proof": "Langkah 1: Premis 1: Fokus utama cerita pendek adalah humor. Premis 2: Pesan politik mengganggu efek humor.\nLangkah 2: Kesimpulan: Pesan politik seharusnya tidak dimasukkan ke cerita ini.\nLangkah 3: Prinsip paling tepat yang mengikat premis ke kesimpulan: tidak boleh ada unsur dalam sebuah cerita pendek yang mengganggu fokus utama cerita tersebut.",
+      "options": [
+        {
+          "text": "Pesan politik perlu dikembangkan secara berbeda di dalam esai dibandingkan di dalam cerita pendek.",
+          "isCorrect": false,
+          "reason": "Salah. Tidak menjelaskan mengapa pesan politik harus dibuang dari cerita pendek humor ini."
+        },
+        {
+          "text": "Pesan politik dalam cerita pendek tidak relevan terhadap nilai artistik cerita.",
+          "isCorrect": false,
+          "reason": "Salah. Jika tidak relevan, seharusnya tidak mengganggu efek humor cerita."
+        },
+        {
+          "text": "Penulis tidak boleh mengambil risiko menjauhkan pembaca yang berbeda pandangan politik.",
+          "isCorrect": false,
+          "reason": "Salah. Kritikus tidak membahas penolakan pembaca karena perbedaan pandangan politik."
+        },
+        {
+          "text": "Tidak boleh ada satu pun unsur dalam sebuah cerita pendek yang mengganggu fokus utama cerita tersebut.",
+          "isCorrect": true,
+          "reason": "Benar. Menghubungkan langsung fakta 'mengganggu fokus utama' dengan kesimpulan 'seharusnya tidak dimasukkan'."
+        },
+        {
+          "text": "Penulis tidak boleh menyampaikan pesan politik di dalam cerita pendek mana pun.",
+          "isCorrect": false,
+          "reason": "Salah. Terlalu ekstrem dan bertentangan dengan kritikus yang mengakui pesan politik boleh dijadikan cerita pendek lain."
+        }
+      ]
+    },
+    {
+      "id": "SRC-IND-11",
+      "batch": 13,
+      "scheme": "Sumber Terverifikasi (LSAT 2025 LR Q2) — Asumsi Tersirat Keputusan Bisnis",
+      "premise": "Reporter hiburan: Tidak seperti kebanyakan film besar, perilisan film 'Petualangan II' tidak didahului oleh penayangan awal gratis bagi penonton terbatas untuk promosi. Karena survei menunjukkan 96 persen penonton sudah mengetahui film ini dan sekitar 60 persen menyatakan minat pasti untuk menonton, pihak distributor pasti memutuskan untuk tidak melakukan tindakan apa pun yang dapat menurunkan minat terhadap film tersebut.",
+      "stem": "Penjelasan reporter hiburan tentang tidak adanya penayangan awal gratis tersebut bergantung pada asumsi bahwa pihak distributor meyakini ....",
+      "proof": "Langkah 1: Fakta: Tidak ada penayangan awal gratis. Penjelasan reporter: Distributor tidak mau melakukan hal yang bisa menurunkan minat menonton.\nLangkah 2: Agar penjelasan itu nyambung dengan tidak adanya penayangan awal gratis, distributor harus mengira bahwa penayangan awal gratis berpotensi meredam/menurunkan antusiasme calon penonton.",
+      "options": [
+        {
+          "text": "film tersebut kemungkinan besar akan ditonton sekitar 60 persen publik bila tanpa penayangan awal.",
+          "isCorrect": false,
+          "reason": "Salah. Tidak menjelaskan mengapa penayangan awal gratis dianggap berisiko menurunkan minat."
+        },
+        {
+          "text": "penayangan awal gratis memakan biaya sangat besar yang lebih efektif dialihkan ke iklan.",
+          "isCorrect": false,
+          "reason": "Salah. Reporter tidak menjelaskan keputusan distributor berdasarkan efisiensi biaya, melainkan risiko penurunan minat."
+        },
+        {
+          "text": "penayangan awal gratis film tersebut berpotensi meredam antusiasme penonton yang sebelumnya berminat menonton.",
+          "isCorrect": true,
+          "reason": "Benar. Menjembatani alasan 'tidak mau menurunkan minat' dengan keputusan meniadakan penayangan awal gratis."
+        },
+        {
+          "text": "jika 96 persen publik mengetahui perilisan film, 96 persen publik kemungkinan akan menontonnya.",
+          "isCorrect": false,
+          "reason": "Salah. Teks jelas membedakan 96% kesadaran dengan 60% minat pasti."
+        },
+        {
+          "text": "penonton terbatas yang biasa diundang ke penayangan awal kemungkinan besar tidak menyukai genre film aksi.",
+          "isCorrect": false,
+          "reason": "Salah. Terlalu sempit dan spesifik soal genre; yang dibutuhkan adalah keyakinan bahwa penayangan awal bisa menurunkan minat publik luas."
+        }
+      ]
+    },
+    {
+      "id": "SRC-IND-12",
+      "batch": 13,
+      "scheme": "Sumber Terverifikasi (UTBK-SNBT 2025 B-15) — Memperkuat Keputusan Trade-off",
+      "premise": "Bapak A sedang mempertimbangkan membeli kursi tamu merek X yang nyaman, tetapi tidak dapat menahan beban berlebihan. Ia juga mempertimbangkan membeli kursi tamu merek Y yang kurang nyaman, tetapi kuat menahan beban berlebihan. Ia akhirnya memutuskan membeli kursi tamu merek Y untuk menghindari kerusakan ketika diduduki.",
+      "stem": "Manakah pernyataan berikut yang paling memperkuat keputusan Bapak A?",
+      "proof": "Langkah 1: Bapak A mengorbankan kenyamanan demi daya tahan terhadap beban berlebihan.\nLangkah 2: Keputusan ini paling kuat didukung apabila kebutuhan nyata Bapak A memang menuntut kursi mampu menahan beban berat sekaligus (diduduki beberapa orang sekaligus).",
+      "options": [
+        {
+          "text": "Kursi tamu merek Y kurang laris di pasaran karena dinilai kurang nyaman dipakai.",
+          "isCorrect": false,
+          "reason": "Salah. Fakta ini justru menyoroti kelemahan merek Y, bukan memperkuat keputusan Bapak A."
+        },
+        {
+          "text": "Bapak A menginginkan kursinya dapat diduduki beberapa orang sekaligus.",
+          "isCorrect": true,
+          "reason": "Benar. Memberi alasan kebutuhan nyata mengapa kekuatan menahan beban berlebih jauh lebih krusial daripada sekadar kenyamanan."
+        },
+        {
+          "text": "Tidak banyak toko yang menjual kursi tamu merek X dalam jumlah besar.",
+          "isCorrect": false,
+          "reason": "Salah. Bapak A hanya membeli untuk keperluan tamu pribadi, bukan dalam jumlah besar."
+        },
+        {
+          "text": "Bapak A menyiapkan anggaran yang cukup besar untuk membeli kursi tamu.",
+          "isCorrect": false,
+          "reason": "Salah. Besarnya anggaran tidak mendukung keunggulan spesifik merek Y dibanding merek X."
+        },
+        {
+          "text": "Kursi tamu merek X sering dipakai untuk mendukung berbagai keperluan rumah tangga.",
+          "isCorrect": false,
+          "reason": "Salah. Ini justru menonjolkan kelebihan merek X, bukan memperkuat pilihan merek Y."
+        }
+      ]
+    }
+  ]
+}

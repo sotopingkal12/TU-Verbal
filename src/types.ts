@@ -46,12 +46,14 @@ export interface QuizOption {
   reason: string;
 }
 
-export type QuizSubtestId = 'all' | 'deduktif' | 'analitis';
+export type QuizSubtestKey = 'deduktif' | 'induktif' | 'analitis';
+
+export type QuizSubtestId = 'all' | QuizSubtestKey;
 
 export interface QuizQuestion {
   id: string;
   batch: number;
-  subtest?: 'deduktif' | 'analitis';
+  subtest?: QuizSubtestKey;
   scheme: string;
   premise: string;
   stem: string;
@@ -70,7 +72,7 @@ export type CatPresetId = 'sprint15' | 'standard35' | 'marathon80' | 'custom';
 
 export interface QuizConfig {
   subtest?: QuizSubtestId;
-  batch: string; // 'all' | '1'..'6' | '11' | '12' | '14' | '15' | '16' | '17'
+  batch: string; // 'all' | '1'..'9' | 'induktif:10|13..17' | 'analitis:11|12|14..17'
   count: number;
   mode: QuizMode;
   shuffleQuestions: boolean;

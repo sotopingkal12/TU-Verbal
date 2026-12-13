@@ -1,0 +1,287 @@
+{
+  "source_batch": "bank_soal_kloning_terverifikasi_batch_15_15soal",
+  "subtest": "Penalaran Induktif",
+  "total": 8,
+  "questions": [
+    {
+      "id": "IND-25",
+      "batch": 15,
+      "scheme": "Kloning Sepola (SRC-IND-01) — Metode Penalaran (Analogi Pembantahan)",
+      "premise": "Sebagian pengamat menilai rencana penggunaan gedung sekolah negeri pada sore hari untuk kelas keterampilan warga sebagai kebijakan yang belum pernah terjadi sebelumnya. Mereka beranggapan fasilitas pendidikan tidak pantas dipakai untuk kegiatan warga umum. Namun, saat ini aula dan lapangan sekolah negeri sudah rutin disewakan pada akhir pekan untuk kegiatan olahraga dan acara warga. Jadi, pemanfaatan gedung sekolah untuk kelas warga pada sore hari bukanlah terobosan radikal yang memutus tradisi.",
+      "stem": "Argumen di atas disusun dengan cara ....",
+      "proof": "Langkah 1: Tuduhan lawan menyebut penggunaan gedung sekolah untuk warga sebagai 'belum pernah terjadi sebelumnya / radikal'.\nLangkah 2: Penulis membantah sifat 'radikal' tersebut dengan membandingkannya pada praktik serupa yang sudah berjalan (aula & lapangan sekolah sudah rutin dipakai warga di akhir pekan).",
+      "options": [
+        {
+          "text": "mendukung larangan pemakaian fasilitas sekolah dengan membedakan kelas sore dan akhir pekan.",
+          "isCorrect": false,
+          "reason": "Salah. Penulis justru membela kebijakan tersebut, bukan mendukung larangannya."
+        },
+        {
+          "text": "berargumen bahwa manfaat ekonomi kebijakan lebih besar daripada biaya perawatannya.",
+          "isCorrect": false,
+          "reason": "Salah. Penulis tidak membahas biaya perawatan maupun manfaat ekonomi."
+        },
+        {
+          "text": "membantah tuduhan kerusakan fasilitas dengan membuktikan bahwa warga selalu menjaga kebersihan.",
+          "isCorrect": false,
+          "reason": "Salah. Penulis tidak membahas soal kebersihan atau kerusakan fasilitas."
+        },
+        {
+          "text": "menolak keberatan etis dengan membuktikan bahwa kegiatan olahraga warga pasti bermoral.",
+          "isCorrect": false,
+          "reason": "Salah. Kesimpulan penulis berfokus pada penolakan klaim 'terobosan radikal', bukan pembuktian moral."
+        },
+        {
+          "text": "membantah klaim bahwa suatu kebijakan bersifat radikal dengan menunjukkan kemiripannya dengan praktik yang sudah berjalan.",
+          "isCorrect": true,
+          "reason": "Benar. Penulis memakai analogi pemakaian aula/lapangan sekolah oleh warga untuk menolak klaim bahwa kebijakan baru ini radikal."
+        }
+      ]
+    },
+    {
+      "id": "IND-26",
+      "batch": 15,
+      "scheme": "Kloning Sepola (SRC-IND-02) — Titik Ketidaksepakatan Dua Pihak",
+      "premise": "Budi: Rekomendasi produk oleh dokter di media sosial dapat menyesatkan pasien karena masyarakat cenderung menganggap setiap ucapan dokter sebagai saran medis resmi. Oleh karena itu, dokter sebaiknya tidak mempromosikan produk komersial di media sosial.\nSinta: Namun, dokter juga memiliki hak sebagai warga untuk bekerja sama dengan merek kesehatan. Bukan salah dokter jika pengikutnya tidak membedakan iklan dan konsultasi medis. Jadi, tidak adil jika dokter dilarang mempromosikan produk di media sosial.",
+      "stem": "Budi dan Sinta secara langsung tidak sepakat mengenai ....",
+      "proof": "Langkah 1: Budi berpendapat dokter sebaiknya tidak mempromosikan produk komersial di media sosial.\nLangkah 2: Sinta tidak membantah bahwa masyarakat bisa salah mengira iklan sebagai saran medis, tetapi ia menolak kesimpulan Budi tentang pelarangan/penghindaran promosi tersebut.",
+      "options": [
+        {
+          "text": "apakah dokter sebaiknya menghindari promosi produk komersial di media sosial.",
+          "isCorrect": true,
+          "reason": "Benar. Budi menyatakan dokter sebaiknya tidak melakukannya, sedangkan Sinta menilai pelarangan tersebut tidak adil."
+        },
+        {
+          "text": "apakah semua produk kesehatan yang dipromosikan di media sosial berbahaya.",
+          "isCorrect": false,
+          "reason": "Salah. Keduanya tidak membahas bahaya fisik produknya."
+        },
+        {
+          "text": "apakah dokter sengaja menipu pengikutnya agar membeli produk.",
+          "isCorrect": false,
+          "reason": "Salah. Budi tidak menuduh niat menipu, melainkan risiko kesalahpahaman publik."
+        },
+        {
+          "text": "apakah masyarakat cenderung menganggap ucapan dokter sebagai saran medis resmi.",
+          "isCorrect": false,
+          "reason": "Salah. Sinta mengakui adanya potensi salah paham pengikut ('jika pengikutnya tidak membedakan iklan dan konsultasi medis')."
+        },
+        {
+          "text": "apakah dokter memiliki hak yang sama dengan warga negara biasa.",
+          "isCorrect": false,
+          "reason": "Salah. Budi tidak membantah hak dokter sebagai warga, ia hanya menekankan dampak pada pasien."
+        }
+      ]
+    },
+    {
+      "id": "IND-27",
+      "batch": 15,
+      "scheme": "Kloning Sepola (SRC-IND-03) — Pelengkap Inferensi Statistik Logis",
+      "premise": "Sebuah survei terhadap pegawai kantoran menunjukkan bahwa sebagian besar responden menilai kemampuan mengetik mereka lebih cepat daripada kemampuan mengetik sebagian besar rekan sekantornya. Namun, secara matematis tidak mungkin mayoritas pegawai lebih cepat daripada mayoritas rekan sekantornya. Oleh karena itu, ....",
+      "stem": "Pernyataan manakah yang paling logis melengkapi argumen tersebut?",
+      "proof": "Langkah 1: Mayoritas pegawai (>50%) meyakini diri mereka lebih cepat dari mayoritas rekannya.\nLangkah 2: Tidak mungkin >50% pegawai benar-benar berada di atas median kecepatan kantor.\nLangkah 3: Kesimpulan paling presisi: sebagian pegawai secara keliru menilai bahwa kemampuan mengetik mereka lebih cepat daripada sebagian besar rekan sekantornya.",
+      "options": [
+        {
+          "text": "sebagian besar pegawai mengetik jauh lebih lambat daripada standar minimal kantor.",
+          "isCorrect": false,
+          "reason": "Salah. Tidak ada data tentang standar minimal kantor."
+        },
+        {
+          "text": "sebagian besar pegawai merasa beban kerja pengetikan mereka lebih berat daripada rekan lain.",
+          "isCorrect": false,
+          "reason": "Salah. Survei menanyakan kecepatan mengetik, bukan berat beban kerja."
+        },
+        {
+          "text": "sebagian pegawai secara keliru menilai bahwa kemampuan mengetik mereka lebih cepat daripada sebagian besar rekan sekantornya.",
+          "isCorrect": true,
+          "reason": "Benar. Karena lebih dari separuh pegawai meyakini hal yang mustahil benar bagi lebih dari separuh kelompok, pasti ada sebagian yang penilaiannya keliru."
+        },
+        {
+          "text": "sebagian pegawai meyakini hal yang secara prinsip mustahil dicapai oleh siapa pun.",
+          "isCorrect": false,
+          "reason": "Salah. Secara individu, satu pegawai sangat mungkin lebih cepat dari mayoritas; yang mustahil adalah jika mayoritas sekaligus demikian."
+        },
+        {
+          "text": "sebagian besar pegawai tidak mengetahui kecepatan mengetik mereka sendiri sama sekali.",
+          "isCorrect": false,
+          "reason": "Salah. Mereka bisa saja tahu kecepatan sendiri, tetapi keliru menaksir kecepatan rekan lainnya."
+        }
+      ]
+    },
+    {
+      "id": "IND-28",
+      "batch": 15,
+      "scheme": "Kloning Sepola (SRC-IND-05) — Inferensi Paling Kuat Didukung Data",
+      "premise": "Banyak petugas patroli kehutanan kini memasang kamera pengawas tersembunyi untuk merekam aktivitas penebangan liar di area terlarang. Kamera tersebut sering berhasil merekam wajah pelaku saat menebang kayu. Namun, para penebang liar selalu menghindari zona yang mereka ketahui diawasi oleh petugas patroli.",
+      "stem": "Manakah pernyataan berikut yang paling kuat didukung oleh informasi di atas?",
+      "proof": "Langkah 1: Fakta 1: Kamera petugas sering merekam penebang liar beraksi.\nLangkah 2: Fakta 2: Penebang liar selalu menghindari zona yang mereka ketahui diawasi petugas.\nLangkah 3: Agar terekam, sebagian penebang liar pasti beroperasi di zona yang tidak mereka ketahui sedang diawasi petugas.",
+      "options": [
+        {
+          "text": "Kamera pengawas tersembunyi merupakan alat paling efektif untuk menghentikan penebangan liar.",
+          "isCorrect": false,
+          "reason": "Salah. Klaim perbandingan 'paling efektif' melampaui fakta yang tersedia."
+        },
+        {
+          "text": "Sebagian besar anggaran patroli kehutanan digunakan untuk membeli kamera pengawas.",
+          "isCorrect": false,
+          "reason": "Salah. Tidak ada informasi mengenai porsi anggaran kehutanan."
+        },
+        {
+          "text": "Penebang liar selalu menebang kayu pada malam hari agar tidak terlihat petugas.",
+          "isCorrect": false,
+          "reason": "Salah. Tidak ada informasi tentang waktu penebangan."
+        },
+        {
+          "text": "Sebagian penebang liar beroperasi di zona yang tidak mereka ketahui sedang diawasi oleh petugas patroli.",
+          "isCorrect": true,
+          "reason": "Benar. Satu-satunya kondisi agar penebang liar terekam kamera petugas meski mereka selalu menghindari zona yang mereka ketahui diawasi."
+        },
+        {
+          "text": "Angka penebangan liar telah turun drastis sejak kamera pengawas dipasang.",
+          "isCorrect": false,
+          "reason": "Salah. Teks hanya menyebut kamera sering merekam pelaku, bukan data penurunan total penebangan liar."
+        }
+      ]
+    },
+    {
+      "id": "IND-29",
+      "batch": 15,
+      "scheme": "Kloning Sepola (SRC-IND-08) — Cacat Fallacy Fallacy",
+      "premise": "Kepala divisi: Manajer keuangan mengusulkan pemangkasan anggaran perjalanan dinas dengan alasan bahwa anggaran perusahaan seperti anggaran rumah tangga yang harus segera dihemat saat pendapatan turun. Padahal, keuangan perusahaan berskala besar tidak sama dengan keuangan rumah tangga. Oleh karena itu, manajer keuangan keliru dalam mengusulkan pemangkasan anggaran perjalanan dinas.",
+      "stem": "Argumen kepala divisi tersebut paling rentan dikritik karena ....",
+      "proof": "Langkah 1: Manajer keuangan mengajukan usulan (pangkas perjalanan dinas) memakai analogi rumah tangga.\nLangkah 2: Kepala divisi membantah analoginya, lalu langsung menyimpulkan usulannya pasti keliru—mengabaikan kemungkinan bahwa usulan pemangkasan itu tetap tepat atas dasar alasan bisnis lain.",
+      "options": [
+        {
+          "text": "mendukung kebijakan perusahaan tanpa membuktikan bahwa kondisi pendapatan sedang menurun.",
+          "isCorrect": false,
+          "reason": "Salah. Kepala divisi justru menolak usulan manajer keuangan."
+        },
+        {
+          "text": "menolak suatu usulan semata-mata karena pihak pengusul memberikan alasan analogi yang lemah untuk mendukung usulan tersebut.",
+          "isCorrect": true,
+          "reason": "Benar. Meruntuhkan satu alasan pendukung (analogi rumah tangga) tidak otomatis membuktikan usulan pemangkasan anggarannya salah."
+        },
+        {
+          "text": "mengandalkan suara terbanyak pegawai untuk menolak usulan manajer keuangan.",
+          "isCorrect": false,
+          "reason": "Salah. Tidak ada rujukan pada suara terbanyak pegawai."
+        },
+        {
+          "text": "menyerang integritas pribadi manajer keuangan.",
+          "isCorrect": false,
+          "reason": "Salah. Kritik ditujukan pada analogi manajer, bukan integritas pribadinya."
+        },
+        {
+          "text": "memperlakukan dua hal yang berbeda seolah-olah persis sama.",
+          "isCorrect": false,
+          "reason": "Salah. Kepala divisi justru membedakan perusahaan dengan rumah tangga, bukan menyamakannya."
+        }
+      ]
+    },
+    {
+      "id": "IND-30",
+      "batch": 15,
+      "scheme": "Kloning Sepola (SRC-IND-13) — Cacat Penalaran Sirkular (Circular Reasoning)",
+      "premise": "Pengelola kursus berkata: 'Meskipun biaya kursus kami paling tinggi di kota ini, kualitas pengajaran kami juga yang paling unggul. Coba saja perhatikan lembaga kursus lain yang biayanya lebih murah. Seandainya pengajaran mereka sama baiknya atau lebih baik daripada kami, biayanya pasti sama mahal atau lebih mahal lagi.'",
+      "stem": "Penalaran pengelola kursus tersebut cacat karena ....",
+      "proof": "Langkah 1: Kesimpulan yang ingin dibuktikan: 'biaya paling tinggi = kualitas paling unggul'.\nLangkah 2: Premis pembenarnya mengasumsikan 'jika sama baiknya, biayanya pasti sama mahal'—yang artinya sudah mengandaikan kebenaran kesimpulannya sendiri.",
+      "options": [
+        {
+          "text": "menggunakan dua data biaya kursus yang saling bertentangan.",
+          "isCorrect": false,
+          "reason": "Salah. Tidak ada data angka biaya yang bertentangan."
+        },
+        {
+          "text": "gagal membedakan antara jumlah siswa dan kualitas pengajaran di kelas.",
+          "isCorrect": false,
+          "reason": "Salah. Argumen sama sekali tidak menyinggung jumlah siswa."
+        },
+        {
+          "text": "menggunakan premis yang diam-diam sudah mengandaikan kebenaran kesimpulannya sendiri.",
+          "isCorrect": true,
+          "reason": "Benar. Ini penalaran melingkar (circular reasoning): membuktikan 'termahal = terbaik' dengan mengasumsikan 'yang terbaik pasti termahal'."
+        },
+        {
+          "text": "menyimpulkan sifat lembaga secara umum hanya dari satu kelas percontohan.",
+          "isCorrect": false,
+          "reason": "Salah. Tidak ada sampel satu kelas percontohan dalam teks."
+        },
+        {
+          "text": "mengira bahwa kualitas pengajaran disebabkan oleh besarnya gaji pengajar.",
+          "isCorrect": false,
+          "reason": "Salah. Tidak ada pembahasan mengenai gaji pengajar."
+        }
+      ]
+    },
+    {
+      "id": "IND-31",
+      "batch": 15,
+      "scheme": "Kloning Sepola (SRC-IND-16) — Cacat Tu Quoque",
+      "premise": "Direktur pabrik tekstil: Kelompok aktivis mendesak kami mengganti sistem filtrasi cerobong karena asap pabrik diduga memicu polusi udara dan industri wajib mengurangi emisi. Namun, dugaan itu belum terbukti. Lagi pula, seandainya pun terbukti, desakan aktivis itu tetap tidak perlu digubris karena para aktivis itu sendiri datang ke lokasi aksi menggunakan mobil berbahan bakar bensin yang juga mengeluarkan emisi.",
+      "stem": "Argumen direktur pabrik tekstil tersebut paling rentan dikritik karena ....",
+      "proof": "Langkah 1: Direktur menolak desakan pengurangan emisi hanya dengan menuding perilaku para aktivis yang memakai mobil bensin (tu quoque).\nLangkah 2: Konsistensi pribadi pengkritik tidak mengubah benar-tidaknya argumen tentang emisi cerobong pabrik.",
+      "options": [
+        {
+          "text": "menolak sebuah argumen hanya karena pihak yang menyampaikannya tidak mempraktikkan prinsip yang mereka suarakan.",
+          "isCorrect": true,
+          "reason": "Benar. Ini adalah cacat tu quoque: menolak argumen semata-mata karena pengucapnya dinilai tidak konsisten dalam kehidupan pribadi."
+        },
+        {
+          "text": "menolak argumen aktivis karena mereka bekerja untuk perusahaan pesaing.",
+          "isCorrect": false,
+          "reason": "Salah. Tidak ada tuduhan bahwa aktivis dibayar oleh pesaing."
+        },
+        {
+          "text": "mencampuradukkan antara polusi udara dan polusi air limbah tekstil.",
+          "isCorrect": false,
+          "reason": "Salah. Teks hanya membahas polusi udara dan emisi."
+        },
+        {
+          "text": "mengira syarat perlu dari pengurangan emisi sebagai syarat cukupnya.",
+          "isCorrect": false,
+          "reason": "Salah. Tidak ada kekeliruan logika syarat perlu vs. syarat cukup."
+        },
+        {
+          "text": "menganggap bahwa penggunaan mobil bensin lebih berbahaya daripada cerobong pabrik.",
+          "isCorrect": false,
+          "reason": "Salah. Direktur tidak membandingkan tingkat bahaya keduanya, ia hanya menuding ketidakkonsistenan aktivis."
+        }
+      ]
+    },
+    {
+      "id": "IND-32",
+      "batch": 15,
+      "scheme": "Kloning Sepola (SRC-IND-19) — Penjelasan Paradoks Data (IBE)",
+      "premise": "Bulan lalu sebuah penerbit mencetak buku panduan belajar dengan kesalahan tata letak yang membuat teks pada halaman genap tercetak sedikit miring. Akibatnya, sejumlah pembeli awal menulis ulasan mengeluhkan cacat cetak tersebut. Namun, buku panduan itu justru terjual jauh lebih laris dibandingkan edisi sebelumnya yang tercetak rapi.",
+      "stem": "Manakah pernyataan berikut yang, jika benar, paling membantu menjelaskan ketidaksesuaian hasil penjualan tersebut?",
+      "proof": "Langkah 1: Paradoks yang perlu dijelaskan adalah adanya cacat cetak yang dikeluhkan pembeli awal, tetapi penjualan justru jauh lebih laris daripada edisi yang tercetak rapi.\nLangkah 2: Penjelasan terbaik harus menunjuk faktor positif yang muncul dari atau bersamaan dengan cacat cetak tersebut dan mendorong lonjakan penjualan.\nLangkah 3: Jika kesalahan cetak itu memicu perbincangan viral di media sosial yang membuat buku tersebut dikenal luas oleh calon pembeli baru, paradoks tersebut terjawab tuntas.",
+      "options": [
+        {
+          "text": "Penerbit tersebut juga menjual alat tulis di toko buku daring yang sama.",
+          "isCorrect": false,
+          "reason": "Salah. Penjualan alat tulis tidak menjelaskan lonjakan penjualan buku panduan itu."
+        },
+        {
+          "text": "Biaya cetak edisi terbaru sedikit lebih murah karena memakai kertas daur ulang.",
+          "isCorrect": false,
+          "reason": "Salah. Biaya produksi lebih murah tidak menjelaskan mengapa minat beli melonjak jauh lebih laris."
+        },
+        {
+          "text": "Sebagian besar pembeli awal mengembalikan buku tersebut ke toko buku untuk ditukar.",
+          "isCorrect": false,
+          "reason": "Salah. Pengembalian buku justru menurunkan penjualan bersih, bukan membuatnya jauh lebih laris."
+        },
+        {
+          "text": "Tidak semua halaman di dalam buku panduan tersebut tercetak miring.",
+          "isCorrect": false,
+          "reason": "Salah. Hanya mengurangi cakupan cacat, tidak menjelaskan mengapa penjualan melampaui edisi yang sepenuhnya rapi."
+        },
+        {
+          "text": "Keluhan dan foto halaman miring tersebut menjadi perbincangan viral di media sosial sehingga membuat buku itu dikenal luas oleh calon pembeli baru.",
+          "isCorrect": true,
+          "reason": "Benar. Menjelaskan langsung bagaimana cacat cetak yang memicu keluhan justru menghasilkan promosi organik masif yang mendongkrak penjualan."
+        }
+      ]
+    }
+  ]
+}

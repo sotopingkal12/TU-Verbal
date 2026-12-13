@@ -4,6 +4,8 @@ import modulesData from './data/modules.json';
 import modulesInduktifData from './data/modulesInduktif.json';
 import modulesAnalitisData from './data/modulesAnalitis.json';
 import bankSoalData from './data/bankSoal.json';
+import bankSoalSilogismeBaruData from './data/bankSoalSilogismeBaru.json';
+import bankSoalInduktifData from './data/bankSoalInduktif.json';
 import bankSoalAnalitisData from './data/bankSoalAnalitis.json';
 import type {
   AppView,
@@ -60,15 +62,24 @@ const INDUKTIF_ANALITIS_MODULES: ModuleItem[] = [
 }));
 
 const MODULES: ModuleItem[] = [...INDUKTIF_ANALITIS_MODULES, ...BASE_MODULES];
-const BANK_SOAL_DEDUKTIF: QuizQuestion[] = (
-  bankSoalData as unknown as QuizQuestion[]
-).map((q) => ({ ...q, subtest: 'deduktif' }));
+const BANK_SOAL_DEDUKTIF: QuizQuestion[] = [
+  ...(bankSoalData as unknown as QuizQuestion[]),
+  ...(bankSoalSilogismeBaruData as unknown as QuizQuestion[]),
+].map((q) => ({ ...q, subtest: 'deduktif' }));
+
+const BANK_SOAL_INDUKTIF: QuizQuestion[] = (
+  bankSoalInduktifData as unknown as QuizQuestion[]
+).map((q) => ({ ...q, subtest: 'induktif' }));
 
 const BANK_SOAL_ANALITIS: QuizQuestion[] = (
   bankSoalAnalitisData as unknown as QuizQuestion[]
 ).map((q) => ({ ...q, subtest: 'analitis' }));
 
-const BANK_SOAL: QuizQuestion[] = [...BANK_SOAL_DEDUKTIF, ...BANK_SOAL_ANALITIS];
+const BANK_SOAL: QuizQuestion[] = [
+  ...BANK_SOAL_DEDUKTIF,
+  ...BANK_SOAL_INDUKTIF,
+  ...BANK_SOAL_ANALITIS,
+];
 
 export function App() {
   const [activeView, setActiveView] = useState<AppView>('modules');

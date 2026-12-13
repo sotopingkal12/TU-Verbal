@@ -5,6 +5,7 @@ import type {
   QuizConfig,
   QuizQuestion,
   QuizSubtestId,
+  QuizSubtestKey,
 } from '../types';
 
 export const CORE_MODULE_COUNT = 12;
@@ -122,9 +123,41 @@ export function stripHtmlToSearchText(html: string): string {
     .trim();
 }
 
-export const DEDUKTIF_BATCH_KEYS = ['1', '2', '3', '4', '5', '6'] as const;
-export const ANALITIS_BATCH_KEYS = ['11', '12', '14', '15', '16', '17'] as const;
-export const ALL_BATCH_KEYS = [...DEDUKTIF_BATCH_KEYS, ...ANALITIS_BATCH_KEYS] as const;
+export const DEDUKTIF_BATCH_KEYS = [
+  '1',
+  '2',
+  '3',
+  '4',
+  '5',
+  '6',
+  '7',
+  '8',
+  '9',
+] as const;
+
+export const INDUKTIF_BATCH_KEYS = [
+  'induktif:10',
+  'induktif:13',
+  'induktif:14',
+  'induktif:15',
+  'induktif:16',
+  'induktif:17',
+] as const;
+
+export const ANALITIS_BATCH_KEYS = [
+  'analitis:11',
+  'analitis:12',
+  'analitis:14',
+  'analitis:15',
+  'analitis:16',
+  'analitis:17',
+] as const;
+
+export const ALL_BATCH_KEYS = [
+  ...DEDUKTIF_BATCH_KEYS,
+  ...INDUKTIF_BATCH_KEYS,
+  ...ANALITIS_BATCH_KEYS,
+] as const;
 
 export interface QuizSubtestMeta {
   id: QuizSubtestId;
@@ -138,97 +171,162 @@ export const QUIZ_SUBTESTS: readonly QuizSubtestMeta[] = [
     id: 'all',
     label: 'Semua TIU',
     shortLabel: 'Semua TIU',
-    description: 'Campuran Logika Deduktif & Penalaran Analitis (12 Batch)',
+    description: 'Gabungan 3 subtes TIU: Deduktif, Induktif & Analitis (21 Batch)',
   },
   {
     id: 'deduktif',
     label: 'Logika Deduktif',
     shortLabel: 'Deduktif',
-    description: 'Silogisme kategorikal, kondisional, sorites & anti-jebakan (Batch 1–6)',
+    description: 'Silogisme kategorikal, proposisional, variasi kata kunci & anti-jebakan (Batch 1–9)',
+  },
+  {
+    id: 'induktif',
+    label: 'Penalaran Induktif',
+    shortLabel: 'Induktif',
+    description: 'IBE, sampel, kausalitas, analogi, asumsi, paralel & sesat pikir (Batch 10, 13–17)',
   },
   {
     id: 'analitis',
     label: 'Penalaran Analitis',
     shortLabel: 'Analitis',
-    description: 'Urutan linear/melingkar, jadwal, matriks, penugasan & rute berarah (Batch 11–17)',
+    description: 'Urutan linear/melingkar, jadwal, matriks, penugasan & rute berarah (Batch 11–12, 14–17)',
   },
 ];
 
 export const BATCH_META: Record<
   string,
-  { label: string; shortLabel: string; subtest?: 'deduktif' | 'analitis' }
+  { label: string; shortLabel: string; subtest?: QuizSubtestKey }
 > = {
-  all: { label: 'Semua Batch TIU (141 Soal)', shortLabel: 'Semua TIU' },
+  all: { label: 'Semua Batch TIU (239 Soal)', shortLabel: 'Semua TIU' },
   'all:deduktif': {
-    label: 'Semua Batch Deduktif (80 Soal)',
+    label: 'Semua Batch Logika Deduktif & Silogisme (112 Soal)',
     shortLabel: 'Semua Deduktif',
     subtest: 'deduktif',
   },
+  'all:induktif': {
+    label: 'Semua Batch Penalaran Induktif (66 Soal)',
+    shortLabel: 'Semua Induktif',
+    subtest: 'induktif',
+  },
   'all:analitis': {
-    label: 'Semua Batch Analitis (61 Soal)',
+    label: 'Semua Batch Penalaran Analitis (61 Soal)',
     shortLabel: 'Semua Analitis',
     subtest: 'analitis',
   },
   '1': {
     label: 'Batch 1 — Fondasi Kategorikal & Kondisional',
-    shortLabel: 'Batch 1',
+    shortLabel: 'Batch 1 (Deduktif)',
     subtest: 'deduktif',
   },
   '2': {
     label: 'Batch 2 — Kontraposisi & Jebakan Bahasa',
-    shortLabel: 'Batch 2',
+    shortLabel: 'Batch 2 (Deduktif)',
     subtest: 'deduktif',
   },
   '3': {
     label: 'Batch 3 — Silogisme 3 Premis & Sorites',
-    shortLabel: 'Batch 3',
+    shortLabel: 'Batch 3 (Deduktif)',
     subtest: 'deduktif',
   },
   '4': {
     label: 'Batch 4 — Variasi Figur 2–4 & Negasi',
-    shortLabel: 'Batch 4',
+    shortLabel: 'Batch 4 (Deduktif)',
     subtest: 'deduktif',
   },
   '5': {
     label: 'Batch 5 — Anti-Jebakan & Kontra-Contoh',
-    shortLabel: 'Batch 5',
+    shortLabel: 'Batch 5 (Deduktif)',
     subtest: 'deduktif',
   },
   '6': {
     label: 'Batch 6 — Campuran Tingkat Lanjut',
-    shortLabel: 'Batch 6',
+    shortLabel: 'Batch 6 (Deduktif)',
     subtest: 'deduktif',
   },
-  '11': {
-    label: 'Batch 11 — Analitis Inti: Urutan, Jadwal & Penugasan',
-    shortLabel: 'Batch 11',
+  '7': {
+    label: 'Batch 7 — Proposisional Lanjut: De Morgan, Dilema & Kecuali (10 Soal)',
+    shortLabel: 'Batch 7 (Deduktif)',
+    subtest: 'deduktif',
+  },
+  '8': {
+    label: 'Batch 8 — Silogisme Kategorikal Lanjut & Anti-Jebakan (10 Soal)',
+    shortLabel: 'Batch 8 (Deduktif)',
+    subtest: 'deduktif',
+  },
+  '9': {
+    label: 'Batch 9 — Variasi Efek Perubahan Kata Kunci (12 Soal)',
+    shortLabel: 'Batch 9 (Deduktif)',
+    subtest: 'deduktif',
+  },
+  'induktif:10': {
+    label: 'Batch 10 — Induktif Inti: IBE, Sampel & Kausalitas (24 Soal)',
+    shortLabel: 'Batch 10 (Induktif)',
+    subtest: 'induktif',
+  },
+  'induktif:13': {
+    label: 'Batch 13 — Sumber Terverifikasi Penalaran Induktif (12 Soal)',
+    shortLabel: 'Batch 13 (Induktif)',
+    subtest: 'induktif',
+  },
+  'induktif:14': {
+    label: 'Batch 14 — Pola Baru Induktif: Sirkular, Paralel & Tu Quoque (7 Soal)',
+    shortLabel: 'Batch 14 (Induktif)',
+    subtest: 'induktif',
+  },
+  'induktif:15': {
+    label: 'Batch 15 — Kloning Induktif: Analogi, Fallacy & Paradoks (8 Soal)',
+    shortLabel: 'Batch 15 (Induktif)',
+    subtest: 'induktif',
+  },
+  'induktif:16': {
+    label: 'Batch 16 — Kloning Induktif: Strategi, Definisi & Prinsip (7 Soal)',
+    shortLabel: 'Batch 16 (Induktif)',
+    subtest: 'induktif',
+  },
+  'induktif:17': {
+    label: 'Batch 17 — Kloning Induktif: Trade-off, Anekdotal & Perancu (8 Soal)',
+    shortLabel: 'Batch 17 (Induktif)',
+    subtest: 'induktif',
+  },
+  'analitis:11': {
+    label: 'Batch 11 — Analitis Inti: Urutan, Jadwal & Penugasan (24 Soal)',
+    shortLabel: 'Batch 11 (Analitis)',
     subtest: 'analitis',
   },
-  '12': {
-    label: 'Batch 12 — Sumber Terverifikasi Penalaran Analitis',
-    shortLabel: 'Batch 12',
+  'analitis:12': {
+    label: 'Batch 12 — Sumber Terverifikasi Penalaran Analitis (12 Soal)',
+    shortLabel: 'Batch 12 (Analitis)',
     subtest: 'analitis',
   },
-  '14': {
-    label: 'Batch 14 — Pola Baru SKD: Rute & Matriks',
-    shortLabel: 'Batch 14',
+  'analitis:14': {
+    label: 'Batch 14 — Pola Baru Analitis: Rute & Matriks (3 Soal)',
+    shortLabel: 'Batch 14 (Analitis)',
     subtest: 'analitis',
   },
-  '15': {
-    label: 'Batch 15 — Kloning Rute, Matriks & Jadwal',
-    shortLabel: 'Batch 15',
+  'analitis:15': {
+    label: 'Batch 15 — Kloning Analitis: Rute, Matriks & Jadwal (7 Soal)',
+    shortLabel: 'Batch 15 (Analitis)',
     subtest: 'analitis',
   },
-  '16': {
-    label: 'Batch 16 — Kloning Evaluasi Daftar & Jadwal 4 Hari',
-    shortLabel: 'Batch 16',
+  'analitis:16': {
+    label: 'Batch 16 — Kloning Analitis: Evaluasi Daftar & 4 Hari (8 Soal)',
+    shortLabel: 'Batch 16 (Analitis)',
     subtest: 'analitis',
   },
-  '17': {
-    label: 'Batch 17 — Kloning Melingkar, Rute & Anggaran',
-    shortLabel: 'Batch 17',
+  'analitis:17': {
+    label: 'Batch 17 — Kloning Analitis: Melingkar, Rute & Anggaran (7 Soal)',
+    shortLabel: 'Batch 17 (Analitis)',
     subtest: 'analitis',
   },
+  // Legacy aliases for previously recorded session logs
+  '10': { label: 'Batch 10 — Penalaran Induktif', shortLabel: 'Batch 10', subtest: 'induktif' },
+  '11': { label: 'Batch 11 — Penalaran Analitis', shortLabel: 'Batch 11', subtest: 'analitis' },
+  '12': { label: 'Batch 12 — Penalaran Analitis', shortLabel: 'Batch 12', subtest: 'analitis' },
+  '13': { label: 'Batch 13 — Penalaran Induktif', shortLabel: 'Batch 13', subtest: 'induktif' },
+  '14': { label: 'Batch 14', shortLabel: 'Batch 14' },
+  '15': { label: 'Batch 15', shortLabel: 'Batch 15' },
+  '16': { label: 'Batch 16', shortLabel: 'Batch 16' },
+  '17': { label: 'Batch 17', shortLabel: 'Batch 17' },
   perbaikan: {
     label: 'Latihan Perbaikan Khusus',
     shortLabel: 'Perbaikan',
@@ -236,14 +334,32 @@ export const BATCH_META: Record<
 };
 
 export function getQuestionSubtest(
-  q: Pick<QuizQuestion, 'batch' | 'subtest'>
-): 'deduktif' | 'analitis' {
-  if (q.subtest === 'analitis' || q.subtest === 'deduktif') return q.subtest;
-  return q.batch >= 11 ? 'analitis' : 'deduktif';
+  q: { id?: string; questionId?: string; batch: number; subtest?: QuizSubtestKey }
+): QuizSubtestKey {
+  if (q.subtest === 'deduktif' || q.subtest === 'induktif' || q.subtest === 'analitis') {
+    return q.subtest;
+  }
+  const rawId = (q.id ?? q.questionId ?? '').toUpperCase();
+  if (rawId.startsWith('IND-') || rawId.startsWith('SRC-IND-')) return 'induktif';
+  if (rawId.startsWith('ANL-') || rawId.startsWith('SRC-ANL-')) return 'analitis';
+  if (/^B\d+-/.test(rawId)) return 'deduktif';
+  if (q.batch === 10 || q.batch === 13) return 'induktif';
+  if (q.batch >= 11) return 'analitis';
+  return 'deduktif';
 }
 
-export function getSubtestLabel(subtest: 'deduktif' | 'analitis'): string {
-  return subtest === 'analitis' ? 'Penalaran Analitis' : 'Logika Deduktif';
+export function getQuestionBatchKey(
+  q: { id?: string; questionId?: string; batch: number; subtest?: QuizSubtestKey }
+): string {
+  const sub = getQuestionSubtest(q);
+  if (sub === 'deduktif') return String(q.batch);
+  return `${sub}:${q.batch}`;
+}
+
+export function getSubtestLabel(subtest: QuizSubtestKey): string {
+  if (subtest === 'induktif') return 'Penalaran Induktif';
+  if (subtest === 'analitis') return 'Penalaran Analitis';
+  return 'Logika Deduktif';
 }
 
 /**
@@ -261,7 +377,7 @@ export function shuffleArray<T>(items: readonly T[], rng: () => number = Math.ra
 }
 
 /**
- * Filter question bank by TIU subtest ('all', 'deduktif', or 'analitis').
+ * Filter question bank by TIU subtest ('all', 'deduktif', 'induktif', or 'analitis').
  */
 export function filterQuestionsBySubtest(
   bank: readonly QuizQuestion[],
@@ -272,13 +388,18 @@ export function filterQuestionsBySubtest(
 }
 
 /**
- * Filter question bank by batch ('all' or numeric batch string).
+ * Filter question bank by batch key ('all', '1'..'9', 'induktif:14', 'analitis:14', or legacy numeric string).
+ * Subtest-qualified keys strictly isolate overlapping batch numbers (e.g. Batch 14-17 Induktif vs Analitis).
  */
 export function filterQuestionsByBatch(
   bank: readonly QuizQuestion[],
   batch: string
 ): QuizQuestion[] {
   if (batch === 'all') return bank.slice();
+  if (batch.includes(':')) {
+    const [sub, num] = batch.split(':');
+    return bank.filter((q) => getQuestionSubtest(q) === sub && String(q.batch) === num);
+  }
   return bank.filter((q) => String(q.batch) === batch);
 }
 

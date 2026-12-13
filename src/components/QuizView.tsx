@@ -35,6 +35,7 @@ import {
   ANALITIS_BATCH_KEYS,
   BATCH_META,
   DEDUKTIF_BATCH_KEYS,
+  INDUKTIF_BATCH_KEYS,
   QUIZ_SUBTESTS,
   buildQuizSession,
   buildRetrySession,
@@ -209,6 +210,7 @@ export function QuizView({
     () => ({
       all: bank.length,
       deduktif: filterQuestionsBySubtest(bank, 'deduktif').length,
+      induktif: filterQuestionsBySubtest(bank, 'induktif').length,
       analitis: filterQuestionsBySubtest(bank, 'analitis').length,
     }),
     [bank]
@@ -786,13 +788,13 @@ export function QuizView({
         <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface)] p-6 sm:p-8 space-y-6">
           <div className="border-b border-[var(--border-hairline)] pb-5">
             <div className="text-xs font-medium text-[var(--ink-muted)] tabular-nums">
-              Bank {bank.length} Soal Terverifikasi · 2 Subtes TIU · 12 Batch · {seenIds.length}/{bank.length} pernah dikerjakan
+              Bank {bank.length} Soal Terverifikasi · 3 Subtes TIU · 21 Batch · {seenIds.length}/{bank.length} pernah dikerjakan
             </div>
             <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-[var(--ink)]">
               Latihan &amp; Simulasi CAT BKN TIU CPNS
             </h1>
             <p className="mt-1.5 text-sm text-[var(--ink-muted)] max-w-2xl">
-              Pilih jenis subtes TIU (Logika Deduktif, Penalaran Analitis, atau gabungan), lalu atur Mode Belajar atau Simulasi CAT BKN 54 detik/soal.
+              Pilih jenis subtes TIU (Logika Deduktif, Penalaran Induktif, Penalaran Analitis, atau gabungan), lalu atur Mode Belajar atau Simulasi CAT BKN 54 detik/soal.
             </p>
           </div>
 
@@ -847,7 +849,7 @@ export function QuizView({
             <div
               role="tablist"
               aria-label="Pilih jenis subtes TIU"
-              className="grid grid-cols-1 gap-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)] p-1 sm:grid-cols-3"
+              className="grid grid-cols-2 gap-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)] p-1 lg:grid-cols-4"
             >
               {QUIZ_SUBTESTS.map((sub) => {
                 const isSelected = activeSubtest === sub.id;
@@ -979,7 +981,13 @@ export function QuizView({
                   const subtitle =
                     presetEffectiveCount < preset.count
                       ? `${formatTimer(presetEffectiveLimit)} · Seluruh soal ${
-                          activeSubtest === 'analitis' ? 'Analitis' : 'subtes aktif'
+                          activeSubtest === 'analitis'
+                            ? 'Analitis'
+                            : activeSubtest === 'induktif'
+                              ? 'Induktif'
+                              : activeSubtest === 'deduktif'
+                                ? 'Deduktif'
+                                : 'subtes aktif'
                         }`
                       : preset.subtitle;
                   return (
@@ -1089,6 +1097,13 @@ export function QuizView({
                         </option>
                       ))}
                     </optgroup>
+                    <optgroup label={`Penalaran Induktif (${subtestCounts.induktif} Soal)`}>
+                      {INDUKTIF_BATCH_KEYS.map((key) => (
+                        <option key={key} value={key}>
+                          {BATCH_META[key]?.label ?? `Batch ${key}`}
+                        </option>
+                      ))}
+                    </optgroup>
                     <optgroup label={`Penalaran Analitis (${subtestCounts.analitis} Soal)`}>
                       {ANALITIS_BATCH_KEYS.map((key) => (
                         <option key={key} value={key}>
@@ -1104,6 +1119,18 @@ export function QuizView({
                       Semua Batch Logika Deduktif ({subtestCounts.deduktif} Soal)
                     </option>
                     {DEDUKTIF_BATCH_KEYS.map((key) => (
+                      <option key={key} value={key}>
+                        {BATCH_META[key]?.label ?? `Batch ${key}`}
+                      </option>
+                    ))}
+                  </>
+                )}
+                {activeSubtest === 'induktif' && (
+                  <>
+                    <option value="all">
+                      Semua Batch Penalaran Induktif ({subtestCounts.induktif} Soal)
+                    </option>
+                    {INDUKTIF_BATCH_KEYS.map((key) => (
                       <option key={key} value={key}>
                         {BATCH_META[key]?.label ?? `Batch ${key}`}
                       </option>
@@ -1484,7 +1511,11 @@ export function QuizView({
             {/* Premise Box */}
             <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--canvas)] p-4 sm:p-5 text-[0.98rem] text-[var(--ink)]">
               <div className="mb-1.5 text-xs font-semibold text-[var(--ink-muted)]">
-                {getQuestionSubtest(q) === 'analitis' ? 'Kondisi & Aturan Soal' : 'Premis'}
+                {getQuestionSubtest(q) === 'analitis'
+                  ? 'Kondisi & Aturan Soal'
+                  : getQuestionSubtest(q) === 'induktif'
+                    ? 'Bacaan & Argumen'
+                    : 'Premis'}
               </div>
               <StructuredQuestionText text={q.premise} />
             </div>
@@ -1586,7 +1617,11 @@ export function QuizView({
 
                 <div>
                   <div className="text-xs font-semibold text-[var(--ink-muted)] mb-1">
-                    {getQuestionSubtest(q) === 'analitis' ? 'Langkah Analisis' : 'Bukti Formal'}
+                    {getQuestionSubtest(q) === 'analitis'
+                      ? 'Langkah Analisis'
+                      : getQuestionSubtest(q) === 'induktif'
+                        ? 'Analisis Penalaran'
+                        : 'Bukti Formal'}
                   </div>
                   <StructuredQuestionText text={q.proof} className="text-[var(--ink)]" />
                 </div>
